@@ -89,7 +89,7 @@ export function HeroNew() {
                 className="border-[#334155] text-[#cbd5e1] hover:bg-[#1a2847] px-8 py-6 rounded-lg text-base font-semibold"
               >
                 <a href="/HarshKumarJha-Resume.pdf" target="_blank" rel="noopener noreferrer">
-                  Download Resume
+                  Resume
                 </a>
               </Button>
             </motion.div>
@@ -104,7 +104,7 @@ export function HeroNew() {
               {[
                 { label: 'GitHub', href: 'https://github.com/Harshj00' },
                 { label: 'LinkedIn', href: 'https://linkedin.com' },
-                { label: 'Twitter', href: 'https://x.com/harsh_j0' },
+                { label: 'Twitter', href: 'https://www.linkedin.com/in/harshgod/' },
               ].map((link) => (
                 <a
                   key={link.label}

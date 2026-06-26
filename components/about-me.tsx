@@ -45,14 +45,10 @@ export function AboutMe() {
 
   return (
     <section
-      className="relative py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#0f1419] to-[#151a28] border-b border-[#2a3142]"
+      className="relative py-24 md:py-40 px-4 sm:px-6 lg:px-8 bg-black border-b border-[#1a1a1a]"
       id="about-me"
       ref={containerRef}
     >
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="parallax-float absolute top-0 left-1/2 w-1/2 h-1/2 bg-gradient-to-br from-[#3b82f6]/5 via-transparent to-transparent rounded-full blur-3xl -translate-x-1/2" />
-      </div>
-
       <div className="relative z-10 max-w-6xl mx-auto">
         <motion.div 
           initial={{ opacity: 0 }}
@@ -69,16 +65,10 @@ export function AboutMe() {
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-4xl md:text-5xl font-bold mb-4 text-[#f5f3f0]">
-                About <span className="text-[#3b82f6]">Me</span>
+              <h2 className="text-5xl md:text-7xl font-black mb-2 text-[#f5f3f0] tracking-tight">
+                About<br /><span className="text-[#7c3aed]">Me</span>
               </h2>
-              <motion.div 
-                initial={{ width: 0 }}
-                whileInView={{ width: 80 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
-                viewport={{ once: true }}
-                className="h-1 bg-gradient-to-r from-[#3b82f6] to-[#9d7f6f] rounded-full" 
-              />
+              <p className="text-sm text-[#7c3aed] tracking-widest">[ WHAT I&apos;M ABOUT ]</p>
             </motion.div>
 
             <motion.p 

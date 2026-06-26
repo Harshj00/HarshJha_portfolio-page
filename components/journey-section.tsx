@@ -37,18 +37,18 @@ const milestones = [
 
 export function JourneySection() {
   return (
-    <section id="journey" className="relative py-20 md:py-32 px-6 bg-gradient-to-b from-[#0f172a] via-[#1a2847] to-[#0f172a]">
-      <div className="max-w-4xl mx-auto">
+    <section id="journey" className="relative py-24 md:py-40 px-6 bg-black border-b border-[#1a1a1a]">
+      <div className="max-w-5xl mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-[#f5f3f0] mb-4">My Journey</h2>
-          <p className="text-[#94a3b8] text-lg">Key milestones in my professional development</p>
+          <h2 className="text-5xl md:text-7xl font-black text-[#f5f3f0] mb-2 tracking-tight">JOURNEY</h2>
+          <p className="text-sm text-[#7c3aed] tracking-widest">[ MY STORY SO FAR ]</p>
         </motion.div>
 
         {/* Timeline */}

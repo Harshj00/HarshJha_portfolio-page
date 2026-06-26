@@ -45,27 +45,21 @@ const projects = [
 export function FeaturedProjects() {
   return (
     <section
-      className="relative py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#151a28] to-[#0f1419]"
+      className="relative py-24 md:py-40 px-4 sm:px-6 lg:px-8 bg-black border-b border-[#1a1a1a]"
       id="projects"
     >
-      <div className="absolute inset-0 overflow-hidden hidden md:block">
-        <div className="absolute top-1/2 right-0 w-1/2 h-1/2 bg-gradient-to-l from-[#3b82f6]/5 via-transparent to-transparent rounded-full blur-xl" />
-      </div>
-
       <div className="relative z-10 max-w-7xl mx-auto">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16 md:mb-20"
+          className="mb-16 md:mb-20"
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-[#f5f3f0] via-[#3b82f6] to-[#f5f3f0]">
-            Projects
+          <h2 className="text-5xl md:text-7xl font-black mb-2 text-[#f5f3f0] tracking-tight">
+            WORK
           </h2>
-          <p className="text-lg text-[#f5f3f0]/60 max-w-2xl mx-auto">
-            Showcasing my Work in Full Stack, Machine Learning, Generative AI, Multicloud etc.
-          </p>
+          <p className="text-sm text-[#7c3aed] tracking-widest">[ PROJECTS & CONTRIBUTIONS ]</p>
         </motion.div>
 
         <motion.div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">

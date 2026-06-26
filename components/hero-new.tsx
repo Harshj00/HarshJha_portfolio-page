@@ -7,6 +7,7 @@ import { useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { ArrowRight } from 'lucide-react'
 import { TerminalBox } from './terminal-box'
+import { PixelDissolveImage } from './pixel-dissolve-image'
 
 export function HeroNew() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -118,55 +119,21 @@ export function HeroNew() {
             </motion.div>
           </motion.div>
 
-          {/* Right Content - Profile Image */}
+          {/* Right Content - Profile Image with Pixel Dissolve */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9, x: 50 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative"
+            className="relative flex justify-center"
             style={{ opacity: imageOpacity, scale: imageScale }}
           >
-            <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-[#334155]">
-              {/* Background glow effect */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[#7c3aed]/20 via-transparent to-[#a78bfa]/20" />
-
-              {/* Particle fade effect */}
-              <div className="absolute inset-0 pointer-events-none">
-                {Array.from({ length: 20 }).map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute w-2 h-2 bg-[#7c3aed] rounded-full"
-                    initial={{ 
-                      x: Math.random() * 400, 
-                      y: Math.random() * 400,
-                      opacity: 0 
-                    }}
-                    animate={{ 
-                      x: Math.random() * 600 - 100, 
-                      y: Math.random() * 600 - 100,
-                      opacity: [0, 1, 0]
-                    }}
-                    transition={{
-                      duration: 2,
-                      delay: (scrollY.get() / 100) * 0.1,
-                    }}
-                  />
-                ))}
-              </div>
-
-              <Image
-                src="/harsh-headshot.png"
-                alt="Harsh Jha"
-                fill
-                className="object-cover"
-                priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-            </div>
-
-            {/* Decorative elements */}
-            <div className="absolute -top-4 -right-4 w-24 h-24 border border-[#7c3aed]/20 rounded-lg" />
-            <div className="absolute -bottom-4 -left-4 w-32 h-32 border border-[#a78bfa]/20 rounded-lg" />
+            <PixelDissolveImage
+              src="/harsh-headshot.png"
+              alt="Harsh Jha"
+              width={400}
+              height={500}
+              pixelSize={12}
+            />
           </motion.div>
         </div>
       </div>

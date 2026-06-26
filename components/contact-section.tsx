@@ -48,18 +48,14 @@ export function ContactSection() {
   ]
 
   return (
-    <section className="relative w-full py-20 px-4 md:px-8 bg-gradient-to-b from-[#151a28] to-[#0f1419] border-t border-[#2a3142]" id="contact">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#3b82f6]/3 to-transparent pointer-events-none" />
-
+    <section className="relative w-full py-24 md:py-40 px-4 md:px-8 bg-black border-t border-[#1a1a1a]" id="contact">
       <div className="relative max-w-6xl mx-auto z-10">
         {/* Section heading */}
-        <div className="text-center mb-16 fade-in-up">
-          <h2 className="text-4xl md:text-5xl font-bold text-[#f5f3f0] mb-4 text-balance">
-            Get in <span className="text-[#3b82f6]">Touch</span>
+        <div className="mb-16">
+          <h2 className="text-5xl md:text-7xl font-black text-[#f5f3f0] mb-2 tracking-tight">
+            CONTACT
           </h2>
-          <p className="text-[#f5f3f0]/60 text-lg max-w-2xl mx-auto">
-            Let's connect and create something amazing together. Feel free to reach out!
-          </p>
+          <p className="text-sm text-[#7c3aed] tracking-widest">[ LET&apos;S CONNECT ]</p>
         </div>
 
         {/* Contact content */}

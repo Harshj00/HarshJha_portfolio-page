@@ -35,7 +35,7 @@ export function HeroNew() {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="text-sm uppercase tracking-widest text-[#a78bfa] font-semibold mb-4"
               >
-                Welcome to my digital home
+                Hi, I'm
               </motion.h2>
 
               <motion.h1

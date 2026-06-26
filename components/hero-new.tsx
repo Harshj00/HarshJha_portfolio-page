@@ -2,15 +2,21 @@
 
 import Image from 'next/image'
 import { motion } from 'framer-motion'
+import { useScroll, useTransform } from 'framer-motion'
+import { useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { ArrowRight } from 'lucide-react'
+import { TerminalBox } from './terminal-box'
 
 export function HeroNew() {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const { scrollY } = useScroll()
+  const imageOpacity = useTransform(scrollY, [0, 400], [1, 0])
+  const imageScale = useTransform(scrollY, [0, 400], [1, 0.8])
+
   return (
-    <section className="relative w-full min-h-screen bg-gradient-to-b from-[#0f172a] to-[#1a2847] overflow-hidden">
-      {/* Background gradient orbs */}
-      <div className="absolute top-0 -left-1/4 w-96 h-96 bg-[#7c3aed]/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 -right-1/4 w-96 h-96 bg-[#a78bfa]/10 rounded-full blur-3xl" />
+    <section ref={containerRef} className="relative w-full min-h-screen bg-black overflow-hidden">
+
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-20 md:py-32">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -50,14 +56,17 @@ export function HeroNew() {
               </motion.p>
             </div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              className="text-[#94a3b8] max-w-lg leading-relaxed"
-            >
-              Full-stack developer & AI enthusiast with expertise in building production-grade systems using Java, Python, React, and cutting-edge AI technologies.
-            </motion.p>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.5 }}
+                className="text-[#94a3b8] max-w-lg leading-relaxed"
+              >
+                Full-stack developer & AI enthusiast with expertise in building production-grade systems using Java, Python, React, and cutting-edge AI technologies.
+              </motion.p>
+
+              {/* Terminal Component */}
+              <TerminalBox />
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -115,10 +124,35 @@ export function HeroNew() {
             animate={{ opacity: 1, scale: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="relative"
+            style={{ opacity: imageOpacity, scale: imageScale }}
           >
             <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-[#334155]">
               {/* Background glow effect */}
               <div className="absolute inset-0 bg-gradient-to-br from-[#7c3aed]/20 via-transparent to-[#a78bfa]/20" />
+
+              {/* Particle fade effect */}
+              <div className="absolute inset-0 pointer-events-none">
+                {Array.from({ length: 20 }).map((_, i) => (
+                  <motion.div
+                    key={i}
+                    className="absolute w-2 h-2 bg-[#7c3aed] rounded-full"
+                    initial={{ 
+                      x: Math.random() * 400, 
+                      y: Math.random() * 400,
+                      opacity: 0 
+                    }}
+                    animate={{ 
+                      x: Math.random() * 600 - 100, 
+                      y: Math.random() * 600 - 100,
+                      opacity: [0, 1, 0]
+                    }}
+                    transition={{
+                      duration: 2,
+                      delay: (scrollY.get() / 100) * 0.1,
+                    }}
+                  />
+                ))}
+              </div>
 
               <Image
                 src="/harsh-headshot.png"

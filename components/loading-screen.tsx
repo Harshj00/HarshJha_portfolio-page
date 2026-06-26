@@ -3,27 +3,60 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 
+const CHARS = '!@#$%^&*()_+-=[]{}|;:,.<>?/~`ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+
 export function LoadingScreen() {
   const [isLoading, setIsLoading] = useState(true)
   const [progress, setProgress] = useState(0)
+  const [displayText, setDisplayText] = useState('HARSH JHA')
+  const [isScrambling, setIsScrambling] = useState(true)
 
+  // Text scramble effect
   useEffect(() => {
-    if (!isLoading) return
+    if (!isScrambling) return
+
+    let iteration = 0
+    const maxIterations = 'HARSH JHA'.length
 
     const interval = setInterval(() => {
+      const scrambled = 'HARSH JHA'
+        .split('')
+        .map((char, index) => {
+          if (index < iteration) {
+            return char
+          }
+          if (char === ' ') return ' '
+          return CHARS[Math.floor(Math.random() * CHARS.length)]
+        })
+        .join('')
+
+      setDisplayText(scrambled)
+      iteration++
+
+      if (iteration > maxIterations) {
+        setIsScrambling(false)
+        clearInterval(interval)
+      }
+    }, 30)
+
+    return () => clearInterval(interval)
+  }, [isScrambling])
+
+  // Simulate loading progress
+  useEffect(() => {
+    const progressInterval = setInterval(() => {
       setProgress((prev) => {
-        const newProgress = prev + Math.random() * 30
-        if (newProgress >= 100) {
-          clearInterval(interval)
+        if (prev >= 100) {
+          clearInterval(progressInterval)
           setTimeout(() => setIsLoading(false), 500)
           return 100
         }
-        return newProgress
+        return prev + Math.random() * 30
       })
     }, 200)
 
-    return () => clearInterval(interval)
-  }, [isLoading])
+    return () => clearInterval(progressInterval)
+  }, [])
 
   if (!isLoading) return null
 
@@ -31,43 +64,61 @@ export function LoadingScreen() {
     <motion.div
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-      className="fixed inset-0 z-50 bg-[#0f172a] flex flex-col items-center justify-center"
+      transition={{ duration: 0.8 }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black"
     >
-      <div className="flex flex-col items-center gap-8">
-        {/* Logo/Name with gradient */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center"
-        >
-          <h1 className="text-6xl md:text-8xl font-bold tracking-tighter">
-            <span className="bg-gradient-to-r from-[#a78bfa] via-[#7c3aed] to-[#6d28d9] bg-clip-text text-transparent">
-              Harsh Jha
-            </span>
-          </h1>
-        </motion.div>
-
-        {/* Loading bar */}
-        <div className="w-64 h-1 bg-[#1a2847] rounded-full overflow-hidden">
+      <div className="w-full h-full flex flex-col items-center justify-center px-6">
+        {/* Water wave text effect */}
+        <div className="mb-16 relative">
           <motion.div
-            className="h-full bg-gradient-to-r from-[#7c3aed] to-[#a78bfa]"
-            initial={{ width: 0 }}
-            animate={{ width: `${progress}%` }}
-            transition={{ type: 'spring', stiffness: 50 }}
-          />
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="relative"
+          >
+            <h1 className="text-7xl md:text-9xl font-black tracking-tight text-center leading-none">
+              {/* Water fill animation */}
+              <motion.span
+                className="inline-block bg-clip-text text-transparent"
+                animate={{
+                  backgroundPosition: ['0% 100%', '0% 0%', '0% 100%'],
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+                style={{
+                  background: 'linear-gradient(180deg, #7c3aed 0%, #a78bfa 40%, #7c3aed 80%, #000 100%)',
+                  backgroundSize: '100% 200%',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                }}
+              >
+                {displayText}
+              </motion.span>
+            </h1>
+          </motion.div>
         </div>
 
-        {/* Loading text */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          className="text-sm text-[#cbd5e1] tracking-widest"
-        >
-          loading... <span className="text-[#7c3aed]">{Math.floor(progress)}%</span>
-        </motion.p>
+        {/* Loading progress bar and text */}
+        <div className="w-full max-w-xs">
+          <div className="mb-4 text-center">
+            <span className="text-gray-500 text-sm font-mono tracking-wider">
+              loading... <span className="text-purple-400">{Math.floor(progress)}%</span>
+            </span>
+          </div>
+
+          <div className="w-full h-1 bg-gray-900 rounded-full overflow-hidden">
+            <motion.div
+              className="h-full bg-gradient-to-r from-purple-600 to-purple-400"
+              initial={{ width: 0 }}
+              animate={{ width: `${progress}%` }}
+              transition={{ duration: 0.3 }}
+            />
+          </div>
+        </div>
       </div>
     </motion.div>
   )

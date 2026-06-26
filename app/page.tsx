@@ -6,13 +6,15 @@ import { FeaturedProjects } from "@/components/featured-projects"
 import { CertificationsSection } from "@/components/certifications-section"
 import { JourneySection } from "@/components/journey-section"
 import { ContactSection } from "@/components/contact-section"
+import { CursorGlowBackground } from "@/components/cursor-glow-background"
 
 export default function Home() {
   return (
     <>
       <LoadingScreen />
+      <CursorGlowBackground />
       <NavbarNew />
-      <main className="w-full overflow-hidden relative bg-[#0f172a]">
+      <main className="w-full overflow-hidden relative bg-black">
         <HeroNew />
         <section id="about">
           <AboutMe />

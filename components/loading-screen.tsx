@@ -8,7 +8,7 @@ const CHARS = '!@#$%^&*()_+-=[]{}|;:,.<>?/~`ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghij
 export function LoadingScreen() {
   const [isLoading, setIsLoading] = useState(true)
   const [progress, setProgress] = useState(0)
-  const [displayText, setDisplayText] = useState('HARSH JHA')
+  const [displayText, setDisplayText] = useState('HARSH KUMAR JHA')
   const [isScrambling, setIsScrambling] = useState(true)
 
   // Text scramble effect

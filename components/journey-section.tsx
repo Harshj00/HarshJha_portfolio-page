@@ -53,37 +53,80 @@ export function JourneySection() {
 
         {/* Timeline */}
         <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-[#7c3aed] to-[#a78bfa]" />
+          {/* Vertical line with glow */}
+          <div className="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-1 h-full bg-gradient-to-b from-[#7c3aed] via-[#a78bfa] to-[#7c3aed]/20" />
+          <div className="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-1 h-full bg-gradient-to-b from-[#7c3aed] to-[#a78bfa] blur-sm opacity-50" />
 
           {/* Milestones */}
-          <div className="space-y-12">
+          <div className="space-y-16 md:space-y-20">
             {milestones.map((milestone, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+                initial={{ opacity: 0, x: index % 2 === 0 ? -80 : 80 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className={`flex gap-8 ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}
+                transition={{ duration: 0.7, type: 'spring', stiffness: 100 }}
+                viewport={{ once: true, margin: '-100px' }}
+                className={`flex gap-6 md:gap-8 items-center ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}
               >
                 {/* Content */}
-                <div className="w-full md:w-1/2">
-                  <div className="bg-[#1a2847] border border-[#334155] rounded-lg p-6 hover:border-[#7c3aed]/50 transition-colors">
-                    <div className="text-sm font-semibold text-[#7c3aed] mb-2">{milestone.year}</div>
-                    <h3 className="text-xl font-bold text-[#f5f3f0] mb-3">{milestone.title}</h3>
-                    <p className="text-[#cbd5e1]">{milestone.description}</p>
-                  </div>
+                <div className={`w-full ${index % 2 === 0 ? 'md:text-right md:w-1/2 md:pr-12' : 'md:w-1/2 md:pl-12'}`}>
+                  <motion.div
+                    whileHover={{ y: -5 }}
+                    className="group bg-black border border-[#334155] rounded-lg p-8 hover:border-[#7c3aed]/70 transition-all duration-300 relative overflow-hidden cursor-pointer"
+                  >
+                    {/* Gradient background on hover */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-[#7c3aed]/10 to-[#a78bfa]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    
+                    <div className="relative z-10">
+                      <div className="text-xs font-mono font-bold text-[#7c3aed] mb-3 tracking-widest">{milestone.year}</div>
+                      <h3 className="text-2xl font-bold text-[#f5f3f0] mb-3 group-hover:text-[#a78bfa] transition-colors duration-300">
+                        {milestone.title}
+                      </h3>
+                      <p className="text-[#cbd5e1] leading-relaxed text-base">
+                        {milestone.description}
+                      </p>
+                    </div>
+                  </motion.div>
                 </div>
 
                 {/* Timeline dot */}
-                <div className="hidden md:flex w-1/2 justify-center">
+                <div className="hidden md:flex w-0 justify-center flex-col items-center">
                   <motion.div
-                    whileInView={{ scale: [1, 1.3, 1] }}
-                    transition={{ duration: 0.6 }}
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    transition={{ duration: 0.5, delay: 0.3 }}
                     viewport={{ once: true }}
-                    className="w-6 h-6 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#a78bfa] border-4 border-[#0f172a]"
+                    whileHover={{ scale: 1.4 }}
+                    className="relative"
+                  >
+                    {/* Outer glow */}
+                    <motion.div
+                      animate={{ scale: [1, 1.2, 1] }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                      className="absolute inset-0 w-6 h-6 rounded-full bg-[#7c3aed]/30 blur-md"
+                    />
+                    {/* Main dot */}
+                    <div className="w-6 h-6 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#a78bfa] border-4 border-black shadow-lg shadow-[#7c3aed]/50" />
+                  </motion.div>
+                  
+                  {/* Connecting line */}
+                  {index !== milestones.length - 1 && (
+                    <div className="w-0.5 h-16 bg-gradient-to-b from-[#7c3aed]/50 to-transparent mt-4" />
+                  )}
+                </div>
+
+                {/* Mobile timeline dot */}
+                <div className="md:hidden flex flex-col items-center h-full">
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    transition={{ duration: 0.5, delay: 0.3 }}
+                    viewport={{ once: true }}
+                    className="w-4 h-4 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#a78bfa] border-3 border-black"
                   />
+                  {index !== milestones.length - 1 && (
+                    <div className="w-0.5 h-12 bg-gradient-to-b from-[#7c3aed]/30 to-transparent" />
+                  )}
                 </div>
               </motion.div>
             ))}

@@ -62,70 +62,106 @@ export function FeaturedProjects() {
           <p className="text-sm text-[#7c3aed] tracking-widest">[ PROJECTS & CONTRIBUTIONS ]</p>
         </motion.div>
 
-        <motion.div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {projects.map((project, index) => {
-            const CardContent = (
-              <>
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#3b82f6] to-[#9d7f6f] opacity-60 group-hover:opacity-100 transition-all duration-300" />
-                
-                {/* Project Number Badge */}
-                <div className="absolute top-6 right-6 w-10 h-10 rounded-full bg-gradient-to-br from-[#3b82f6] to-[#6ba3ff] flex items-center justify-center text-white font-bold text-sm opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:scale-110">
-                  {String(index + 1).padStart(2, '0')}
-                </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+          {projects.slice(0, 2).map((project, index) => (
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -10 }}
+              className="group relative"
+            >
+              <a href={project.link} target="_blank" rel="noopener noreferrer" className="block h-full">
+                <Card className="group relative overflow-hidden bg-black border-2 border-transparent bg-gradient-to-br from-black to-black hover:border-[#7c3aed] p-8 h-full transition-all duration-300 cursor-pointer before:absolute before:inset-0 before:bg-gradient-to-br before:from-[#7c3aed]/20 before:to-[#a78bfa]/10 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300">
+                  {/* Purple gradient border */}
+                  <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-[#7c3aed] to-[#a78bfa] opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10 blur-xl" />
+                  
+                  <div className="relative z-10 space-y-4">
+                    {/* Project Number */}
+                    <div className="text-sm text-[#7c3aed] font-mono font-semibold tracking-widest">
+                      {String(index + 1).padStart(2, '0')} / {projects.length.toString().padStart(2, '0')}
+                    </div>
 
-                <div className="relative z-10 space-y-4">
-                  <div className="flex items-start justify-between">
-                    <h3 className="text-2xl font-bold text-[#f5f3f0] group-hover:text-[#3b82f6] transition-colors duration-300">
-                      {project.title}
-                    </h3>
-                    <ChevronRight className="w-5 h-5 text-[#3b82f6] group-hover:translate-x-1 transition-transform duration-300 flex-shrink-0" />
+                    <div className="flex items-start justify-between">
+                      <h3 className="text-2xl md:text-3xl font-bold text-[#f5f3f0] group-hover:text-[#a78bfa] transition-colors duration-300">
+                        {project.title}
+                      </h3>
+                      <ChevronRight className="w-6 h-6 text-[#7c3aed] group-hover:translate-x-2 transition-transform duration-300 flex-shrink-0 mt-1" />
+                    </div>
+
+                    <p className="text-[#cbd5e1] text-sm leading-relaxed">
+                      {project.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2 pt-4">
+                      {project.tags.map((tag) => (
+                        <Badge
+                          key={tag}
+                          className="bg-[#7c3aed]/15 text-[#a78bfa] border border-[#7c3aed]/30 hover:bg-[#7c3aed]/25 hover:border-[#7c3aed]/50 transition-colors duration-300 h-8 px-3 py-1 flex items-center justify-center text-xs"
+                        >
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
                   </div>
-
-                  <p className="text-[#f5f3f0]/60 leading-relaxed">{project.description}</p>
-
-                  <div className="flex flex-wrap gap-2 pt-4">
-                    {project.tags.map((tag) => (
-                      <Badge
-                        key={tag}
-                        className="bg-[#3b82f6]/15 text-[#3b82f6] border border-[#3b82f6]/30 hover:bg-[#3b82f6]/25 hover:border-[#3b82f6]/50 transition-colors duration-300 h-8 px-3 py-1 flex items-center justify-center"
-                      >
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              </>
-            )
-
-            const cardElement = (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -10 }}
-              >
-                <Card
-                  className="group relative overflow-hidden bg-gradient-to-br from-[#3b82f6]/8 to-[#9d7f6f]/5 border border-[#3b82f6]/30 bg-[#1a1f2e]/60 backdrop-blur-sm hover:border-[#3b82f6]/60 transition-all duration-300 cursor-pointer p-8 hover:shadow-xl hover:shadow-[#3b82f6]/15 hover:-translate-y-1 h-full"
-                >
-                  {CardContent}
                 </Card>
-              </motion.div>
-            )
+              </a>
+            </motion.div>
+          ))}
+        </div>
 
-            return (
-              <InteractiveCard key={project.id} className="h-full">
-                {project.link ? (
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="block h-full">
-                    {cardElement}
-                  </a>
-                ) : (
-                  cardElement
-                )}
-              </InteractiveCard>
-            )
-          })}
-        </motion.div>
+        {/* Second row with remaining projects */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 mt-8">
+          {projects.slice(2).map((project, index) => (
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: (index + 2) * 0.1 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -10 }}
+              className="group relative"
+            >
+              <a href={project.link} target="_blank" rel="noopener noreferrer" className="block h-full">
+                <Card className="group relative overflow-hidden bg-black border-2 border-transparent bg-gradient-to-br from-black to-black hover:border-[#7c3aed] p-8 h-full transition-all duration-300 cursor-pointer before:absolute before:inset-0 before:bg-gradient-to-br before:from-[#7c3aed]/20 before:to-[#a78bfa]/10 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300">
+                  {/* Purple gradient border */}
+                  <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-[#7c3aed] to-[#a78bfa] opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10 blur-xl" />
+                  
+                  <div className="relative z-10 space-y-4">
+                    {/* Project Number */}
+                    <div className="text-sm text-[#7c3aed] font-mono font-semibold tracking-widest">
+                      {String(index + 3).padStart(2, '0')} / {projects.length.toString().padStart(2, '0')}
+                    </div>
+
+                    <div className="flex items-start justify-between">
+                      <h3 className="text-2xl md:text-3xl font-bold text-[#f5f3f0] group-hover:text-[#a78bfa] transition-colors duration-300">
+                        {project.title}
+                      </h3>
+                      <ChevronRight className="w-6 h-6 text-[#7c3aed] group-hover:translate-x-2 transition-transform duration-300 flex-shrink-0 mt-1" />
+                    </div>
+
+                    <p className="text-[#cbd5e1] text-sm leading-relaxed">
+                      {project.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2 pt-4">
+                      {project.tags.map((tag) => (
+                        <Badge
+                          key={tag}
+                          className="bg-[#7c3aed]/15 text-[#a78bfa] border border-[#7c3aed]/30 hover:bg-[#7c3aed]/25 hover:border-[#7c3aed]/50 transition-colors duration-300 h-8 px-3 py-1 flex items-center justify-center text-xs"
+                        >
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </Card>
+              </a>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   )

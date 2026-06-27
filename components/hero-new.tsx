@@ -19,8 +19,8 @@ export function HeroNew() {
     <section ref={containerRef} className="relative w-full min-h-screen bg-black overflow-hidden">
 
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-20 md:py-32">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 lg:py-32">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-20 items-center">
           {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -42,7 +42,7 @@ export function HeroNew() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="text-5xl md:text-6xl lg:text-7xl font-bold text-[#f5f3f0] leading-tight mb-6"
+                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#f5f3f0] leading-tight mb-4 sm:mb-6"
               >
                 Harsh <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#a78bfa] to-[#7c3aed]">Jha</span>
               </motion.h1>
@@ -51,7 +51,7 @@ export function HeroNew() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
-                className="text-lg text-[#cbd5e1] leading-relaxed max-w-lg"
+                className="text-base sm:text-lg text-[#cbd5e1] leading-relaxed max-w-lg"
               >
                 Building Intelligent Software That Solves Real Problems
               </motion.p>

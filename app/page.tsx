@@ -25,6 +25,9 @@ export default function Home() {
         <section id="journey">
           <JourneySection />
         </section>
+        <section id="certifications">
+          <CertificationsSection />
+        </section>
         <section id="contact">
           <ContactSection />
         </section>

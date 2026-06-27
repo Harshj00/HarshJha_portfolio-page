@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { Linkedin, Github, Instagram } from "lucide-react"
+import { motion } from "framer-motion"
 
 const XIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -65,31 +66,46 @@ export function ContactSection() {
             <p className="text-[#f5f3f0]/60 mb-6 leading-relaxed">
               I'm always interested in hearing about new projects and opportunities.
             </p>
-            <a
+            <motion.a
               href="mailto:Harshjha082004@gmail.com"
-              className="inline-block border-[#3b82f6]/50 hover:bg-[#3b82f6]/15 hover:border-[#3b82f6]/70 px-8 bg-transparent text-[#f5f3f0] text-sm border rounded-full font-semibold transition-all duration-300 button-glide py-3.5"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ type: "spring", stiffness: 400, damping: 10 }}
+              className="inline-block border-[#7c3aed]/50 hover:bg-[#7c3aed]/15 hover:border-[#7c3aed]/70 px-8 bg-transparent text-[#f5f3f0] text-sm border rounded-full font-semibold transition-all duration-300 py-3.5 hover:shadow-lg hover:shadow-[#7c3aed]/30"
             >
               Email : Harshjha082004@gmail.com
-            </a>
+            </motion.a>
           </div>
 
           {/* Social links */}
           <div className="flex-1 glide-in-right py-0 px-0 my-0 mx-0 md:text-right">
             <p className="text-sm text-[#f5f3f0]/50 mb-6 text-center md:text-right">Follow me on social media</p>
             <div className="flex gap-6 justify-center text-center items-center md:justify-end mx-0 my-0">
-              {socialLinks.map((social) => {
+              {socialLinks.map((social, index) => {
                 const Icon = social.name === "X" ? XIcon : social.icon
+                // Different animation effects for each button
+                const animationVariants = {
+                  0: { whileHover: { y: -8, scale: 1.15 }, transition: { type: "spring", stiffness: 300 } }, // Spring animation
+                  1: { whileHover: { rotate: 10, scale: 1.2 }, transition: { duration: 0.2 } }, // Rotation
+                  2: { whileHover: { scale: 1.25 }, transition: { type: "spring", stiffness: 400, damping: 8 } }, // Smooth scaling
+                  3: { whileHover: { y: -6, rotateZ: -5, scale: 1.18 }, transition: { duration: 0.3 } }, // Combined
+                }
+                const variant = animationVariants[index as keyof typeof animationVariants] || animationVariants[0]
+                
                 return (
-                  <a
+                  <motion.a
                     key={social.name}
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.name}
-                    className={`inline-flex items-center justify-center w-12 h-12 rounded-full ${social.borderColor} ${social.color} border-2 bg-transparent transition-all duration-300 hover:scale-110 ${social.hoverColor}`}
+                    whileHover={variant.whileHover}
+                    whileTap={{ scale: 0.9 }}
+                    transition={variant.transition}
+                    className={`inline-flex items-center justify-center w-12 h-12 rounded-full ${social.borderColor} ${social.color} border-2 bg-transparent ${social.hoverColor} cursor-pointer`}
                   >
                     <Icon className="w-5 h-5" />
-                  </a>
+                  </motion.a>
                 )
               })}
             </div>

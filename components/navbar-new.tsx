@@ -73,16 +73,7 @@ export function NavbarNew() {
           ))}
         </div>
 
-        {/* CTA Button */}
-        <motion.a
-          href="/HarshKumarJha-Resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          whileHover={{ scale: 1.05 }}
-          className="hidden md:block px-6 py-2 rounded-lg bg-gradient-to-r from-[#7c3aed] to-[#a78bfa] text-white font-semibold text-sm hover:shadow-lg hover:shadow-[#7c3aed]/50 transition-all"
-        >
-          Resume
-        </motion.a>
+
       </div>
     </motion.nav>
   )

@@ -8,7 +8,7 @@ const CHARS = '!@#$%^&*()_+-=[]{}|;:,.<>?/~`ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghij
 export function LoadingScreen() {
   const [isLoading, setIsLoading] = useState(true)
   const [progress, setProgress] = useState(0)
-  const [displayText, setDisplayText] = useState('HARSH KUMAR JHA')
+  const [displayText, setDisplayText] = useState('HARSH JHA')
   const [isScrambling, setIsScrambling] = useState(true)
 
   // Text scramble effect
@@ -16,10 +16,10 @@ export function LoadingScreen() {
     if (!isScrambling) return
 
     let iteration = 0
-    const maxIterations = 'HARSH KUMAR JHA'.length
+    const maxIterations = 'HARSH JHA'.length
 
     const interval = setInterval(() => {
-      const scrambled = 'HARSH KUMAR JHA'
+      const scrambled = 'HARSH JHA'
         .split('')
         .map((char, index) => {
           if (index < iteration) {

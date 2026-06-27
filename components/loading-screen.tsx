@@ -16,10 +16,10 @@ export function LoadingScreen() {
     if (!isScrambling) return
 
     let iteration = 0
-    const maxIterations = 'HARSH JHA'.length
+    const maxIterations = 'HARSH KUMAR JHA'.length
 
     const interval = setInterval(() => {
-      const scrambled = 'HARSH JHA'
+      const scrambled = 'HARSH KUMAR JHA'
         .split('')
         .map((char, index) => {
           if (index < iteration) {

@@ -73,7 +73,7 @@ export function LoadingScreen() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8 }}
             className="relative"
           >
             <h1 className="text-7xl md:text-9xl font-black tracking-tight text-center leading-none">

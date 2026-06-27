@@ -103,8 +103,8 @@ export function HeroNew() {
             >
               {[
                 { label: 'GitHub', href: 'https://github.com/Harshj00' },
-                { label: 'LinkedIn', href: 'https://linkedin.com' },
-                { label: 'Twitter', href: 'https://www.linkedin.com/in/harshgod/' },
+                { label: 'LinkedIn', href: 'https://www.linkedin.com/in/harshgod/' },
+                { label: 'Twitter', href: 'https://x.com/harsh_j0' },
               ].map((link) => (
                 <a
                   key={link.label}

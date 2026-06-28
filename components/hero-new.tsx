@@ -1,8 +1,13 @@
 'use client'
 
 import Image from 'next/image'
-import { motion } from 'framer-motion'
-import { useScroll, useTransform } from 'framer-motion'
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useMotionValue,
+  useSpring,
+} from 'framer-motion'
 import { useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { ArrowRight } from 'lucide-react'

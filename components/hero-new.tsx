@@ -21,7 +21,10 @@ export function HeroNew() {
   const imageScale = useTransform(scrollY, [0, 400], [1, 0.8])
 
   return (
-    <section ref={containerRef} className="relative w-full min-h-screen bg-black overflow-hidden">
+    <section
+  ref={containerRef}
+  className="relative w-full min-h-screen flex items-center overflow-hidden bg-black"
+>
 
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 lg:py-32">

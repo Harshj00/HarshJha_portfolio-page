@@ -243,72 +243,175 @@ export function HeroNew() {
 
             {/* -------- PART 2 STARTS HERE -------- */}
 
-            {/* Social Links */}
+                       {/* Social Links */}
+
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.7 }}
-              className="flex gap-6 pt-8 border-t border-[#334155]"
+              variants={item}
+              className="flex items-center gap-8 border-t border-slate-800 pt-8"
             >
-              {[
-                { label: 'GitHub', href: 'https://github.com/Harshj00' },
-                { label: 'LinkedIn', href: 'https://www.linkedin.com/in/harshgod/' },
-                { label: 'Twitter', href: 'https://x.com/harsh_j0' },
-              ].map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#94a3b8] hover:text-[#a78bfa] transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
+              <motion.a
+                whileHover={{ y: -4 }}
+                href="https://github.com/Harshj00"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-slate-400 transition hover:text-violet-400"
+              >
+                <Github className="h-5 w-5" />
+                GitHub
+              </motion.a>
+
+              <motion.a
+                whileHover={{ y: -4 }}
+                href="https://www.linkedin.com/in/harshgod/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-slate-400 transition hover:text-violet-400"
+              >
+                <Linkedin className="h-5 w-5" />
+                LinkedIn
+              </motion.a>
+
+              <motion.a
+                whileHover={{ y: -4 }}
+                href="https://x.com/harsh_j0"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-slate-400 transition hover:text-violet-400"
+              >
+                <Twitter className="h-5 w-5" />
+                Twitter
+              </motion.a>
             </motion.div>
           </motion.div>
 
-          {/* Right Content - Profile Image with Pixel Dissolve */}
+          {/* ================= RIGHT ================= */}
+
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, x: 50 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative flex justify-center"
-            style={{ opacity: imageOpacity, scale: imageScale }}
+            initial={{
+              opacity: 0,
+              x: 120,
+              scale: 0.9,
+            }}
+            animate={{
+              opacity: 1,
+              x: 0,
+              scale: 1,
+            }}
+            transition={{
+              duration: 1,
+              delay: 0.3,
+            }}
+            style={{
+              x,
+              y,
+              rotate: imageRotate,
+              scale: imageScale,
+              opacity: imageOpacity,
+            }}
+            className="relative flex justify-center lg:justify-end"
           >
-            <div className="relative w-[600px] h-[720px] flex items-end justify-center">
+            <div className="relative flex h-[760px] w-[620px] items-end justify-center">
 
-  {/* Purple Glow */}
-  <div className="absolute w-[600px] h-[600px] rounded-full bg-violet-600/20 blur-[140px]" />
+              {/* Glow 1 */}
 
-  <PixelDissolveImage
-    src="/harsh-headshot.png"
-    alt="Harsh Jha"
-    width={590}
-    height={760}
-    pixelSize={8}
-  />
+              <motion.div
+                animate={{
+                  scale: [1, 1.08, 1],
+                  opacity: [0.22, 0.35, 0.22],
+                }}
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="absolute h-[620px] w-[620px] rounded-full bg-violet-600/20 blur-[150px]"
+              />
 
-</div>
+              {/* Glow 2 */}
+
+              <motion.div
+                animate={{
+                  rotate: [0, 360],
+                }}
+                transition={{
+                  duration: 30,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                className="absolute h-[520px] w-[520px] rounded-full border border-violet-500/20"
+              />
+
+              {/* Floating Image */}
+
+              <motion.div
+                animate={{
+                  y: [0, -18, 0],
+                }}
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="relative z-20"
+              >
+                <PixelDissolveImage
+                  src="/harsh-headshot.png"
+                  alt="Harsh Jha"
+                  width={620}
+                  height={760}
+                  pixelSize={8}
+                />
+              </motion.div>
+
+            </div>
           </motion.div>
+
         </div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Bottom Fade */}
+
+      <div className="absolute bottom-0 left-0 h-48 w-full bg-gradient-to-b from-transparent to-black" />
+
+      {/* Scroll Indicator */}
+
       <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 1 }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+        initial={{
+          opacity: 0,
+        }}
+        animate={{
+          opacity: 1,
+        }}
+        transition={{
+          delay: 1.4,
+        }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2"
       >
         <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="w-6 h-10 border border-[#7c3aed] rounded-full flex items-start justify-center p-2"
+          animate={{
+            opacity: [1, 0.3, 1],
+          }}
+          transition={{
+            duration: 2,
+            repeat: Infinity,
+          }}
+          className="flex flex-col items-center gap-3"
         >
-          <motion.div className="w-1 h-2 bg-[#7c3aed] rounded-full" />
+          <Mouse className="h-6 w-6 text-violet-400" />
+
+          <motion.div
+            animate={{
+              y: [0, 12, 0],
+            }}
+            transition={{
+              duration: 1.8,
+              repeat: Infinity,
+            }}
+            className="h-10 w-[2px] rounded-full bg-gradient-to-b from-violet-500 to-transparent"
+          />
         </motion.div>
       </motion.div>
+
     </section>
   )
 }

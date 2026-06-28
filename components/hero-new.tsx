@@ -135,13 +135,20 @@ export function HeroNew() {
             className="relative flex justify-center"
             style={{ opacity: imageOpacity, scale: imageScale }}
           >
-            <PixelDissolveImage
-              src="/harsh-headshot.png"
-              alt="Harsh Jha"
-              width={400}
-              height={500}
-              pixelSize={12}
-            />
+            <div className="relative w-[600px] h-[720px] flex items-end justify-center">
+
+  {/* Purple Glow */}
+  <div className="absolute w-[600px] h-[600px] rounded-full bg-violet-600/20 blur-[140px]" />
+
+  <PixelDissolveImage
+    src="/harsh-headshot.png"
+    alt="Harsh Jha"
+    width={590}
+    height={760}
+    pixelSize={8}
+  />
+
+</div>
           </motion.div>
         </div>
       </div>

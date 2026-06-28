@@ -28,7 +28,7 @@ export function HeroNew() {
 
 
       <div className="relative z-10 max-w-[1500px] mx-auto px-6 lg:px-10 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-20 items-center">
+        <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-20 items-center">
           {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}

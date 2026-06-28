@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useEffect, useState } from 'react'
+import { useRef, useEffect } from 'react'
 import { useScroll } from 'framer-motion'
 import Image from 'next/image'
 
@@ -15,14 +15,11 @@ interface PixelDissolveImageProps {
 export function PixelDissolveImage({
   src,
   alt,
-  width = 400,
-  height = 500,
+  width = 620,
+  height = 760,
   pixelSize = 8,
 }: PixelDissolveImageProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const containerRef = useRef<HTMLDivElement>(null)
-  const imageRef = useRef<HTMLImageElement>(null)
-  const [isVisible, setIsVisible] = useState(true)
   const { scrollY } = useScroll()
 
   useEffect(() => {
@@ -33,80 +30,95 @@ export function PixelDissolveImage({
     if (!ctx) return
 
     const img = new window.Image()
-    img.crossOrigin = 'anonymous'
     img.src = src
 
     img.onload = () => {
-      const animate = () => {
-        const scrollProgress = Math.min(scrollY.get() / 500, 1)
-        
-        // Clear canvas
-        ctx.fillStyle = 'transparent'
-        ctx.clearRect(0, 0, canvas.width, canvas.height)
+      canvas.width = width
+      canvas.height = height
 
-        // Draw original image first
-        ctx.globalAlpha = 1 - scrollProgress * 0.7
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
-        ctx.globalAlpha = 1
+      const cols = Math.ceil(width / pixelSize)
+      const rows = Math.ceil(height / pixelSize)
 
-        // Draw pixelated version based on scroll
-        const pixelsToDissolve = Math.floor((canvas.width * canvas.height) / (pixelSize * pixelSize)) * scrollProgress
+      // Pre-generate random order (prevents flicker)
+      const pixels = []
 
-        for (let i = 0; i < pixelsToDissolve; i++) {
-          const randomX = Math.floor(Math.random() * (canvas.width / pixelSize)) * pixelSize
-          const randomY = Math.floor(Math.random() * (canvas.height / pixelSize)) * pixelSize
-
-          // Get pixel color
-          const imageData = ctx.getImageData(randomX, randomY, pixelSize, pixelSize)
-          const data = imageData.data
-
-          // Calculate average color
-          let r = 0, g = 0, b = 0
-          for (let j = 0; j < data.length; j += 4) {
-            r += data[j]
-            g += data[j + 1]
-            b += data[j + 2]
-          }
-          const pixelCount = data.length / 4
-          r = Math.floor(r / pixelCount)
-          g = Math.floor(g / pixelCount)
-          b = Math.floor(b / pixelCount)
-
-          // Draw dissolving pixel with purple tint
-          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${1 - scrollProgress})`
-          ctx.fillRect(randomX, randomY, pixelSize, pixelSize)
-
-          // Add purple glow
-          if (scrollProgress > 0.3) {
-            ctx.fillStyle = `rgba(124, 58, 237, ${(scrollProgress - 0.3) * 0.5})`
-            ctx.fillRect(randomX, randomY, pixelSize, pixelSize)
-          }
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          pixels.push({
+            x: x * pixelSize,
+            y: y * pixelSize,
+            r: Math.random(),
+          })
         }
-
-        requestAnimationFrame(animate)
       }
 
-      animate()
+      pixels.sort((a, b) => a.r - b.r)
+
+      const render = () => {
+        const progress = Math.min(scrollY.get() / 450, 1)
+
+        ctx.clearRect(0, 0, width, height)
+
+        ctx.drawImage(img, 0, 0, width, height)
+
+        const dissolveCount = Math.floor(
+          pixels.length * progress
+        )
+
+        ctx.save()
+
+        for (let i = 0; i < dissolveCount; i++) {
+          const p = pixels[i]
+
+          ctx.fillStyle = `rgba(124,58,237,${
+            0.18 + progress * 0.45
+          })`
+
+          ctx.fillRect(
+            p.x,
+            p.y,
+            pixelSize,
+            pixelSize
+          )
+        }
+
+        ctx.restore()
+
+        requestAnimationFrame(render)
+      }
+
+      render()
     }
-  }, [src, pixelSize, scrollY])
+  }, [scrollY, src, width, height, pixelSize])
 
   return (
-    <div ref={containerRef} className="relative inline-block">
+    <div
+      className="
+      relative
+      overflow-visible
+      select-none
+      "
+    >
       <canvas
         ref={canvasRef}
-        width={width}
-        height={height}
-        className="rounded-lg"
+        className="
+        h-auto
+        w-full
+        rounded-3xl
+        drop-shadow-[0_40px_120px_rgba(124,58,237,.35)]
+        "
+        style={{
+          maxWidth: width,
+        }}
       />
+
       <Image
-        ref={imageRef}
         src={src}
         alt={alt}
         width={width}
         height={height}
-        className="absolute top-0 left-0 rounded-lg pointer-events-none"
-        style={{ opacity: 0 }}
         priority
+        className="hidden"
       />
     </div>
   )

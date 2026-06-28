@@ -355,12 +355,12 @@ export function HeroNew() {
                 className="relative z-20"
               >
                 <PixelDissolveImage
-                  src="/harsh-headshot.png"
-                  alt="Harsh Jha"
-                  width={620}
-                  height={760}
-                  pixelSize={8}
-                />
+                src="/harsh-headshot.png"
+                alt="Harsh Jha"
+                width={700}
+                height={860}
+                pixelSize={6}
+              />
               </motion.div>
 
             </div>

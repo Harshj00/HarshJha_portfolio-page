@@ -1,106 +1,247 @@
 'use client'
 
-import Image from 'next/image'
 import {
   motion,
-  useScroll,
-  useTransform,
   useMotionValue,
   useSpring,
+  useScroll,
+  useTransform,
 } from 'framer-motion'
 import { useRef } from 'react'
 import { Button } from '@/components/ui/button'
-import { ArrowRight } from 'lucide-react'
+import {
+  ArrowRight,
+  Github,
+  Linkedin,
+  Twitter,
+  Mouse,
+} from 'lucide-react'
+
 import { TerminalBox } from './terminal-box'
 import { PixelDissolveImage } from './pixel-dissolve-image'
 
 export function HeroNew() {
   const containerRef = useRef<HTMLDivElement>(null)
+
+  /* ------------------------- Scroll Animation ------------------------- */
+
   const { scrollY } = useScroll()
-  const imageOpacity = useTransform(scrollY, [0, 400], [1, 0])
-  const imageScale = useTransform(scrollY, [0, 400], [1, 0.8])
+
+  const imageScale = useTransform(scrollY, [0, 600], [1, 0.92])
+
+  const imageOpacity = useTransform(scrollY, [0, 500], [1, 0])
+
+  const imageRotate = useTransform(scrollY, [0, 600], [0, 6])
+
+  /* ------------------------- Mouse Parallax -------------------------- */
+
+  const mouseX = useMotionValue(0)
+  const mouseY = useMotionValue(0)
+
+  const x = useSpring(mouseX, {
+    stiffness: 80,
+    damping: 18,
+  })
+
+  const y = useSpring(mouseY, {
+    stiffness: 80,
+    damping: 18,
+  })
+
+  const handleMouseMove = (
+    e: React.MouseEvent<HTMLDivElement>
+  ) => {
+    mouseX.set(
+      (e.clientX - window.innerWidth / 2) / 35
+    )
+
+    mouseY.set(
+      (e.clientY - window.innerHeight / 2) / 35
+    )
+  }
+
+  /* ---------------------------- Variants ----------------------------- */
+
+  const container = {
+    hidden: {},
+    show: {
+      transition: {
+        staggerChildren: 0.18,
+      },
+    },
+  }
+
+  const item = {
+    hidden: {
+      opacity: 0,
+      y: 35,
+    },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.8,
+      },
+    },
+  }
 
   return (
     <section
-  ref={containerRef}
-  className="relative w-full min-h-screen flex items-center overflow-hidden bg-black"
->
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      className="relative flex min-h-screen items-center overflow-hidden bg-black"
+    >
 
+      {/* ---------------- Background Grid ---------------- */}
 
-      <div className="relative z-10 max-w-[1500px] mx-auto px-6 lg:px-10 py-10">
-        <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-20 items-center">
-          {/* Left Content */}
+      <div
+        className="absolute inset-0 opacity-[0.04]"
+        style={{
+          backgroundImage: `
+            linear-gradient(rgba(255,255,255,.4) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,.4) 1px, transparent 1px)
+          `,
+          backgroundSize: '70px 70px',
+        }}
+      />
+
+      {/* Purple Glow */}
+
+      <div className="absolute left-1/2 top-1/2 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-700/20 blur-[180px]" />
+
+      {/* Gradient */}
+
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(124,58,237,.25),transparent_60%)]" />
+
+      {/* Blur */}
+
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/10 to-black" />
+
+      {/* ---------------- Main Container ---------------- */}
+
+      <div className="relative z-20 mx-auto flex w-full max-w-[1500px] items-center px-6 py-12 lg:px-12">
+
+        <div className="grid w-full items-center gap-20 lg:grid-cols-[1.1fr_0.9fr]">
+
+          {/* ================= LEFT ================= */}
+
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
+            variants={container}
+            initial="hidden"
+            animate="show"
             className="space-y-8"
           >
-            <div>
-              <motion.h2
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-sm uppercase tracking-widest text-[#a78bfa] font-semibold mb-4"
-              >
-                Hi, I'm
-              </motion.h2>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="text-6xl md:text-7xl xl:text-[7rem] leading-[0.9] tracking-[-3px] font-bold text-[#f5f3f0] leading-tight mb-4 sm:mb-6"
-              >
-                Harsh <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#a78bfa] to-[#7c3aed]">Jha</span>
-              </motion.h1>
+            {/* Small Intro */}
 
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                className="text-base sm:text-lg text-[#cbd5e1] leading-relaxed max-w-lg"
-              >
-                Building Intelligent Software That Solves Real Problems
-              </motion.p>
-            </div>
+            <motion.p
+              variants={item}
+              className="uppercase tracking-[6px] text-[#9f7aea] text-sm font-semibold"
+            >
+              Hi, I'm
+            </motion.p>
 
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.5 }}
-                className="text-[#94a3b8] max-w-lg leading-relaxed"
-              >
-                Full-stack developer & AI enthusiast with expertise in building production-grade systems using Java, Python, React, and cutting-edge AI technologies.
-              </motion.p>
+            {/* Name */}
 
-              {/* Terminal Component */}
-              <TerminalBox />
+            <motion.div variants={item}>
+
+              <h1 className="leading-[0.9] tracking-[-5px] text-[#F5F3F0] font-black">
+
+                <span className="block text-6xl md:text-7xl xl:text-[7rem]">
+                  Harsh
+                </span>
+
+                <span className="block bg-gradient-to-r from-[#a78bfa] via-[#8b5cf6] to-[#7c3aed] bg-clip-text text-6xl text-transparent md:text-7xl xl:text-[7rem]">
+                  Jha
+                </span>
+
+              </h1>
+
+            </motion.div>
+
+            {/* Tagline */}
+
+            <motion.h2
+              variants={item}
+              className="max-w-2xl text-xl leading-relaxed text-slate-300 md:text-2xl"
+            >
+              Building Intelligent Software That Solves
+              Real Problems.
+            </motion.h2>
+
+            {/* Description */}
+
+            <motion.p
+              variants={item}
+              className="max-w-xl text-[17px] leading-8 text-slate-400"
+            >
+              Full-Stack Developer & AI Enthusiast passionate
+              about crafting production-grade applications
+              using Java, Python, React, Next.js and modern
+              AI technologies while creating beautiful user
+              experiences.
+            </motion.p>
+
+            {/* Terminal */}
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-              className="flex gap-4"
+              variants={item}
+              className="max-w-[650px]"
             >
-              <Button
-                asChild
-                className="bg-gradient-to-r from-[#7c3aed] to-[#a78bfa] text-white hover:shadow-lg hover:shadow-[#7c3aed]/50 px-8 py-6 rounded-lg text-base font-semibold transition-all"
-              >
-                <a href="#work" className="inline-flex items-center gap-2">
-                  Explore My Work <ArrowRight className="w-4 h-4" />
-                </a>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="border-[#334155] text-[#cbd5e1] hover:bg-[#1a2847] px-8 py-6 rounded-lg text-base font-semibold"
-              >
-                <a href="/HarshKumarJha-Resume.pdf" target="_blank" rel="noopener noreferrer">
-                  Resume
-                </a>
-              </Button>
+              <TerminalBox />
             </motion.div>
+
+            {/* Buttons */}
+
+            <motion.div
+              variants={item}
+              className="flex flex-wrap gap-5 pt-3"
+            >
+
+              <motion.div
+                whileHover={{
+                  scale: 1.05,
+                  boxShadow:
+                    '0 0 40px rgba(124,58,237,.45)',
+                }}
+              >
+                <Button
+                  asChild
+                  className="rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#a78bfa] px-8 py-7 text-base font-semibold"
+                >
+                  <a
+                    href="#work"
+                    className="flex items-center gap-2"
+                  >
+                    Explore My Work
+
+                    <ArrowRight className="h-5 w-5" />
+                  </a>
+                </Button>
+              </motion.div>
+
+              <motion.div
+                whileHover={{
+                  scale: 1.05,
+                }}
+              >
+                <Button
+                  variant="outline"
+                  asChild
+                  className="rounded-xl border-slate-700 bg-transparent px-8 py-7 text-base text-slate-200 hover:bg-slate-900"
+                >
+                  <a
+                    href="/HarshKumarJha-Resume.pdf"
+                    target="_blank"
+                  >
+                    Resume
+                  </a>
+                </Button>
+              </motion.div>
+
+            </motion.div>
+
+            {/* -------- PART 2 STARTS HERE -------- */}
 
             {/* Social Links */}
             <motion.div

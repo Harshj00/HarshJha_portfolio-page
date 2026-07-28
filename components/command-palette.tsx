@@ -152,7 +152,7 @@ export function CommandPalette() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsOpen(false)}
-            className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"
+            className="fixed inset-0 z-50 bg-black/10 backdrop-blur-sm"
           />
         )}
       </AnimatePresence>
@@ -166,7 +166,7 @@ export function CommandPalette() {
             exit={{ opacity: 0, scale: 0.95, y: -20 }}
             className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-xl mx-4"
           >
-            <div className="rounded-3xl bg-black border border-white/10 shadow-2xl overflow-hidden">
+            <div className="rounded-3xl bg-transparent border border-white/10 shadow-2xl overflow-hidden">
               {/* Search Input */}
               <div className="p-4 border-b border-white/10 flex items-center gap-3">
                 <Search className="w-5 h-5 text-[#7c3aed] flex-shrink-0" />

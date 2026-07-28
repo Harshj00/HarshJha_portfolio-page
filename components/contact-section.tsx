@@ -97,7 +97,7 @@ export function ContactSection() {
   }
 
   return (
-    <section className="relative py-24 md:py-40 px-4 sm:px-6 lg:px-8 bg-black border-b border-[#1a1a1a]" id="contact">
+    <section className="relative py-24 md:py-40 px-4 sm:px-6 lg:px-8 bg-transparent border-b border-[#1a1a1a]" id="contact">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div

@@ -56,7 +56,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-background">
-      <body className="font-sans antialiased overflow-x-hidden bg-black">
+      <body className="font-sans antialiased overflow-x-hidden bg-transparent">
   {/* Global Background */}
   <div
     className="fixed inset-0 -z-50"
@@ -69,7 +69,7 @@ export default function RootLayout({
   />
 
   {/* Dark Overlay */}
-  <div className="fixed inset-0 -z-40 bg-black/55" />
+  <div className="fixed inset-0 -z-40 bg-black/10" />
 
   {/* Ambient Purple Glow */}
   <div className="fixed inset-0 -z-30 bg-[radial-gradient(circle_at_top_right,rgba(139,92,246,0.18),transparent_45%)]" />

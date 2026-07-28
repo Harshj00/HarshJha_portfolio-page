@@ -47,7 +47,7 @@ const certifications = [
 export function CertificationsSection() {
   return (
     <section
-      className="relative py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-black border-b border-[#1a1a1a]"
+      className="relative py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-transparent border-b border-[#1a1a1a]"
       id="certifications"
     >
       <motion.div

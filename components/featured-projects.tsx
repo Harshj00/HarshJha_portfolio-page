@@ -86,7 +86,7 @@ function ProjectButton({
 export function FeaturedProjects() {
   return (
     <section
-      className="relative py-24 md:py-40 px-4 sm:px-6 lg:px-8 bg-black border-b border-[#1a1a1a]"
+      className="relative py-24 md:py-40 px-4 sm:px-6 lg:px-8 bg-transparent border-b border-[#1a1a1a]"
       id="projects"
     >
       <div className="relative z-10 max-w-7xl mx-auto">

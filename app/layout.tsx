@@ -56,27 +56,34 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-background">
-      <body 
-        className={`font-sans antialiased`}
-        style={{
-          backgroundImage: 'url(/images/backgrounds/Bg.jpg)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-          backgroundAttachment: 'fixed',
-        }}
-      >
-        {/* Global background layers */}
-        <div className="fixed inset-0 bg-black/70 pointer-events-none z-0" />
-        <div className="fixed inset-0 bg-gradient-to-br from-violet-900/10 via-transparent to-blue-900/10 pointer-events-none z-0" />
-        
-        {/* Content */}
-        <div className="relative z-10">
-          {children}
-        </div>
-        
-        <Analytics />
-      </body>
+      <body className="font-sans antialiased overflow-x-hidden bg-black">
+  {/* Global Background */}
+  <div
+    className="fixed inset-0 -z-50"
+    style={{
+      backgroundImage: "url('/images/backgrounds/Bg.jpg')",
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+      backgroundRepeat: "no-repeat",
+    }}
+  />
+
+  {/* Dark Overlay */}
+  <div className="fixed inset-0 -z-40 bg-black/55" />
+
+  {/* Ambient Purple Glow */}
+  <div className="fixed inset-0 -z-30 bg-[radial-gradient(circle_at_top_right,rgba(139,92,246,0.18),transparent_45%)]" />
+
+  {/* Ambient Blue Glow */}
+  <div className="fixed inset-0 -z-20 bg-[radial-gradient(circle_at_bottom_left,rgba(59,130,246,0.12),transparent_45%)]" />
+
+  {/* Website */}
+  <div className="relative z-10">
+    {children}
+  </div>
+
+  <Analytics />
+</body>
     </html>
   )
 }

@@ -102,7 +102,7 @@ export function TerminalBox() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.7 }}
-      className="mt-12 p-6 bg-black/40 border border-[#334155] rounded-lg backdrop-blur-sm font-mono text-sm"
+      className="mt-12 p-6 bg-black/10 border border-[#334155] rounded-lg backdrop-blur-sm font-mono text-sm"
     >
       {/* Terminal header with traffic lights */}
       <div className="flex items-center gap-2 mb-4 pb-4 border-b border-[#334155]">

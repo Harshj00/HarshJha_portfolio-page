@@ -49,7 +49,7 @@ export function NavbarFloating() {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="rounded-full bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl px-6 py-3"
+        className="rounded-full bg-black/10 backdrop-blur-xl border border-white/10 shadow-2xl px-6 py-3"
       >
         <div className="flex items-center gap-8">
           {navItems.map((item) => (

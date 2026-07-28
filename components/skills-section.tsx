@@ -6,18 +6,23 @@ import { Code2, Cloud, Brain } from "lucide-react"
 const skillRows = [
   {
     title: "Languages",
-    skills: ["Java", "Python", "C++", "JavaScript", "TypeScript", "SQL"],
+    skills: ["Java", "Python", "C", "C++", "JavaScript", "TypeScript", "SQL"],
     icon: Code2,
   },
   {
-    title: "Frameworks",
-    skills: ["Spring Boot", "React", "Next.js", "Tailwind CSS", "Node.js", "REST API"],
+    title: "Frameworks & Libraries",
+    skills: ["Spring Boot", "React", "Tailwind CSS", "PyTorch", "scikit-learn", "NumPy", "Pandas", "OpenCV", "Hugging Face", "JUnit"],
     icon: Code2,
   },
   {
-    title: "Cloud & AI",
-    skills: ["Oracle Cloud", "Generative AI", "PyTorch", "Machine Learning", "Data Structures", "Algorithms", "Git", "GitHub", "Docker"],
+    title: "Cloud & Tools",
+    skills: ["Oracle Cloud Infrastructure (OCI)", "Git", "GitHub", "Docker", "Linux/Unix", "Bash", "Jupyter Notebook", "VS Code","Google Colab"],
     icon: Cloud,
+  },
+  {
+    title: "CS Fundamentals",
+    skills: ["Data Structures & Algorithms", "OOP", "System Design", "DBMS", "REST APIs", "Agile/Scrum"],
+    icon: Code2,
   },
 ]
 
@@ -33,15 +38,20 @@ function SkillPill({ skill }: { skill: string }) {
 }
 
 function SkillMarquee({ skills, direction = "left" }: { skills: string[]; direction?: "left" | "right" }) {
-  const duplicatedSkills = [...skills, ...skills, ...skills]
+  // Ensure the base list is long enough to cover wide screens before duplicating.
+  // Repeat the source list until we have at least 14 pills, then duplicate that x2.
+  const MIN_PILLS = 14
+  const repeatCount = Math.max(1, Math.ceil(MIN_PILLS / skills.length))
+  const paddedSkills = Array.from({ length: repeatCount }, () => skills).flat()
+  const duplicatedSkills = [...paddedSkills, ...paddedSkills]
 
   return (
     <div className="w-full overflow-hidden">
       <motion.div
-        animate={{ x: direction === "left" ? -1000 : 1000 }}
-        transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-        whileHover={{ animationPlayState: "paused" }}
-        className="flex gap-6 min-w-fit"
+        animate={{ x: direction === "left" ? "-50%" : "0%" }}
+        initial={{ x: direction === "left" ? "0%" : "-50%" }}
+        transition={{ duration: 25 * repeatCount, repeat: Infinity, ease: "linear" }}
+        className="flex gap-6 w-max"
       >
         {duplicatedSkills.map((skill, index) => (
           <SkillPill key={`${skill}-${index}`} skill={skill} />

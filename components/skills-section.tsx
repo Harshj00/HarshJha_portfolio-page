@@ -16,7 +16,7 @@ const skillRows = [
   },
   {
     title: "Cloud & Tools",
-    skills: ["Oracle Cloud Infrastructure (OCI)", "Git", "GitHub", "Docker", "Linux/Unix", "Bash", "Jupyter Notebook", "VS Code","Google Colab"],
+    skills: ["Oracle Cloud Infrastructure (OCI)", "Git", "GitHub", "Figma", "Docker", "Linux/Unix", "Bash", "Jupyter Notebook", "VS Code","Google Colab"],
     icon: Cloud,
   },
   {

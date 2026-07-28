@@ -59,7 +59,7 @@ export default function RootLayout({
       <body 
         className={`font-sans antialiased`}
         style={{
-          backgroundImage: 'url(/images/backgrounds/starfield.png)',
+          backgroundImage: 'url(/images/backgrounds/Bg.jpg)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',

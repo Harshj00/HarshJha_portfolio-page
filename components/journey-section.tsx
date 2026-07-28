@@ -37,7 +37,7 @@ const milestones = [
 
 export function JourneySection() {
   return (
-    <section id="journey" className="relative py-24 md:py-40 px-6 bg-black border-b border-[#1a1a1a]">
+    <section id="journey" className="relative py-24 md:py-40 px-6 bg-transparent border-b border-[#1a1a1a]">
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <motion.div

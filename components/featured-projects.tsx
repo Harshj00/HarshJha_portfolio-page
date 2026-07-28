@@ -120,7 +120,7 @@ export function FeaturedProjects() {
                 {/* Preview Image */}
                 <motion.div
                   whileHover={{ scale: 1.03 }}
-                  className="relative w-full h-48 rounded-2xl overflow-hidden mb-6 bg-black/20"
+                  className="relative w-full h-48 rounded-2xl overflow-hidden mb-6 bg-black/10"
                 >
                   <Image
                     src={project.image}

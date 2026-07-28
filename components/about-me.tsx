@@ -73,15 +73,15 @@ export function AboutMe() {
   }, [])
 
   const stats = [
-    { value: 4, suffix: "+", label: "Projects Shipped" },
+    { value: 5, suffix: "+", label: "Projects Shipped" },
     { value: 4, suffix: "", label: "Oracle Cloud Certifications" },
-    { value: 20, suffix: "+", label: "Technologies Mastered" },
-    { value: 1, suffix: "", label: "AI & Web Internship" },
+    { value: 25, suffix: "+", label: "Technologies Mastered" },
+    { value: 2, suffix: "", label: "AI & Web Development Internship" },
   ]
 
   const quickFacts = {
     education: "B.Tech Computer Science & Engineering",
-    year: "2023–2027",
+    year: "K.R. Mangalam University | 2023-27",
     location: "New Delhi, India",
     focus: ["Full Stack", "AI", "Backend", "Cloud"],
     languages: ["Java", "Python", "React", "Spring Boot"],

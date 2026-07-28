@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ExternalLink, Github } from "lucide-react"
 import { motion } from "framer-motion"
+import Image from "next/image"
 
 const projects = [
   {
@@ -12,8 +13,9 @@ const projects = [
     title: "ConsultCA",
     description: "AI-powered legal & financial advisory platform.",
     tags: ["React", "Tailwind CSS", "Supabase", "OpenAI API"],
+    image: "/images/projects/consultca.png",
     live: "https://consultca.lovable.app/",
-    github: null,
+    github: "https://github.com/Harshj00/ConsultCA",
   },
   {
     id: 2,
@@ -21,8 +23,9 @@ const projects = [
     title: "HarshTrains",
     description: "AI-powered computer vision fitness coaching application.",
     tags: ["JavaScript", "REST APIs", "HTML", "Computer Vision"],
+    image: "/images/projects/harshtrains.png",
     live: "https://harshtrains.netlify.app/",
-    github: null,
+    github: "https://github.com/Harshj00/HarshTrains",
   },
   {
     id: 3,
@@ -30,6 +33,7 @@ const projects = [
     title: "Greenhouse Gas Prediction",
     description: "Machine Learning model predicting greenhouse gas emissions.",
     tags: ["Python", "Pandas", "Scikit-Learn", "Linear Regression"],
+    image: "/images/projects/ghg-prediction.png",
     live: null,
     github: "https://github.com/Harshj00/GHG-Emission-Prediction-Model",
   },
@@ -39,8 +43,19 @@ const projects = [
     title: "House Price Prediction",
     description: "Machine Learning model predicting housing prices using XGBoost.",
     tags: ["Python", "XGBoost", "Scikit-Learn"],
+    image: "/images/projects/house-price.png",
     live: null,
     github: "https://github.com/Harshj00/PROJECTS",
+  },
+  {
+    id: 5,
+    number: 5,
+    title: "OpenEnv",
+    description: "Modern environment and sustainability platform built with modern web technologies.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js"],
+    image: "/images/projects/openenv.png",
+    live: null,
+    github: "https://github.com/Harshj00/OpenEnv",
   },
 ]
 
@@ -101,26 +116,39 @@ export function FeaturedProjects() {
               whileHover={{ y: -4 }}
               className="group h-full"
             >
-              <div className="h-full p-8 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-[#7c3aed]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#7c3aed]/20 flex flex-col">
+              <div className="h-full p-6 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-[#7c3aed]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#7c3aed]/20 flex flex-col">
+                {/* Preview Image */}
+                <motion.div
+                  whileHover={{ scale: 1.03 }}
+                  className="relative w-full h-48 rounded-2xl overflow-hidden mb-6 bg-black/20"
+                >
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    className="object-cover group-hover:opacity-95 transition-opacity duration-300"
+                  />
+                </motion.div>
+
                 {/* Top Left: Project Number */}
-                <div className="flex items-start justify-between mb-4">
+                <div className="flex items-start justify-between mb-3">
                   <span className="text-sm text-[#7c3aed] font-mono font-semibold tracking-widest">
                     {String(project.number).padStart(2, '0')}
                   </span>
                 </div>
 
                 {/* Project Title */}
-                <h3 className="text-2xl md:text-3xl font-bold text-[#f5f3f0] mb-3 group-hover:text-[#a78bfa] transition-colors duration-300">
+                <h3 className="text-2xl md:text-3xl font-bold text-[#f5f3f0] mb-2 group-hover:text-[#a78bfa] transition-colors duration-300">
                   {project.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-[#cbd5e1] text-sm leading-relaxed mb-6 flex-grow">
+                <p className="text-[#cbd5e1] text-sm leading-relaxed mb-4 flex-grow">
                   {project.description}
                 </p>
 
                 {/* Tech Badges */}
-                <div className="flex flex-wrap gap-2 mb-6 pt-4 border-t border-white/10">
+                <div className="flex flex-wrap gap-2 mb-5">
                   {project.tags.map((tag) => (
                     <motion.div
                       key={tag}

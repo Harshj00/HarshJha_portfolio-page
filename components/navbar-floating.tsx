@@ -81,22 +81,26 @@ export function NavbarFloating() {
         </div>
       </motion.nav>
 
-      {/* Command Palette Button on the Right */}
+      {/* Command Palette Button on the Right - Premium Styling */}
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.6, delay: 0.1 }}
-        className="rounded-full bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl px-4 py-3"
+        className="group relative rounded-full bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl hover:shadow-xl hover:shadow-[#7c3aed]/30 px-4 py-3 transition-all duration-300"
       >
+        {/* Subtle glow on hover */}
+        <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#7c3aed]/0 via-[#7c3aed]/0 to-[#7c3aed]/0 group-hover:from-[#7c3aed]/10 group-hover:to-[#7c3aed]/5 transition-all duration-300 opacity-0 group-hover:opacity-100" />
+        
         <motion.button
           whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
           onClick={() => {
             const event = new KeyboardEvent('keydown', { key: 'k', ctrlKey: true })
             window.dispatchEvent(event)
           }}
-          className="flex items-center gap-2 text-[#cbd5e1] hover:text-[#a78bfa] transition-colors text-sm font-medium"
+          className="relative flex items-center gap-2 text-[#cbd5e1] hover:text-[#a78bfa] transition-colors text-sm font-medium"
         >
-          <span className="text-xs text-[#7c3aed] font-semibold">⌘K</span>
+          <span className="text-xs text-[#7c3aed] font-semibold group-hover:text-[#a78bfa] transition-colors">⌘K</span>
         </motion.button>
       </motion.div>
     </div>

@@ -56,8 +56,25 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-background">
-      <body className={`font-sans antialiased`}>
-        {children}
+      <body 
+        className={`font-sans antialiased`}
+        style={{
+          backgroundImage: 'url(/images/backgrounds/starfield.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          backgroundAttachment: 'fixed',
+        }}
+      >
+        {/* Global background layers */}
+        <div className="fixed inset-0 bg-black/70 pointer-events-none z-0" />
+        <div className="fixed inset-0 bg-gradient-to-br from-violet-900/10 via-transparent to-blue-900/10 pointer-events-none z-0" />
+        
+        {/* Content */}
+        <div className="relative z-10">
+          {children}
+        </div>
+        
         <Analytics />
       </body>
     </html>

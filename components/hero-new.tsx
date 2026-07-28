@@ -168,7 +168,14 @@ export function HeroNew() {
                   className="rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#a78bfa] px-8 py-7 text-base font-semibold"
                 >
                   <a
-                    href="#work"
+                    href="#projects"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const element = document.getElementById('projects');
+                      if (element) {
+                        element.scrollIntoView({ behavior: 'smooth' });
+                      }
+                    }}
                     className="flex items-center gap-2"
                   >
                     Explore My Work
@@ -297,17 +304,19 @@ export function HeroNew() {
                 scale: 1.01,
               }}
               transition={{ duration: 0.3 }}
-              className="relative z-20 rounded-3xl border border-white/10 backdrop-blur-xl bg-white/5 p-1 shadow-2xl"
+              className="relative z-20 rounded-3xl border border-white/10 backdrop-blur-xl bg-white/[0.03] p-1 shadow-2xl overflow-hidden"
             >
               <div className="relative overflow-hidden rounded-3xl">
                 <Image
                   src="/harsh-portrait.png"
                   alt="Harsh Jha"
-                  width={560}
-                  height={700}
+                  width={680}
+                  height={850}
                   priority
                   className="rounded-3xl object-cover w-full h-auto"
                 />
+                {/* Subtle shadow beneath portrait */}
+                <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
               </div>
             </motion.div>
 

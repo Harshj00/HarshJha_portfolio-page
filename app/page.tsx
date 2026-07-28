@@ -8,7 +8,6 @@ import { CertificationsSection } from "@/components/certifications-section"
 import { JourneySection } from "@/components/journey-section"
 import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
-import { CommandPalette } from "@/components/command-palette"
 import { CursorGlowBackground } from "@/components/cursor-glow-background"
 
 export default function Home() {
@@ -39,7 +38,6 @@ export default function Home() {
         </section>
       </main>
       <Footer />
-      <CommandPalette />
     </>
   )
 }

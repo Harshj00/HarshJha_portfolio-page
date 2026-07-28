@@ -326,7 +326,7 @@ export function HeroNew() {
 
       {/* Bottom Fade */}
 
-      <div className="absolute bottom-0 left-0 h-48 w-full bg-gradient-to-b from-transparent to-black/40" />
+      <div className="absolute bottom-0 left-0 h-48 w-full bg-gradient-to-b from-transparent to-black/30" />
 
       {/* Scroll Indicator */}
 

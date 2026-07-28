@@ -2,6 +2,7 @@ import { LoadingScreen } from "@/components/loading-screen"
 import { NavbarNew } from "@/components/navbar-new"
 import { HeroNew } from "@/components/hero-new"
 import { AboutMe } from "@/components/about-me"
+import { SkillsSection } from "@/components/skills-section"
 import { FeaturedProjects } from "@/components/featured-projects"
 import { CertificationsSection } from "@/components/certifications-section"
 import { JourneySection } from "@/components/journey-section"
@@ -16,10 +17,13 @@ export default function Home() {
       <NavbarNew />
       <main className="w-full overflow-hidden relative bg-black">
         <HeroNew />
-        <section id="about">
+        <section id="about-me">
           <AboutMe />
         </section>
-        <section id="work">
+        <section id="skills">
+          <SkillsSection />
+        </section>
+        <section id="projects">
           <FeaturedProjects />
         </section>
         <section id="journey">

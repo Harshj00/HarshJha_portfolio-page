@@ -57,14 +57,14 @@ export function CertificationsSection() {
         viewport={{ once: true }}
         className="relative z-10 max-w-7xl mx-auto"
       >
-        <div className="mb-16 md:mb-20">
+        <div className="mb-16 md:mb-24">
           <h2 className="text-5xl md:text-7xl font-black text-[#f5f3f0] mb-2 tracking-tight">
-            CERTIFICATIONS
+            05 / CERTIFICATIONS
           </h2>
           <p className="text-sm text-[#7c3aed] tracking-widest">[ PROFESSIONAL CREDENTIALS ]</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {certifications.map((cert, index) => (
             <motion.a
               key={cert.id}
@@ -78,35 +78,35 @@ export function CertificationsSection() {
               viewport={{ once: true }}
               className="group h-full"
             >
-              <div className="relative overflow-hidden rounded-lg bg-white/10 backdrop-blur-md border border-white/20 hover:border-[#7c3aed]/50 transition-all duration-300 cursor-pointer p-6 h-full flex flex-col shadow-lg hover:shadow-2xl hover:shadow-[#7c3aed]/20">
+              <div className="relative overflow-hidden rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-[#7c3aed]/50 transition-all duration-300 cursor-pointer p-8 h-full flex flex-col hover:shadow-lg hover:shadow-[#7c3aed]/20">
                 {/* Glassmorphism background */}
                 <div className="absolute inset-0 bg-gradient-to-br from-[#7c3aed]/10 to-[#a78bfa]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                 <div className="relative z-10 flex flex-col h-full">
-                  {/* Image container */}
-                  <div className="relative w-full h-32 sm:h-36 mb-4 overflow-hidden rounded">
-                    <Image
-                      src={`/${cert.image}`}
-                      alt={cert.title}
-                      fill
-                      className="object-contain p-2 group-hover:scale-110 transition-transform duration-500"
-                    />
+                  {/* Icon area */}
+                  <div className="w-12 h-12 rounded-2xl bg-[#7c3aed]/20 border border-[#7c3aed]/30 flex items-center justify-center mb-6 group-hover:bg-[#7c3aed]/30 group-hover:border-[#7c3aed]/50 transition-all duration-300">
+                    <Award className="w-6 h-6 text-[#7c3aed]" />
                   </div>
 
                   {/* Content */}
-                  <h3 className="text-base sm:text-lg font-bold text-[#f5f3f0] mb-2 line-clamp-2 group-hover:text-[#a78bfa] transition-colors duration-300">
+                  <h3 className="text-xl font-bold text-[#f5f3f0] mb-2 group-hover:text-[#a78bfa] transition-colors duration-300">
                     {cert.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-[#7c3aed] font-semibold mb-1">{cert.issuer}</p>
-                  <p className="text-xs text-[#cbd5e1]/50 mb-3">{cert.date}</p>
+                  <p className="text-sm text-[#7c3aed] font-semibold mb-1">{cert.issuer}</p>
 
-                  <p className="text-xs sm:text-sm text-[#cbd5e1]/70 leading-relaxed flex-grow">
+                  <p className="text-sm text-[#cbd5e1]/70 leading-relaxed flex-grow mb-4">
                     {cert.description}
                   </p>
 
-                  {/* Bottom accent line */}
-                  <div className="mt-4 h-0.5 w-full bg-gradient-to-r from-[#7c3aed] to-[#a78bfa] opacity-40 group-hover:opacity-100 transition-all duration-300" />
+                  {/* View Credential Button */}
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="w-full px-4 py-2 rounded-lg bg-[#7c3aed]/15 border border-[#7c3aed]/30 text-[#a78bfa] hover:bg-[#7c3aed]/25 hover:border-[#7c3aed]/60 transition-all duration-300 text-sm font-medium"
+                  >
+                    View Credential
+                  </motion.button>
                 </div>
               </div>
             </motion.a>

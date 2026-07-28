@@ -5,33 +5,33 @@ import { motion } from 'framer-motion'
 const milestones = [
   {
     year: '2023',
-    title: 'Started Learning Computer Science',
-    description: 'Began my journey into computer science with a strong foundation in Data Structures and Algorithms, Object-Oriented Programming',
+    title: 'Started Computer Science',
+    description: 'Built strong foundations in Data Structures, Algorithms, and OOP',
   },
   {
     year: '2023',
-    title: 'First Web Development Projects',
-    description: 'Built my first full-stack applications using React, Node.js, and learned frontend-backend integration principles',
+    title: 'Started Full Stack Development',
+    description: 'Built React applications, learned APIs, backend development',
   },
   {
     year: '2024',
-    title: 'AI/ML Internship - Edunet Foundation',
-    description: 'Developed AI-powered systems, worked with LLMs, RAG architectures, and built production-grade machine learning pipelines',
+    title: 'AI Internship - Edunet Foundation',
+    description: 'Worked on LLMs, RAG, and Generative AI',
   },
   {
     year: '2024',
     title: 'Web Development Internship - TechOctanet',
-    description: 'Fixed production defects, implemented new features, and gained real-world experience in enterprise application development',
+    description: 'Resolved enterprise defects, built production-ready features',
   },
   {
     year: '2024',
     title: 'Oracle Cloud Certifications',
-    description: 'Achieved 4 professional certifications: Generative AI Professional, Developer Professional, Multi-Cloud Architect, and Foundations',
+    description: 'Earned Generative AI Professional, MultiCloud Architect Professional, Developer Professional, Foundations',
   },
   {
     year: '2025',
-    title: 'Ready for Software Engineering Roles',
-    description: 'Completed comprehensive portfolio with full-stack capabilities, AI/ML expertise, and production-ready systems',
+    title: 'Built Production Portfolio',
+    description: 'Ready for Full Stack and AI Engineering opportunities',
   },
 ]
 
@@ -45,9 +45,9 @@ export function JourneySection() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="mb-16"
+          className="mb-24"
         >
-          <h2 className="text-5xl md:text-7xl font-black text-[#f5f3f0] mb-2 tracking-tight">JOURNEY</h2>
+          <h2 className="text-5xl md:text-7xl font-black text-[#f5f3f0] mb-2 tracking-tight">04 / JOURNEY</h2>
           <p className="text-sm text-[#7c3aed] tracking-widest">[ MY STORY SO FAR ]</p>
         </motion.div>
 
@@ -72,7 +72,7 @@ export function JourneySection() {
                 <div className={`w-full ${index % 2 === 0 ? 'md:text-right md:w-1/2 md:pr-12' : 'md:w-1/2 md:pl-12'}`}>
                   <motion.div
                     whileHover={{ y: -5 }}
-                    className="group bg-black border border-[#334155] rounded-lg p-8 hover:border-[#7c3aed]/70 transition-all duration-300 relative overflow-hidden cursor-pointer"
+                    className="group p-8 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-[#7c3aed]/50 transition-all duration-300 relative overflow-hidden cursor-pointer hover:shadow-lg hover:shadow-[#7c3aed]/20"
                   >
                     {/* Gradient background on hover */}
                     <div className="absolute inset-0 bg-gradient-to-br from-[#7c3aed]/10 to-[#a78bfa]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

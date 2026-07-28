@@ -12,7 +12,7 @@ const certifications = [
     issuer: "Oracle",
     date: "2025",
     description: "Certified expertise in OCI Generative AI services and implementations",
-    image: "images/certifications/oracle-genai.png",
+    image: "images/certifications/oracle-genai.jpg",
     link: "https://drive.google.com/file/d/10fWS2v9nl5dTNhZ4jn8Z6AYN6emJnx3S/view",
   },
   {
@@ -21,7 +21,7 @@ const certifications = [
     issuer: "Oracle",
     date: "2025",
     description: "Advanced knowledge in multi-cloud architecture design and deployment",
-    image: "images/certifications/oracle-architect.png",
+    image: "images/certifications/oracle-architect.jpg",
     link: "https://drive.google.com/file/d/140oqhd7OTYCzYKQk2MU1Orq24QlSrRm6/view",
   },
   {
@@ -30,7 +30,7 @@ const certifications = [
     issuer: "Oracle",
     date: "2025",
     description: "Proficiency in developing applications on Oracle Cloud Infrastructure",
-    image: "images/certifications/oracle-developer.png",
+    image: "images/certifications/oracle-developer.jpg",
     link: "https://drive.google.com/file/d/1_ksrgzGOKjpDabI0XSfaqyBGIdynABAP/view",
   },
   {
@@ -39,7 +39,7 @@ const certifications = [
     issuer: "Infosys",
     date: "2025",
     description: "Proficiency in database design and SQL query optimization",
-    image: "images/certifications/infosys-sql.png",
+    image: "images/certifications/infosys-sql.jpg",
     link: "https://drive.google.com/file/d/1XcqCmDBMAAJv0T5lNLTT8GLuKyuqkFYa/view",
   },
 ]

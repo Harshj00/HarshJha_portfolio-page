@@ -18,7 +18,7 @@ import {
 } from 'lucide-react'
 
 import { TerminalBox } from './terminal-box'
-import { PixelDissolveImage } from './pixel-dissolve-image'
+import Image from 'next/image'
 
 export function HeroNew() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -354,13 +354,14 @@ export function HeroNew() {
                 }}
                 className="relative z-20"
               >
-                <PixelDissolveImage
-                src="/harsh-headshot.png"
-                alt="Harsh Jha"
-                width={700}
-                height={860}
-                pixelSize={6}
-              />
+                <Image
+                  src="/harsh-headshot.png"
+                  alt="Harsh Jha"
+                  width={700}
+                  height={860}
+                  priority
+                  className="rounded-lg"
+                />
               </motion.div>
 
             </div>

@@ -82,7 +82,7 @@ export function AboutMe() {
   const quickFacts = {
     education: "B.Tech Computer Science & Engineering",
     year: "2023–2027",
-    location: "West Delhi, Delhi",
+    location: "New Delhi, India",
     focus: ["Full Stack", "AI", "Backend", "Cloud"],
     languages: ["Java", "Python", "React", "Spring Boot"],
   }

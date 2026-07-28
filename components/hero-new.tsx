@@ -90,14 +90,14 @@ export function HeroNew() {
             className="space-y-8"
           >
 
-            {/* Small Intro */}
+            {/* Small Intro */} 
+          <motion.p 
+          variants={item} 
+          className="uppercase tracking-[6px] text-[#9f7aea] text-xl font-bold font-serif" 
+          > 
+          Hi, I'm 
+          </motion.p>
 
-            <motion.p
-              variants={item}
-              className="uppercase tracking-[6px] text-[#9f7aea] text-sm font-semibold"
-            >
-              Hi, I'm
-            </motion.p>
 
             {/* Name */}
 

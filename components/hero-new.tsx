@@ -93,7 +93,7 @@ export function HeroNew() {
             {/* Small Intro */} 
           <motion.p 
           variants={item} 
-          className="uppercase tracking-[6px] text-[#9f7aea] text-xl font-bold font-serif" 
+          className="uppercase tracking-[6px] text-[#441d90] text-xl font-bold font-mono" 
           > 
           Hi, I'm 
           </motion.p>

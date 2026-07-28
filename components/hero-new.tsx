@@ -63,8 +63,10 @@ export function HeroNew() {
       />
 
       {/* Purple Glow */}
+      <div className="absolute left-1/2 top-[45%] h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/10 blur-[120px]" />
 
-      <div className="absolute left-1/2 top-1/2 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-700/20 blur-[180px]" />
+      {/* Blue Glow */}
+      <div className="absolute left-[55%] top-[60%] h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/6 blur-[100px]" />
 
       {/* Gradient */}
 

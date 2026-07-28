@@ -2,10 +2,6 @@
 
 import {
   motion,
-  useMotionValue,
-  useSpring,
-  useScroll,
-  useTransform,
 } from 'framer-motion'
 import { useRef } from 'react'
 import { Button } from '@/components/ui/button'
@@ -22,43 +18,6 @@ import Image from 'next/image'
 
 export function HeroNew() {
   const containerRef = useRef<HTMLDivElement>(null)
-
-  /* ------------------------- Scroll Animation ------------------------- */
-
-  const { scrollY } = useScroll()
-
-  const imageScale = useTransform(scrollY, [0, 600], [1, 0.92])
-
-  const imageOpacity = useTransform(scrollY, [0, 500], [1, 0])
-
-  const imageRotate = useTransform(scrollY, [0, 600], [0, 6])
-
-  /* ------------------------- Mouse Parallax -------------------------- */
-
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
-
-  const x = useSpring(mouseX, {
-    stiffness: 80,
-    damping: 18,
-  })
-
-  const y = useSpring(mouseY, {
-    stiffness: 80,
-    damping: 18,
-  })
-
-  const handleMouseMove = (
-    e: React.MouseEvent<HTMLDivElement>
-  ) => {
-    mouseX.set(
-      (e.clientX - window.innerWidth / 2) / 35
-    )
-
-    mouseY.set(
-      (e.clientY - window.innerHeight / 2) / 35
-    )
-  }
 
   /* ---------------------------- Variants ----------------------------- */
 
@@ -88,7 +47,6 @@ export function HeroNew() {
   return (
     <section
       ref={containerRef}
-      onMouseMove={handleMouseMove}
       className="relative flex min-h-screen items-center overflow-hidden bg-black"
     >
 
@@ -301,70 +259,58 @@ export function HeroNew() {
               duration: 1,
               delay: 0.3,
             }}
-            style={{
-              x,
-              y,
-              rotate: imageRotate,
-              scale: imageScale,
-              opacity: imageOpacity,
-            }}
             className="relative flex justify-center lg:justify-end"
           >
-            <div className="relative flex h-[760px] w-[620px] items-end justify-center">
-
-              {/* Glow 1 */}
-
+            {/* Subtle Ambient Glow Behind Image */}
+            <div className="absolute inset-0 flex items-center justify-center">
               <motion.div
                 animate={{
-                  scale: [1, 1.08, 1],
-                  opacity: [0.22, 0.35, 0.22],
+                  scale: [1, 1.05, 1],
+                  opacity: [0.15, 0.25, 0.15],
                 }}
                 transition={{
                   duration: 6,
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="absolute h-[620px] w-[620px] rounded-full bg-violet-600/20 blur-[150px]"
+                className="absolute h-[500px] w-[500px] rounded-full bg-violet-600/20 blur-[120px]"
               />
-
-              {/* Glow 2 */}
-
+              
+              {/* Soft Blue Glow */}
               <motion.div
                 animate={{
-                  rotate: [0, 360],
+                  opacity: [0.1, 0.2, 0.1],
                 }}
                 transition={{
-                  duration: 30,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-                className="absolute h-[520px] w-[520px] rounded-full border border-violet-500/20"
-              />
-
-              {/* Floating Image */}
-
-              <motion.div
-                animate={{
-                  y: [0, -18, 0],
-                }}
-                transition={{
-                  duration: 6,
+                  duration: 8,
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="relative z-20"
-              >
-                <Image
-                  src="/harsh-headshot.png"
-                  alt="Harsh Jha"
-                  width={700}
-                  height={860}
-                  priority
-                  className="rounded-lg"
-                />
-              </motion.div>
-
+                className="absolute h-[450px] w-[450px] rounded-full bg-blue-500/10 blur-[100px]"
+              />
             </div>
+
+            {/* Premium Glass Card */}
+            <motion.div
+              whileHover={{ 
+                y: -2,
+                scale: 1.01,
+              }}
+              transition={{ duration: 0.3 }}
+              className="relative z-20 rounded-3xl border border-white/10 backdrop-blur-xl bg-white/5 p-1 shadow-2xl"
+            >
+              <div className="relative overflow-hidden rounded-3xl">
+                <Image
+                  src="/harsh-portrait.png"
+                  alt="Harsh Jha"
+                  width={560}
+                  height={700}
+                  priority
+                  className="rounded-3xl object-cover w-full h-auto"
+                />
+              </div>
+            </motion.div>
+
           </motion.div>
 
         </div>

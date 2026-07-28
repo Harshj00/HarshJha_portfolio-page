@@ -48,6 +48,12 @@ const commands = [
     action: () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }),
   },
   {
+    id: "resume",
+    label: "Resume",
+    category: "Navigation",
+    action: () => window.open("/HarshKumarJha-Resume.pdf", "_blank"),
+  },
+  {
     id: "github",
     label: "GitHub",
     category: "Social",
@@ -64,12 +70,6 @@ const commands = [
     label: "Twitter / X",
     category: "Social",
     action: () => window.open("https://x.com/harsh_j0", "_blank"),
-  },
-  {
-    id: "email",
-    label: "Email",
-    category: "Social",
-    action: () => window.open("mailto:Harshjha082004@gmail.com"),
   },
 ]
 

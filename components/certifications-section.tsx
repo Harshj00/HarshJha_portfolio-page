@@ -83,9 +83,26 @@ export function CertificationsSection() {
                 <div className="absolute inset-0 bg-gradient-to-br from-[#7c3aed]/10 to-[#a78bfa]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                 <div className="relative z-10 flex flex-col h-full">
-                  {/* Icon area */}
-                  <div className="w-12 h-12 rounded-2xl bg-[#7c3aed]/20 border border-[#7c3aed]/30 flex items-center justify-center mb-6 group-hover:bg-[#7c3aed]/30 group-hover:border-[#7c3aed]/50 transition-all duration-300">
-                    <Award className="w-6 h-6 text-[#7c3aed]" />
+                  {/* Top section with icon and cert preview */}
+                  <div className="flex items-start justify-between gap-4 mb-6">
+                    {/* Icon area */}
+                    <div className="w-12 h-12 rounded-2xl bg-[#7c3aed]/20 border border-[#7c3aed]/30 flex items-center justify-center flex-shrink-0 group-hover:bg-[#7c3aed]/30 group-hover:border-[#7c3aed]/50 transition-all duration-300">
+                      <Award className="w-6 h-6 text-[#7c3aed]" />
+                    </div>
+                    
+                    {/* Certificate Preview Image */}
+                    <motion.div
+                      whileHover={{ scale: 1.03 }}
+                      className="w-24 h-20 rounded-xl overflow-hidden border border-white/10 flex-shrink-0 shadow-lg"
+                    >
+                      <Image
+                        src={cert.image}
+                        alt={`${cert.title} certificate`}
+                        width={96}
+                        height={80}
+                        className="w-full h-full object-cover"
+                      />
+                    </motion.div>
                   </div>
 
                   {/* Content */}

@@ -1,5 +1,5 @@
 import { LoadingScreen } from "@/components/loading-screen"
-import { NavbarNew } from "@/components/navbar-new"
+import { NavbarFloating } from "@/components/navbar-floating"
 import { HeroNew } from "@/components/hero-new"
 import { AboutMe } from "@/components/about-me"
 import { SkillsSection } from "@/components/skills-section"
@@ -16,7 +16,7 @@ export default function Home() {
     <>
       <LoadingScreen />
       <CursorGlowBackground />
-      <NavbarNew />
+      <NavbarFloating />
       <main className="w-full overflow-hidden relative bg-black">
         <HeroNew />
         <section id="about-me">

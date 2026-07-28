@@ -47,7 +47,7 @@ export function HeroNew() {
   return (
     <section
       ref={containerRef}
-      className="relative flex min-h-screen items-center overflow-hidden bg-black"
+      className="relative flex min-h-screen items-center overflow-hidden bg-transparent"
     >
 
       {/* ---------------- Background Grid ---------------- */}
@@ -73,7 +73,7 @@ export function HeroNew() {
 
       {/* Blur */}
 
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/10 to-black" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/10 to-black/40" />
 
       {/* ---------------- Main Container ---------------- */}
 
@@ -327,7 +327,7 @@ export function HeroNew() {
 
       {/* Bottom Fade */}
 
-      <div className="absolute bottom-0 left-0 h-48 w-full bg-gradient-to-b from-transparent to-black" />
+      <div className="absolute bottom-0 left-0 h-48 w-full bg-gradient-to-b from-transparent to-black/40" />
 
       {/* Scroll Indicator */}
 

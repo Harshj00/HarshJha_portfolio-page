@@ -16,7 +16,7 @@ export default function Home() {
       <LoadingScreen />
       <CursorGlowBackground />
       <NavbarFloating />
-      <main className="w-full overflow-hidden relative bg-transparent">
+      <main className="relative w-full overflow-hidden bg-transparent">
         <HeroNew />
         <section id="about-me">
           <AboutMe />

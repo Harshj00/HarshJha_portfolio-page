@@ -46,8 +46,7 @@ export function HeroNew() {
 
   return (
     <section
-      ref={containerRef}
-      className="relative flex min-h-screen items-center overflow-hidden bg-transparent"
+    className="relative flex min-h-screen items-center overflow-hidden bg-transparent"
     >
 
       {/* ---------------- Background Grid ---------------- */}

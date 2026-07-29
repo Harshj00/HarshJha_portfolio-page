@@ -71,7 +71,7 @@ export function AboutMe() {
               viewport={{ once: true }}
               className="text-[#f5f3f0]/80 leading-relaxed text-lg max-w-2xl"
             >
-              I am Harsh Kumar Jha, a Full Stack Developer and AI Enthusiast. Currently pursuing B.Tech in Computer Science & Engineering with a passion for backend engineering, machine learning, and production software. Experienced with Spring Boot, React, Next.js, Oracle Cloud, PyTorch, and Generative AI. Dedicated to building scalable, high-performance systems that solve real-world problems.
+              I am Harsh Kumar Jha, a Full Stack Developer and AI Engineer. Currently pursuing B.Tech in Computer Science & Engineering with a passion for backend engineering, machine learning, Agentic AI and production software. Experienced with Spring Boot, React, Next.js, Oracle Cloud, PyTorch, and Generative AI. Dedicated to building scalable, high-performance systems that solve real-world problems.
             </motion.p>
 
             {/* Statistics Grid */}

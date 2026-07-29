@@ -7,36 +7,32 @@ export function LoadingScreen() {
   const [isLoading, setIsLoading] = useState(true)
   const [progress, setProgress] = useState(0)
 
-  // Simulate smooth loading progress - 0 to 100
   useEffect(() => {
     if (progress >= 100) {
-      setTimeout(() => {
+      const timeout = setTimeout(() => {
         setIsLoading(false)
       }, 300)
-      return
+      return () => clearTimeout(timeout)
     }
 
-    // Smooth progressive intervals
     const interval = setInterval(() => {
       setProgress((prev) => {
-        const increment = Math.random() * 15 + 5 // 5-20% per tick
-        const newProgress = Math.min(prev + increment, 99.5) // Cap at 99.5
-        return newProgress
+        if (prev >= 100) return 100
+        const increment = Math.random() * 20 + 8
+        return Math.min(prev + increment, 99.5)
       })
-    }, 200)
+    }, 250)
 
     return () => clearInterval(interval)
   }, [progress])
 
-  // Final push to 100 after 3 seconds
+  // Final push to 100%
   useEffect(() => {
     const timeout = setTimeout(() => {
-      if (progress < 100) {
-        setProgress(100)
-      }
+      setProgress(100)
     }, 3000)
     return () => clearTimeout(timeout)
-  }, [progress])
+  }, [])
 
   if (!isLoading) return null
 
@@ -44,139 +40,175 @@ export function LoadingScreen() {
     <motion.div
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.8 }}
+      animate={{ opacity: isLoading ? 1 : 0 }}
+      transition={{ duration: 0.5 }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black"
     >
-      {/* Subtle grid texture overlay */}
+      {/* Subtle grid texture */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-5"
+        className="absolute inset-0 pointer-events-none opacity-[0.02]"
         style={{
           backgroundImage: `linear-gradient(0deg, transparent 24%, rgba(255, 255, 255, .05) 25%, rgba(255, 255, 255, .05) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, .05) 75%, rgba(255, 255, 255, .05) 76%, transparent 77%, transparent),
                           linear-gradient(90deg, transparent 24%, rgba(255, 255, 255, .05) 25%, rgba(255, 255, 255, .05) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, .05) 75%, rgba(255, 255, 255, .05) 76%, transparent 77%, transparent)`,
-          backgroundSize: '50px 50px',
+          backgroundSize: '60px 60px',
         }}
       />
 
-      {/* Ambient glows - extremely subtle */}
+      {/* Extremely subtle ambient glows */}
       <div
-        className="absolute top-0 right-0 w-96 h-96 rounded-full blur-3xl pointer-events-none"
+        className="absolute top-0 right-1/4 w-80 h-80 rounded-full blur-3xl pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(168, 85, 247, 0.02) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(168, 85, 247, 0.015) 0%, transparent 70%)',
         }}
       />
       <div
-        className="absolute bottom-0 left-0 w-96 h-96 rounded-full blur-3xl pointer-events-none"
+        className="absolute bottom-0 left-1/4 w-72 h-72 rounded-full blur-3xl pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(59, 130, 246, 0.02) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(59, 130, 246, 0.01) 0%, transparent 70%)',
         }}
       />
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center">
-        {/* Liquid Fill Text */}
-        <div className="mb-16">
-          <svg viewBox="0 0 800 200" width="800" height="200" className="drop-shadow-2xl">
-            {/* Define clip path for liquid fill */}
+      <div className="relative z-10 flex flex-col items-center justify-center space-y-12">
+        {/* Liquid Fill Text with Real SVG Mask */}
+        <div className="relative w-full h-48 flex items-center justify-center">
+          <svg
+            viewBox="0 0 1000 300"
+            width="100%"
+            height="100%"
+            preserveAspectRatio="xMidYMid meet"
+            className="max-w-3xl"
+          >
             <defs>
-              <clipPath id="textClip">
+              {/* Text mask for liquid */}
+              <mask id="textMask">
                 <text
                   x="50%"
                   y="50%"
                   dominantBaseline="middle"
                   textAnchor="middle"
-                  fontSize="120"
+                  fontSize="140"
                   fontWeight="900"
-                  fontFamily="system-ui, -apple-system, sans-serif"
-                  letterSpacing="-2"
+                  fontFamily="system-ui, -apple-system, 'Segoe UI', sans-serif"
+                  fill="white"
+                  letterSpacing="-3"
                 >
                   HARSH JHA
                 </text>
-              </clipPath>
+              </mask>
 
-              {/* Animated wave pattern */}
-              <pattern id="liquid" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
-                <defs>
-                  <linearGradient id="liquidGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#a78bfa" />
-                    <stop offset="50%" stopColor="#8b5cf6" />
-                    <stop offset="100%" stopColor="#7c3aed" />
-                  </linearGradient>
-                </defs>
-                <motion.path
-                  d="M0,50 Q25,30 50,50 T100,50"
+              {/* Gradient for liquid */}
+              <linearGradient id="liquidGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#a78bfa" />
+                <stop offset="50%" stopColor="#8b5cf6" />
+                <stop offset="100%" stopColor="#6d28d9" />
+              </linearGradient>
+
+              {/* Wave pattern for liquid surface */}
+              <pattern id="wave" x="0" y="0" width="200" height="120" patternUnits="userSpaceOnUse">
+                <path
+                  d="M0,60 Q50,40 100,60 T200,60"
                   fill="none"
-                  stroke="url(#liquidGradient)"
-                  strokeWidth="100"
-                  initial={{ y: 0 }}
-                  animate={{ y: [-20, 0, -20] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                  style={{ filter: 'drop-shadow(0 0 10px rgba(168, 85, 247, 0.4))' }}
+                  stroke="rgba(255,255,255,0.1)"
+                  strokeWidth="1"
                 />
               </pattern>
             </defs>
 
-            {/* Text outline */}
+            {/* Text outline (always visible) */}
             <text
               x="50%"
               y="50%"
               dominantBaseline="middle"
               textAnchor="middle"
-              fontSize="120"
+              fontSize="140"
               fontWeight="900"
-              fontFamily="system-ui, -apple-system, sans-serif"
-              letterSpacing="-2"
+              fontFamily="system-ui, -apple-system, 'Segoe UI', sans-serif"
               fill="none"
-              stroke="rgba(255, 255, 255, 0.15)"
+              stroke="rgba(255, 255, 255, 0.12)"
               strokeWidth="2"
-              opacity="0.8"
+              letterSpacing="-3"
             >
               HARSH JHA
             </text>
 
-            {/* Animated liquid fill */}
-            <motion.g clipPath="url(#textClip)">
+            {/* Liquid fill container */}
+            <g mask="url(#textMask)">
+              {/* Main liquid body */}
               <motion.rect
                 x="0"
-                y="200"
-                width="800"
-                height="200"
-                fill="#8b5cf6"
-                initial={{ y: 200 }}
-                animate={{ y: 200 - (progress * 2) }}
-                transition={{ duration: 0.5, ease: 'easeOut' }}
+                y="0"
+                width="1000"
+                height="300"
+                fill="url(#liquidGradient)"
+                initial={{ y: 300 }}
+                animate={{ y: 300 - (progress * 3) }}
+                transition={{ duration: 0.6, ease: 'easeOut' }}
               />
 
-              {/* Wave effect on top of liquid */}
-              <motion.path
-                d="M0,50 Q25,30 50,50 T100,50 T150,50 T200,50 T250,50 T300,50 T350,50 T400,50 T450,50 T500,50 T550,50 T600,50 T650,50 T700,50 T750,50 T800,50"
-                fill="rgba(168, 85, 247, 0.3)"
-                initial={{ x: 0 }}
-                animate={{ x: [0, 100, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
-                style={{
-                  transform: `translateY(${200 - progress * 2}px)`,
+              {/* Wave effect on liquid surface */}
+              <motion.g
+                initial={{ y: 0 }}
+                animate={{
+                  y: [0, -8, 0],
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+              >
+                <path
+                  d="M0,50 Q50,30 100,50 T200,50 T300,50 T400,50 T500,50 T600,50 T700,50 T800,50 T900,50 T1000,50"
+                  fill="rgba(168, 85, 247, 0.2)"
+                  style={{
+                    filter: 'drop-shadow(0 1px 2px rgba(168, 85, 247, 0.1))',
+                  }}
+                />
+              </motion.g>
+            </g>
+
+            {/* Glow effect inside filled text */}
+            <g mask="url(#textMask)" opacity="0.5">
+              <motion.ellipse
+                cx="50%"
+                cy="40%"
+                rx="200"
+                ry="100"
+                fill="rgba(255, 255, 255, 0.2)"
+                filter="blur(40px)"
+                animate={{
+                  cx: ['40%', '60%', '40%'],
+                }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
                 }}
               />
-            </motion.g>
+            </g>
           </svg>
         </div>
 
-        {/* Loading Progress */}
-        <div className="w-64 space-y-3">
-          {/* Progress text */}
-          <div className="text-center">
-            <span className="text-sm font-mono text-gray-500 tracking-wider">
-              loading... <span className="text-purple-400 font-medium">{Math.floor(progress)}%</span>
-            </span>
+        {/* Loading Progress Info */}
+        <div className="flex flex-col items-center space-y-4 w-80">
+          {/* Loading text and percentage */}
+          <div className="text-center space-y-1">
+            <p className="text-xs tracking-widest text-gray-600 uppercase font-mono">
+              loading...
+            </p>
+            <p className="text-2xl font-bold text-white">
+              {Math.floor(progress)}%
+            </p>
           </div>
 
-          {/* Progress bar - thin and elegant */}
-          <div className="h-0.5 bg-gray-900/50 rounded-full overflow-hidden">
+          {/* Premium progress bar */}
+          <div className="w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent overflow-hidden rounded-full">
             <motion.div
-              className="h-full bg-gradient-to-r from-purple-600 to-purple-500"
+              className="h-full bg-gradient-to-r from-purple-600 via-purple-400 to-transparent"
               initial={{ width: 0 }}
               animate={{ width: `${progress}%` }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
             />
           </div>
         </div>

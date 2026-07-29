@@ -1,121 +1,129 @@
-"use client"
+'use client'
 
-import { useEffect, useState } from "react"
-import { motion } from "framer-motion"
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 
-interface TerminalCommand {
+interface Command {
   prompt: string
   command: string
   output: string[]
   delay: number
 }
 
-const commands: TerminalCommand[] = [
+const commands: Command[] = [
   {
-    prompt: "harsh@portfolio:~$",
-    command: "whoami",
-    output: ["Harsh Kumar Jha"],
-    delay: 0.3,
+    prompt: 'harsh@portfolio:~$',
+    command: 'whoami',
+    output: ['Harsh Kumar Jha'],
+    delay: 800,
   },
   {
-    prompt: "harsh@portfolio:~$",
-    command: "cat about.txt",
+    prompt: 'harsh@portfolio:~$',
+    command: 'cat role.md',
+    output: ['Software Engineer', 'AI Enthusiast', 'Full-Stack Developer'],
+    delay: 1000,
+  },
+  {
+    prompt: 'harsh@portfolio:~$',
+    command: 'ls skills/',
     output: [
-      "Full-Stack Engineer | AI Specialist",
-      "Building production-grade software",
-      "Java • Spring Boot • Python • React • Next.js",
+      'Java              Spring Boot      Python',
+      'React            Next.js          TypeScript',
+      'Oracle Cloud     Machine Learning  AWS',
     ],
-    delay: 1.8,
+    delay: 1200,
   },
   {
-    prompt: "harsh@portfolio:~$",
-    command: "ls -la skills/",
-    output: [
-      "Backend........Java, Spring Boot, Python, Node.js",
-      "Frontend.......React, Next.js, TypeScript, Tailwind",
-      "Databases.....PostgreSQL, Oracle, MongoDB",
-      "Cloud.........Oracle Cloud, AWS, DevOps",
-      "AI/ML.........LLMs, TensorFlow, PyTorch",
-    ],
-    delay: 3.8,
+    prompt: 'harsh@portfolio:~$',
+    command: 'git status',
+    output: ['On branch main', 'Your future is up to date.'],
+    delay: 900,
   },
   {
-    prompt: "harsh@portfolio:~$",
-    command: "echo 'Ready to build'",
-    output: ["Ready to build"],
-    delay: 5.2,
+    prompt: 'harsh@portfolio:~$',
+    command: 'echo $STATUS',
+    output: ['Available for Internship', 'Available for Full-Time'],
+    delay: 600,
   },
 ]
 
-interface DisplayedCommand extends TerminalCommand {
-  displayedCommand: string
-  isComplete: boolean
-}
-
 export function Terminal() {
-  const [displayedCommands, setDisplayedCommands] = useState<DisplayedCommand[]>([])
+  const [displayedCommands, setDisplayedCommands] = useState<
+    Array<{
+      prompt: string
+      displayedCommand: string
+      output: string[]
+      isComplete: boolean
+    }>
+  >([])
+  const [currentCommandIndex, setCurrentCommandIndex] = useState(0)
+  const [currentCharIndex, setCurrentCharIndex] = useState(0)
 
   useEffect(() => {
-    const timeouts: NodeJS.Timeout[] = []
-
-    commands.forEach((cmd, cmdIndex) => {
-      const cmdStartTime = (cmd.delay ?? 0) * 1000
-      const commandChars = cmd.command.split("")
-
-      commandChars.forEach((_, charIndex) => {
-        const timeout = setTimeout(() => {
-          setDisplayedCommands((prev) => {
-            const existingIndex = prev.findIndex(
-              (c) => c.command === cmd.command
-            )
-
-            if (existingIndex >= 0) {
-              const updated = [...prev]
-              updated[existingIndex].displayedCommand = cmd.command.slice(
-                0,
-                charIndex + 1
-              )
-              return updated
-            } else if (charIndex === 0) {
-              return [
-                ...prev,
-                {
-                  ...cmd,
-                  displayedCommand: "",
-                  isComplete: false,
-                },
-              ]
-            }
-
-            return prev
-          })
-        }, cmdStartTime + charIndex * 40)
-
-        timeouts.push(timeout)
-      })
-
-      const completionTimeout = setTimeout(() => {
-        setDisplayedCommands((prev) => {
-          const existingIndex = prev.findIndex(
-            (c) => c.command === cmd.command
-          )
-          if (existingIndex >= 0) {
-            const updated = [...prev]
-            updated[existingIndex].displayedCommand = cmd.command
-            updated[existingIndex].isComplete = true
-            return updated
-          }
-          return prev
-        })
-      }, cmdStartTime + commandChars.length * 40 + 300)
-
-      timeouts.push(completionTimeout)
-    })
-
-    return () => {
-      timeouts.forEach((timeout) => clearTimeout(timeout))
+    if (currentCommandIndex >= commands.length) {
+      setTimeout(() => {
+        setCurrentCommandIndex(0)
+        setDisplayedCommands([])
+        setCurrentCharIndex(0)
+      }, 2000)
+      return
     }
-  }, [])
+
+    const currentCommand = commands[currentCommandIndex]
+    const fullCommand = currentCommand.command
+
+    if (currentCharIndex < fullCommand.length) {
+      const timeout = setTimeout(() => {
+        setDisplayedCommands((prev) => {
+          const updated = [...prev]
+          if (updated[currentCommandIndex]) {
+            updated[currentCommandIndex].displayedCommand = fullCommand.slice(
+              0,
+              currentCharIndex + 1
+            )
+          } else {
+            updated.push({
+              prompt: currentCommand.prompt,
+              displayedCommand: fullCommand.slice(0, currentCharIndex + 1),
+              output: [],
+              isComplete: false,
+            })
+          }
+          return updated
+        })
+        setCurrentCharIndex(currentCharIndex + 1)
+      }, 50)
+
+      return () => clearTimeout(timeout)
+    }
+
+    if (
+      currentCharIndex === fullCommand.length &&
+      displayedCommands[currentCommandIndex]?.isComplete === false
+    ) {
+      const timeout = setTimeout(() => {
+        setDisplayedCommands((prev) => {
+          const updated = [...prev]
+          if (updated[currentCommandIndex]) {
+            updated[currentCommandIndex].isComplete = true
+            updated[currentCommandIndex].output = currentCommand.output
+          }
+          return updated
+        })
+      }, currentCommand.delay)
+
+      return () => clearTimeout(timeout)
+    }
+
+    if (displayedCommands[currentCommandIndex]?.isComplete) {
+      const timeout = setTimeout(() => {
+        setCurrentCommandIndex(currentCommandIndex + 1)
+        setCurrentCharIndex(0)
+      }, 600)
+
+      return () => clearTimeout(timeout)
+    }
+  }, [currentCommandIndex, currentCharIndex, displayedCommands])
 
   return (
     <motion.div
@@ -123,7 +131,7 @@ export function Terminal() {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.2 }}
       viewport={{ once: true }}
-      className="rounded-xl bg-white/5 border border-white/8 backdrop-blur-lg shadow-lg overflow-hidden"
+      className="rounded-xl bg-white/4 border border-white/8 backdrop-blur-lg shadow-lg overflow-hidden"
     >
       {/* Terminal Header */}
       <div className="flex items-center gap-2 px-4 py-3 border-b border-white/8 bg-white/3">
@@ -136,18 +144,18 @@ export function Terminal() {
       </div>
 
       {/* Terminal Content */}
-      <div className="p-5 font-mono text-sm space-y-3 min-h-72 text-white/75">
+      <div className="p-5 font-mono text-sm space-y-3 min-h-72 text-white/75 overflow-hidden">
         {displayedCommands.map((cmd, idx) => (
           <div key={idx} className="space-y-1.5">
             {/* Command Line */}
-            <div className="flex items-center gap-2 text-white/80">
+            <div className="flex items-center gap-2">
               <span className="text-white/40">{cmd.prompt}</span>
               <span className="text-white/90">{cmd.displayedCommand}</span>
               {!cmd.isComplete && (
                 <motion.span
                   animate={{ opacity: [1, 0] }}
-                  transition={{ duration: 0.6, repeat: Infinity }}
-                  className="text-white/70"
+                  transition={{ duration: 0.7, repeat: Infinity }}
+                  className="text-white/70 inline-block"
                 >
                   |
                 </motion.span>
@@ -172,11 +180,11 @@ export function Terminal() {
 
         {/* Cursor at end */}
         {displayedCommands.length === commands.length && (
-          <div className="flex items-center gap-2 text-white/80 pt-1">
+          <div className="flex items-center gap-2 pt-2">
             <span className="text-white/40">harsh@portfolio:~$</span>
             <motion.span
               animate={{ opacity: [1, 0] }}
-              transition={{ duration: 0.6, repeat: Infinity }}
+              transition={{ duration: 0.7, repeat: Infinity }}
               className="text-white/70"
             >
               |

@@ -33,7 +33,7 @@ export function HeroRedesign() {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.08 }}
             >
-              <span className="text-xl tracking-widest text-gray-500 uppercase font-medium">
+              <span className="text-xl tracking-widest text-violet-200 uppercase font-medium drop-shadow-[0_0_20px_rgba(168,85,247,1)]">
                 Hi, I&apos;m
               </span>
             </motion.div>

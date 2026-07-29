@@ -20,7 +20,7 @@ const projects = [
     title: "HJFraudGuard",
     description: "Real-time AI fraud detection platform — custom-trained PyTorch autoencoder served natively inside Spring Boot via Deep Java Library (DJL). 0.97 AUC on 285K+ transactions. Zero Python in production.",
     tags: ["Java", "Spring Boot", "PyTorch", "DJL", "React", "PostgreSQL", "Docker", "JWT"],
-    image: "/hjfraudguard-preview.png",
+    image: "/images/projects/hjfraudguard-preview.png",
     live: "https://hjfraudguard.vercel.app",
     github: "https://github.com/Harshj00/hjfraudguard",
   },

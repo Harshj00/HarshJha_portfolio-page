@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
+import { Terminal } from '@/components/ui/terminal'
 import { ArrowRight } from 'lucide-react'
 
 export function HeroRedesign() {
@@ -99,37 +100,50 @@ export function HeroRedesign() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="lg:col-span-1 flex justify-center items-end"
+            className="lg:col-span-1"
           >
-            <div className="relative w-full max-w-sm">
-              {/* Subtle glow behind portrait */}
-              <div
-                className="absolute -inset-12 rounded-full blur-2xl pointer-events-none"
-                style={{
-                  background: 'radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, transparent 70%)',
-                }}
-              />
+            <div className="space-y-6">
+              {/* Portrait */}
+              <div className="relative w-full max-w-sm mx-auto">
+                {/* Subtle glow behind portrait */}
+                <div
+                  className="absolute -inset-12 rounded-full blur-2xl pointer-events-none"
+                  style={{
+                    background: 'radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, transparent 70%)',
+                  }}
+                />
 
-              {/* Premium glass portrait card */}
-              <div className="relative z-10">
-                <div className="rounded-3xl overflow-hidden backdrop-blur-md bg-white/5 border border-white/10 shadow-2xl p-1">
-                  <div className="relative rounded-3xl overflow-hidden aspect-[3/4] bg-gradient-to-b from-white/10 to-transparent">
-                    <Image
-                      src="/harsh-portrait.png"
-                      alt="Harsh Kumar Jha"
-                      fill
-                      className="object-cover"
-                      priority
-                    />
-                    
-                    {/* Subtle shadow beneath portrait */}
-                    <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+                {/* Premium glass portrait card */}
+                <div className="relative z-10">
+                  <div className="rounded-3xl overflow-hidden backdrop-blur-md bg-white/5 border border-white/10 shadow-2xl p-1">
+                    <div className="relative rounded-3xl overflow-hidden aspect-[3/4] bg-gradient-to-b from-white/10 to-transparent">
+                      <Image
+                        src="/harsh-portrait.png"
+                        alt="Harsh Kumar Jha"
+                        fill
+                        className="object-cover"
+                        priority
+                      />
+                      
+                      {/* Subtle shadow beneath portrait */}
+                      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+                    </div>
                   </div>
                 </div>
+              </div>
+
+              {/* Terminal below portrait */}
+              <div className="hidden md:block">
+                <Terminal />
               </div>
             </div>
           </motion.div>
         </div>
+      </div>
+
+      {/* Terminal for mobile - show below hero content */}
+      <div className="md:hidden w-full max-w-7xl mx-auto px-6 py-12">
+        <Terminal />
       </div>
     </section>
   )

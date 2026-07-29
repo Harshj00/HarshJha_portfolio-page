@@ -1,0 +1,195 @@
+"use client"
+
+import { useEffect, useState } from "react"
+import { motion } from "framer-motion"
+
+interface TerminalCommand {
+  prompt: string
+  command: string
+  output: string[]
+  delay: number
+}
+
+const commands: TerminalCommand[] = [
+  {
+    prompt: "harsh@portfolio:~$",
+    command: "whoami",
+    output: ["Harsh Kumar Jha"],
+    delay: 0.4,
+  },
+  {
+    prompt: "harsh@portfolio:~$",
+    command: "cat role.md",
+    output: [
+      "Full Stack Developer",
+      "AI Engineer",
+      "Software Engineer",
+    ],
+    delay: 2.2,
+  },
+  {
+    prompt: "harsh@portfolio:~$",
+    command: "ls skills/",
+    output: [
+      "Java",
+      "Spring Boot",
+      "Python",
+      "React",
+      "Next.js",
+      "Oracle Cloud",
+      "Machine Learning",
+      "OpenAI",
+    ],
+    delay: 4.0,
+  },
+  {
+    prompt: "harsh@portfolio:~$",
+    command: "echo $STATUS",
+    output: [
+      "Available for Internship",
+      "Available for Full-Time",
+    ],
+    delay: 5.8,
+  },
+]
+
+interface DisplayedCommand extends TerminalCommand {
+  displayedCommand: string
+  isComplete: boolean
+}
+
+export function Terminal() {
+  const [displayedCommands, setDisplayedCommands] = useState<DisplayedCommand[]>([])
+
+  useEffect(() => {
+    const timeouts: NodeJS.Timeout[] = []
+
+    commands.forEach((cmd, cmdIndex) => {
+      const cmdStartTime = (cmd.delay ?? 0) * 1000
+      const commandChars = cmd.command.split("")
+
+      commandChars.forEach((_, charIndex) => {
+        const timeout = setTimeout(() => {
+          setDisplayedCommands((prev) => {
+            const existingIndex = prev.findIndex(
+              (c) => c.command === cmd.command
+            )
+
+            if (existingIndex >= 0) {
+              const updated = [...prev]
+              updated[existingIndex].displayedCommand = cmd.command.slice(
+                0,
+                charIndex + 1
+              )
+              return updated
+            } else if (charIndex === 0) {
+              return [
+                ...prev,
+                {
+                  ...cmd,
+                  displayedCommand: "",
+                  isComplete: false,
+                },
+              ]
+            }
+
+            return prev
+          })
+        }, cmdStartTime + charIndex * 40)
+
+        timeouts.push(timeout)
+      })
+
+      const completionTimeout = setTimeout(() => {
+        setDisplayedCommands((prev) => {
+          const existingIndex = prev.findIndex(
+            (c) => c.command === cmd.command
+          )
+          if (existingIndex >= 0) {
+            const updated = [...prev]
+            updated[existingIndex].displayedCommand = cmd.command
+            updated[existingIndex].isComplete = true
+            return updated
+          }
+          return prev
+        })
+      }, cmdStartTime + commandChars.length * 40 + 300)
+
+      timeouts.push(completionTimeout)
+    })
+
+    return () => {
+      timeouts.forEach((timeout) => clearTimeout(timeout))
+    }
+  }, [])
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.2 }}
+      viewport={{ once: true }}
+      className="rounded-2xl bg-black/40 border border-white/10 backdrop-blur-md shadow-xl overflow-hidden"
+    >
+      {/* Terminal Header */}
+      <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-black/60">
+        <div className="flex gap-2">
+          <div className="w-3 h-3 rounded-full bg-red-500" />
+          <div className="w-3 h-3 rounded-full bg-yellow-500" />
+          <div className="w-3 h-3 rounded-full bg-green-500" />
+        </div>
+        <span className="text-xs text-white/40 font-mono ml-2">terminal</span>
+      </div>
+
+      {/* Terminal Content */}
+      <div className="p-6 font-mono text-sm space-y-4 min-h-80">
+        {displayedCommands.map((cmd, idx) => (
+          <div key={idx} className="space-y-2">
+            {/* Command Line */}
+            <div className="flex items-center gap-2 text-white/80">
+              <span className="text-white/50">{cmd.prompt}</span>
+              <span>{cmd.displayedCommand}</span>
+              {!cmd.isComplete && (
+                <motion.span
+                  animate={{ opacity: [1, 0] }}
+                  transition={{ duration: 0.6, repeat: Infinity }}
+                  className="text-white"
+                >
+                  |
+                </motion.span>
+              )}
+            </div>
+
+            {/* Output */}
+            {cmd.isComplete && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.3 }}
+                className="space-y-1 text-white/60"
+              >
+                {cmd.output.map((line, lineIdx) => (
+                  <div key={lineIdx}>{line}</div>
+                ))}
+              </motion.div>
+            )}
+          </div>
+        ))}
+
+        {/* Cursor at end */}
+        {displayedCommands.length === commands.length && (
+          <div className="flex items-center gap-2 text-white/80">
+            <span className="text-white/50">harsh@portfolio:~$</span>
+            <motion.span
+              animate={{ opacity: [1, 0] }}
+              transition={{ duration: 0.6, repeat: Infinity }}
+              className="text-white"
+            >
+              |
+            </motion.span>
+          </div>
+        )}
+      </div>
+    </motion.div>
+  )
+}

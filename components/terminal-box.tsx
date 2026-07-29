@@ -15,8 +15,8 @@ const terminalCommands: TerminalLine[] = [
   { prompt: '$', text: 'whoami', delay: 0.3 },
   { prompt: '', text: 'Harsh Kumar Jha', delay: 1.2, isOutput: true },
   { prompt: '$', text: 'cat role.md', delay: 2.0 },
-  { prompt: '', text: 'Software Developer & AI Student', delay: 2.9, isOutput: true },
-  { prompt: '$', text: 'ls ./status', delay: 3.7 },
+  { prompt: '', text: 'Software Developer & AI Engineer', delay: 2.9, isOutput: true },
+  { prompt: '$', text: 'ls./status', delay: 3.7 },
   { prompt: '', text: 'available_for_work.flag', delay: 4.6, isOutput: true },
   { prompt: '$', text: '', delay: 5.4, isCursor: true },
 ]
@@ -111,7 +111,7 @@ export function TerminalBox() {
           <div className="w-3 h-3 rounded-full bg-yellow-500" />
           <div className="w-3 h-3 rounded-full bg-green-500" />
         </div>
-        <span className="text-[#94a3b8] text-xs ml-2">harsh@portfolio:~</span>
+        <span className="text-[#94a3b8] text-xs ml-2">HarshJha@portfolio:~</span>
       </div>
 
       {/* Terminal content with typed animation */}

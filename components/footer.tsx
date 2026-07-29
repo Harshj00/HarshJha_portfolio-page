@@ -30,52 +30,50 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="relative py-12 px-4 sm:px-6 lg:px-8 bg-transparent border-t border-[#1a1a1a]">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-          {/* Left: Copyright */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center md:text-left"
-          >
-            <p className="text-sm text-[#cbd5e1]/70">
-              © {currentYear} Harsh Kumar Jha
-            </p>
-            <p className="text-xs text-[#cbd5e1]/50 mt-1">
-              Built with Next.js, TypeScript, Tailwind CSS and ❤️
-            </p>
-          </motion.div>
+    <footer className="relative py-12 px-4 sm:px-6 lg:px-8 bg-transparent border-t border-white/8">
+      <div className="max-w-7xl mx-auto flex flex-col items-center gap-8">
+        {/* Content: Center aligned minimal footer */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="text-center"
+        >
+          <p className="text-xs text-white/60 tracking-wide font-medium mb-2">
+            © {currentYear} Harsh Kumar Jha
+          </p>
+          <p className="text-xs text-white/50">
+            Built with Next.js, TypeScript, Tailwind CSS and Framer Motion
+          </p>
+        </motion.div>
 
-          {/* Right: Social Icons */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            viewport={{ once: true }}
-            className="flex gap-4"
-          >
-            {socialLinks.map((link) => {
-              const Icon = link.icon
-              return (
-                <motion.a
-                  key={link.name}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={link.name}
-                  whileHover={{ scale: 1.2, y: -4 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#cbd5e1] hover:text-[#7c3aed] hover:border-[#7c3aed]/50 hover:shadow-lg hover:shadow-[#7c3aed]/20 transition-all duration-300"
-                >
-                  <Icon className="w-5 h-5" />
-                </motion.a>
-              )
-            })}
-          </motion.div>
-        </div>
+        {/* Social Icons */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          viewport={{ once: true }}
+          className="flex gap-3"
+        >
+          {socialLinks.map((link) => {
+            const Icon = link.icon
+            return (
+              <motion.a
+                key={link.name}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={link.name}
+                whileHover={{ scale: 1.15, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:border-white/20 hover:shadow-lg hover:shadow-white/10 transition-all duration-300"
+              >
+                <Icon className="w-4 h-4" />
+              </motion.a>
+            )
+          })}
+        </motion.div>
       </div>
     </footer>
   )

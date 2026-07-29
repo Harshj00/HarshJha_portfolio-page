@@ -140,7 +140,7 @@ export function ContactSection() {
                       transition={{ duration: 0.4, delay: index * 0.05 }}
                       viewport={{ once: true }}
                       whileHover={{ x: 4 }}
-                      className="group flex items-center justify-between p-4 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-[#7c3aed]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#7c3aed]/20"
+                      className="group flex items-center justify-between p-4 rounded-xl bg-white/3 backdrop-blur-lg border border-white/8 hover:border-white/20 transition-all duration-300 hover:shadow-lg hover:shadow-white/5"
                     >
                       <div className="flex items-center gap-4">
                         <div className="w-10 h-10 rounded-lg bg-[#7c3aed]/20 flex items-center justify-center group-hover:bg-[#7c3aed]/30 transition-colors duration-300">
@@ -167,7 +167,7 @@ export function ContactSection() {
             viewport={{ once: true }}
             className="lg:col-span-2"
           >
-            <div className="p-8 md:p-10 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-white/20 transition-all duration-300">
+            <div className="p-8 md:p-10 rounded-2xl bg-white/3 backdrop-blur-xl border border-white/8 hover:border-white/15 transition-all duration-300">
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Name & Email Row */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -249,7 +249,7 @@ export function ContactSection() {
                   disabled={isSubmitting}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full px-6 py-3 rounded-2xl bg-[#7c3aed] text-white font-semibold hover:bg-[#7c3aed]/90 disabled:opacity-50 transition-all duration-300 flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-[#7c3aed]/50"
+                  className="w-full px-6 py-3 rounded-xl bg-white text-black font-semibold hover:bg-white/95 disabled:opacity-50 transition-all duration-300 flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-white/20"
                 >
                   {isSubmitting ? (
                     <>

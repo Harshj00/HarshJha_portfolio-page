@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://harsh-jha-portfolio.vercel.app",
+    url: "https://harshjha08.vercel.app",
     title: "Harsh Kumar Jha | Full Stack Developer & AI Enthusiast",
     description: "Portfolio of Harsh Kumar Jha showcasing Full Stack Development, AI, Machine Learning, Spring Boot, React, Next.js, Oracle Cloud and software engineering projects.",
     siteName: "Harsh Kumar Jha",

@@ -16,7 +16,7 @@ const projects = [
   },
   {
     id: 2,
-    number: 5,
+    number: 2,
     title: "HJFraudGuard",
     description: "Modern environment and sustainability platform built with modern web technologies.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js"],

@@ -16,6 +16,16 @@ const projects = [
   },
   {
     id: 2,
+    number: 5,
+    title: "HJFraudGuard",
+    description: "Modern environment and sustainability platform built with modern web technologies.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js"],
+    image: "/images/projects/openenv.png",
+    live: null,
+    github: "https://github.com/Harshj00/OpenEnv",
+  },
+  {
+    id: 3,
     number: 2,
     title: "HarshTrains",
     description: "AI-powered computer vision fitness coaching application.",
@@ -25,7 +35,7 @@ const projects = [
     github: "https://github.com/Harshj00/HarshTrains",
   },
   {
-    id: 3,
+    id: 4,
     number: 3,
     title: "Greenhouse Gas Prediction",
     description: "Machine Learning model predicting greenhouse gas emissions.",
@@ -34,26 +44,8 @@ const projects = [
     live: null,
     github: "https://github.com/Harshj00/GHG-Emission-Prediction-Model",
   },
-  {
-    id: 4,
-    number: 4,
-    title: "House Price Prediction",
-    description: "Machine Learning model predicting housing prices using XGBoost.",
-    tags: ["Python", "XGBoost", "Scikit-Learn"],
-    image: "/images/projects/house-price.png",
-    live: null,
-    github: "https://github.com/Harshj00/PROJECTS",
-  },
-  {
-    id: 5,
-    number: 5,
-    title: "OpenEnv",
-    description: "Modern environment and sustainability platform built with modern web technologies.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js"],
-    image: "/images/projects/openenv.png",
-    live: null,
-    github: "https://github.com/Harshj00/OpenEnv",
-  },
+  
+  
 ]
 
 export function FeaturedProjects() {

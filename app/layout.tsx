@@ -59,7 +59,7 @@ export default function RootLayout({
       <body className="font-sans antialiased bg-black">
         {/* Fixed background layers - creates continuous environment */}
         <div className="fixed inset-0 z-0">
-          {/* Layer 1: Starfield background */}
+          {/* Layer 1: Starfield background - let it breathe */}
           <div
             className="absolute inset-0"
             style={{
@@ -71,30 +71,30 @@ export default function RootLayout({
             }}
           />
           
-          {/* Layer 2: 55% black overlay */}
-          <div className="absolute inset-0 bg-black/55" />
+          {/* Layer 2: 35% black overlay - reduced from 55% to show starfield */}
+          <div className="absolute inset-0 bg-black/35" />
           
-          {/* Layer 3: Soft purple radial glow - top right */}
+          {/* Layer 3: Soft purple glow - significantly reduced */}
           <div
             className="absolute top-0 right-0 w-96 h-96 rounded-full blur-3xl pointer-events-none"
             style={{
-              background: 'radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(168, 85, 247, 0.04) 0%, transparent 70%)',
             }}
           />
           
-          {/* Layer 4: Soft blue radial glow - bottom left */}
+          {/* Layer 4: Soft blue glow - extremely subtle */}
           <div
-            className="absolute bottom-0 left-0 w-96 h-96 rounded-full blur-3xl pointer-events-none"
+            className="absolute bottom-0 left-0 w-80 h-80 rounded-full blur-3xl pointer-events-none"
             style={{
-              background: 'radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(59, 130, 246, 0.03) 0%, transparent 70%)',
             }}
           />
           
-          {/* Layer 5: Very subtle vignette */}
+          {/* Layer 5: Subtle vignette around edges */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
-              background: 'radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.15) 100%)',
+              background: 'radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.2) 100%)',
             }}
           />
         </div>

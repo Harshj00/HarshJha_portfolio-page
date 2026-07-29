@@ -67,9 +67,9 @@ export function NavbarPremium() {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : -20 }}
         transition={{ duration: 0.3 }}
-        className="hidden md:flex fixed top-8 left-1/2 -translate-x-1/2 z-40 pointer-events-none"
+        className="hidden md:flex fixed top-6 left-1/2 -translate-x-1/2 z-40 pointer-events-none"
       >
-        <div className="pointer-events-auto rounded-full backdrop-blur-md bg-white/5 border border-white/10 px-8 py-3 shadow-lg">
+        <div className="pointer-events-auto rounded-full backdrop-blur-xl bg-white/4 border border-white/8 px-8 py-2.5 shadow-md">
           <div className="flex items-center gap-8">
             {navItems.map((item) => (
               <button

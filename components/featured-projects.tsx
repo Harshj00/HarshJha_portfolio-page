@@ -1,11 +1,7 @@
 "use client"
 
-import { Card } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { SectionHeader } from "@/components/ui/section-header"
-import { ExternalLink, Github } from "lucide-react"
-import { motion } from "framer-motion"
-import Image from "next/image"
+import { ProjectCard } from "@/components/ui/project-card"
 
 const projects = [
   {
@@ -60,30 +56,6 @@ const projects = [
   },
 ]
 
-function ProjectButton({ 
-  href, 
-  icon: Icon, 
-  label 
-}: { 
-  href: string
-  icon: React.ReactNode
-  label: string 
-}) {
-  return (
-    <motion.a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#7c3aed]/15 border border-[#7c3aed]/30 text-[#a78bfa] hover:bg-[#7c3aed]/25 hover:border-[#7c3aed]/60 transition-all duration-300 text-sm font-medium"
-    >
-      {Icon}
-      {label}
-    </motion.a>
-  )
-}
-
 export function FeaturedProjects() {
   return (
     <section
@@ -100,83 +72,16 @@ export function FeaturedProjects() {
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {projects.map((project, index) => (
-            <motion.div
+          {projects.map((project) => (
+            <ProjectCard
               key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -4 }}
-              className="group h-full"
-            >
-              <div className="h-full p-6 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-[#7c3aed]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#7c3aed]/20 flex flex-col">
-                {/* Preview Image */}
-                <motion.div
-                  whileHover={{ scale: 1.03 }}
-                  className="relative w-full h-48 rounded-2xl overflow-hidden mb-6 bg-black/10"
-                >
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover group-hover:opacity-95 transition-opacity duration-300"
-                  />
-                </motion.div>
-
-                {/* Top Left: Project Number */}
-                <div className="flex items-start justify-between mb-3">
-                  <span className="text-sm text-[#7c3aed] font-mono font-semibold tracking-widest">
-                    {String(project.number).padStart(2, '0')}
-                  </span>
-                </div>
-
-                {/* Project Title */}
-                <h3 className="text-2xl md:text-3xl font-bold text-[#f5f3f0] mb-2 group-hover:text-[#a78bfa] transition-colors duration-300">
-                  {project.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-[#cbd5e1] text-sm leading-relaxed mb-4 flex-grow">
-                  {project.description}
-                </p>
-
-                {/* Tech Badges */}
-                <div className="flex flex-wrap gap-2 mb-5">
-                  {project.tags.map((tag) => (
-                    <motion.div
-                      key={tag}
-                      initial={{ opacity: 0 }}
-                      whileInView={{ opacity: 1 }}
-                      transition={{ duration: 0.3 }}
-                      viewport={{ once: true }}
-                    >
-                      <Badge className="bg-[#7c3aed]/15 text-[#a78bfa] border border-[#7c3aed]/30 hover:border-[#7c3aed]/60 h-7 px-3 py-1 text-xs font-medium">
-                        {tag}
-                      </Badge>
-                    </motion.div>
-                  ))}
-                </div>
-
-                {/* Buttons */}
-                <div className="flex gap-3 pt-4 border-t border-white/10">
-                  {project.live && (
-                    <ProjectButton
-                      href={project.live}
-                      icon={<ExternalLink className="w-4 h-4" />}
-                      label="Live Demo"
-                    />
-                  )}
-                  {project.github && (
-                    <ProjectButton
-                      href={project.github}
-                      icon={<Github className="w-4 h-4" />}
-                      label="GitHub"
-                    />
-                  )}
-                </div>
-              </div>
-            </motion.div>
+              title={project.title}
+              description={project.description}
+              image={project.image}
+              technologies={project.tags}
+              github={project.github}
+              live={project.live || undefined}
+            />
           ))}
         </div>
       </div>

@@ -1,56 +1,10 @@
 "use client"
 
-import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { SectionHeader } from "@/components/ui/section-header"
-import { useEffect, useRef, useState } from "react"
+import { StatsCard } from "@/components/ui/stats-card"
+import { useEffect, useRef } from "react"
 import { motion } from "framer-motion"
-
-interface CounterProps {
-  end: number
-  suffix?: string
-  duration?: number
-}
-
-function AnimatedCounter({ end, suffix = "", duration = 2 }: CounterProps) {
-  const [count, setCount] = useState(0)
-  const elementRef = useRef<HTMLDivElement>(null)
-  const hasAnimated = useRef(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && !hasAnimated.current) {
-          hasAnimated.current = true
-          let start = 0
-          const increment = end / (duration * 60)
-          const interval = setInterval(() => {
-            start += increment
-            if (start >= end) {
-              setCount(end)
-              clearInterval(interval)
-            } else {
-              setCount(Math.floor(start))
-            }
-          }, 1000 / 60)
-        }
-      },
-      { threshold: 0.1 }
-    )
-
-    if (elementRef.current) {
-      observer.observe(elementRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [end, duration])
-
-  return (
-    <div ref={elementRef} className="text-5xl md:text-6xl font-black text-[#7c3aed]">
-      {count}{suffix}
-    </div>
-  )
-}
 
 export function AboutMe() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -121,33 +75,15 @@ export function AboutMe() {
             </motion.p>
 
             {/* Statistics Grid */}
-            <motion.div 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              viewport={{ once: true }}
-              className="grid grid-cols-2 gap-6 pt-8"
-            >
-              {stats.map((stat, index) => (
-                <motion.div
+            <div className="grid grid-cols-2 gap-6 pt-8">
+              {stats.map((stat) => (
+                <StatsCard 
                   key={stat.label}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
-                  viewport={{ once: true }}
-                  whileHover={{ 
-                    boxShadow: "0 0 30px rgba(124, 58, 237, 0.3)",
-                    borderColor: "rgba(124, 58, 237, 0.6)"
-                  }}
-                  className="p-6 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-[#7c3aed]/50 transition-all duration-300"
-                >
-                  <div className="space-y-2">
-                    <AnimatedCounter end={stat.value} suffix={stat.suffix} />
-                    <p className="text-[#f5f3f0]/70 text-sm font-medium">{stat.label}</p>
-                  </div>
-                </motion.div>
+                  number={stat.value}
+                  label={stat.label}
+                />
               ))}
-            </motion.div>
+            </div>
           </div>
 
           {/* Right Column - 40% */}
@@ -159,10 +95,10 @@ export function AboutMe() {
             className="lg:sticky lg:top-24" 
             data-animate
           >
-            <div className="p-8 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-[#7c3aed]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#7c3aed]/20 space-y-8">
+            <div className="p-8 rounded-2xl bg-white/3 backdrop-blur-xl border border-white/8 hover:border-white/15 transition-all duration-300 space-y-8">
               {/* Quick Facts */}
               <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-[#f5f3f0] mb-4">Quick Facts</h3>
+                <h3 className="text-lg font-bold text-white">Quick Facts</h3>
                 
                 <div className="space-y-3">
                   <div>

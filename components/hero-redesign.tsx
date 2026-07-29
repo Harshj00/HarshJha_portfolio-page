@@ -99,12 +99,12 @@ export function HeroRedesign() {
             transition={{ duration: 0.7, delay: 0.1 }}
             className="flex justify-center lg:justify-end"
           >
-            <div className="w-full max-w-sm space-y-3">
+            <div className="w-full max-w-sm space-y-2">
               {/* Portrait - increased size, less padding */}
               <div className="relative">
                 {/* Soft floor shadow beneath portrait */}
                 <div
-                  className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-32 h-12 blur-2xl pointer-events-none"
+                  className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-32 h-12 blur-2xl pointer-events-none"
                   style={{
                     background: 'radial-gradient(ellipse, rgba(0, 0, 0, 0.3) 0%, transparent 70%)',
                   }}
@@ -138,7 +138,7 @@ export function HeroRedesign() {
               </div>
 
               {/* Terminal directly below - minimal gap */}
-              <div className="hidden md:block pt-2">
+              <div className="hidden md:block">
                 <Terminal />
               </div>
             </div>

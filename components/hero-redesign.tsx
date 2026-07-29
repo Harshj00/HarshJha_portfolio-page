@@ -45,7 +45,7 @@ export function HeroRedesign() {
               transition={{ duration: 0.7, delay: 0.12 }}
               className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black text-white leading-tight tracking-tight"
             >
-              Harsh Kumar Jha
+              Harsh Jha
             </motion.h1>
 
             {/* Headline - strong but secondary */}
@@ -65,7 +65,7 @@ export function HeroRedesign() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="text-sm sm:text-base lg:text-lg text-gray-400 leading-relaxed max-w-xl"
             >
-              Full-stack engineer crafting production-grade software. Specialized in Java, Spring Boot, Python, React, and AI/ML. Experience building scalable systems on Oracle Cloud.
+              Full-stack engineer crafting production-grade software. Specialized in Java, Spring Boot, Python, React, Agentic AI and AI/ML. Experience building scalable systems on Oracle Cloud.
             </motion.p>
 
             {/* CTA Buttons */}

@@ -48,7 +48,7 @@ const certifications = [
 export function CertificationsSection() {
   return (
     <section
-      className="relative py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-transparent border-b border-[#1a1a1a]"
+      className="relative py-24 md:py-40 px-4 sm:px-6 lg:px-8 bg-transparent border-b border-white/8"
       id="certifications"
     >
       <motion.div
@@ -78,7 +78,7 @@ export function CertificationsSection() {
               viewport={{ once: true }}
               className="group h-full"
             >
-              <div className="relative overflow-hidden rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-[#7c3aed]/50 transition-all duration-300 cursor-pointer p-8 h-full flex flex-col hover:shadow-lg hover:shadow-[#7c3aed]/20">
+              <div className="relative overflow-hidden rounded-2xl bg-white/3 backdrop-blur-xl border border-white/8 hover:border-white/15 transition-all duration-300 cursor-pointer p-8 h-full flex flex-col hover:shadow-lg hover:shadow-white/5">
                 {/* Glassmorphism background */}
                 <div className="absolute inset-0 bg-gradient-to-br from-[#7c3aed]/10 to-[#a78bfa]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
@@ -86,8 +86,8 @@ export function CertificationsSection() {
                   {/* Top section with icon and cert preview */}
                   <div className="flex items-start justify-between gap-4 mb-6">
                     {/* Icon area */}
-                    <div className="w-12 h-12 rounded-2xl bg-[#7c3aed]/20 border border-[#7c3aed]/30 flex items-center justify-center flex-shrink-0 group-hover:bg-[#7c3aed]/30 group-hover:border-[#7c3aed]/50 transition-all duration-300">
-                      <Award className="w-6 h-6 text-[#7c3aed]" />
+                    <div className="w-12 h-12 rounded-xl bg-white/8 border border-white/12 flex items-center justify-center flex-shrink-0 group-hover:bg-white/12 group-hover:border-white/20 transition-all duration-300">
+                      <Award className="w-5 h-5 text-white/70" />
                     </div>
                     
                     {/* Certificate Preview Image */}
@@ -120,7 +120,7 @@ export function CertificationsSection() {
                   <motion.button
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="w-full px-4 py-2 rounded-lg bg-[#7c3aed]/15 border border-[#7c3aed]/30 text-[#a78bfa] hover:bg-[#7c3aed]/25 hover:border-[#7c3aed]/60 transition-all duration-300 text-sm font-medium"
+                    className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white hover:bg-white/15 hover:border-white/30 transition-all duration-300 text-sm font-medium"
                   >
                     View Credential
                   </motion.button>

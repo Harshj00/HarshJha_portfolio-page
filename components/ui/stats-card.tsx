@@ -4,11 +4,16 @@ import { motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 
 interface StatsCardProps {
-  number: number | string
+  number: number
+  suffix?: string
   label: string
 }
 
-export function StatsCard({ number, label }: StatsCardProps) {
+export function StatsCard({
+  number,
+  suffix = '',
+  label,
+}: StatsCardProps) {
   const [count, setCount] = useState(0)
   const ref = useRef<HTMLDivElement>(null)
   const hasAnimated = useRef(false)
@@ -18,22 +23,20 @@ export function StatsCard({ number, label }: StatsCardProps) {
       (entries) => {
         if (entries[0].isIntersecting && !hasAnimated.current) {
           hasAnimated.current = true
-          
-          if (typeof number === 'number') {
-            let start = 0
-            const increment = number / 60
-            const interval = setInterval(() => {
-              start += increment
-              if (start >= number) {
-                setCount(number)
-                clearInterval(interval)
-              } else {
-                setCount(Math.floor(start))
-              }
-            }, 16)
-          } else {
-            setCount(parseInt(number as string) || 0)
-          }
+
+          let start = 0
+          const increment = number / 60
+
+          const interval = setInterval(() => {
+            start += increment
+
+            if (start >= number) {
+              setCount(number)
+              clearInterval(interval)
+            } else {
+              setCount(Math.floor(start))
+            }
+          }, 16)
         }
       },
       { threshold: 0.1 }
@@ -43,7 +46,9 @@ export function StatsCard({ number, label }: StatsCardProps) {
       observer.observe(ref.current)
     }
 
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+    }
   }, [number])
 
   return (
@@ -57,9 +62,12 @@ export function StatsCard({ number, label }: StatsCardProps) {
     >
       <div className="text-5xl sm:text-6xl font-black text-white mb-2">
         {count}
-        {typeof number === 'string' && number.includes('+') ? '+' : ''}
+        {suffix}
       </div>
-      <p className="text-sm text-white/60 tracking-wide font-medium">{label}</p>
+
+      <p className="text-sm text-white/60 tracking-wide font-medium">
+        {label}
+      </p>
     </motion.div>
   )
 }

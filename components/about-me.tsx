@@ -80,6 +80,7 @@ export function AboutMe() {
                 <StatsCard 
                   key={stat.label}
                   number={stat.value}
+                  suffix={stat.suffix}
                   label={stat.label}
                 />
               ))}

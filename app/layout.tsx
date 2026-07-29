@@ -55,35 +55,57 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-background">
-      <body className="font-sans antialiased overflow-x-hidden bg-transparent">
-  {/* Global Background */}
-  <div
-    className="fixed inset-0 -z-50"
-    style={{
-      backgroundImage: "url('/images/backgrounds/Bg.jpg')",
-      backgroundSize: "cover",
-      backgroundPosition: "center",
-      backgroundRepeat: "no-repeat",
-    }}
-  />
+    <html lang="en" className="bg-black">
+      <body className="font-sans antialiased bg-black">
+        {/* Fixed background layers - creates continuous environment */}
+        <div className="fixed inset-0 z-0">
+          {/* Layer 1: Starfield background */}
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: 'url(/starfield.jpg)',
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+              backgroundAttachment: 'fixed',
+            }}
+          />
+          
+          {/* Layer 2: 55% black overlay */}
+          <div className="absolute inset-0 bg-black/55" />
+          
+          {/* Layer 3: Soft purple radial glow - top right */}
+          <div
+            className="absolute top-0 right-0 w-96 h-96 rounded-full blur-3xl pointer-events-none"
+            style={{
+              background: 'radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, transparent 70%)',
+            }}
+          />
+          
+          {/* Layer 4: Soft blue radial glow - bottom left */}
+          <div
+            className="absolute bottom-0 left-0 w-96 h-96 rounded-full blur-3xl pointer-events-none"
+            style={{
+              background: 'radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%)',
+            }}
+          />
+          
+          {/* Layer 5: Very subtle vignette */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: 'radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.15) 100%)',
+            }}
+          />
+        </div>
 
-  {/* Dark Overlay */}
-  <div className="fixed inset-0 -z-40 bg-black/10" />
+        {/* Content with higher z-index */}
+        <div className="relative z-10">
+          {children}
+        </div>
 
-  {/* Ambient Purple Glow */}
-  <div className="fixed inset-0 -z-30 bg-[radial-gradient(circle_at_top_right,rgba(139,92,246,0.18),transparent_45%)]" />
-
-  {/* Ambient Blue Glow */}
-  <div className="fixed inset-0 -z-20 bg-[radial-gradient(circle_at_bottom_left,rgba(59,130,246,0.12),transparent_45%)]" />
-
-  {/* Website */}
-  <div className="relative z-10">
-    {children}
-  </div>
-
-  <Analytics />
-</body>
+        <Analytics />
+      </body>
     </html>
   )
 }

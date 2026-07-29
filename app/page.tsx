@@ -1,6 +1,6 @@
 import { LoadingScreen } from "@/components/loading-screen"
-import { NavbarFloating } from "@/components/navbar-floating"
-import { HeroNew } from "@/components/hero-new"
+import { NavbarPremium } from "@/components/navbar-premium"
+import { HeroRedesign } from "@/components/hero-redesign"
 import { AboutMe } from "@/components/about-me"
 import { SkillsSection } from "@/components/skills-section"
 import { FeaturedProjects } from "@/components/featured-projects"
@@ -8,16 +8,16 @@ import { CertificationsSection } from "@/components/certifications-section"
 import { JourneySection } from "@/components/journey-section"
 import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
-import { CursorGlowBackground } from "@/components/cursor-glow-background"
 
 export default function Home() {
   return (
     <>
       <LoadingScreen />
-      <CursorGlowBackground />
-      <NavbarFloating />
-      <main className="relative w-full overflow-hidden bg-transparent">
-        <HeroNew />
+      <NavbarPremium />
+      <main className="relative w-full overflow-hidden">
+        <section id="hero">
+          <HeroRedesign />
+        </section>
         <section id="about-me">
           <AboutMe />
         </section>

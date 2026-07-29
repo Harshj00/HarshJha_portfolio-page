@@ -73,7 +73,7 @@ export function LoadingScreen() {
         {/* Liquid Fill Text with Real SVG Mask */}
         <div className="relative w-full h-48 flex items-center justify-center">
           <svg
-            viewBox="0 0 1000 300"
+            viewBox="0 0 1500 300"
             width="100%"
             height="100%"
             preserveAspectRatio="xMidYMid meet"
@@ -87,13 +87,13 @@ export function LoadingScreen() {
                   y="50%"
                   dominantBaseline="middle"
                   textAnchor="middle"
-                  fontSize="140"
+                  fontSize="120"
                   fontWeight="900"
                   fontFamily="system-ui, -apple-system, 'Segoe UI', sans-serif"
                   fill="white"
                   letterSpacing="-3"
                 >
-                  HARSH JHA
+                  HARSH KUMAR JHA
                 </text>
               </mask>
 
@@ -121,7 +121,7 @@ export function LoadingScreen() {
               y="50%"
               dominantBaseline="middle"
               textAnchor="middle"
-              fontSize="140"
+              fontSize="120"
               fontWeight="900"
               fontFamily="system-ui, -apple-system, 'Segoe UI', sans-serif"
               fill="none"
@@ -129,7 +129,7 @@ export function LoadingScreen() {
               strokeWidth="2"
               letterSpacing="-3"
             >
-              HARSH JHA
+              HARSH KUMAR JHA
             </text>
 
             {/* Liquid fill container */}
@@ -138,7 +138,7 @@ export function LoadingScreen() {
               <motion.rect
                 x="0"
                 y="0"
-                width="1000"
+                width="1500"
                 height="300"
                 fill="url(#liquidGradient)"
                 initial={{ y: 300 }}

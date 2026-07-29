@@ -68,11 +68,12 @@ export default function RootLayout({
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat',
               backgroundAttachment: 'fixed',
+              filter: "blur(4px)"
             }}
           />
           
           {/* Layer 2: 35% black overlay - reduced from 55% to show starfield */}
-          <div className="absolute inset-0 bg-black/35" />
+          <div className="absolute inset-0 bg-black/44" />
           
           {/* Layer 3: Soft purple glow - significantly reduced */}
           <div

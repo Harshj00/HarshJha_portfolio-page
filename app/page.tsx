@@ -8,11 +8,13 @@ import { CertificationsSection } from "@/components/certifications-section"
 import { JourneySection } from "@/components/journey-section"
 import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
+import { CursorGlowBackground } from "@/components/cursor-glow-background"
 
 export default function Home() {
   return (
     <>
       <LoadingScreen />
+      <CursorGlowBackground />
       <NavbarPremium />
       <main className="relative w-full overflow-hidden">
         <section id="hero">

@@ -4,7 +4,9 @@ import { useEffect, useRef } from 'react'
 
 export function CursorGlowBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const mousePos = useRef({ x: 0, y: 0 })
+
+  const mouse = useRef({ x: window.innerWidth / 2, y: window.innerHeight / 2 })
+  const target = useRef({ x: window.innerWidth / 2, y: window.innerHeight / 2 })
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -19,41 +21,48 @@ export function CursorGlowBackground() {
     }
 
     resizeCanvas()
+
     window.addEventListener('resize', resizeCanvas)
 
     const handleMouseMove = (e: MouseEvent) => {
-      mousePos.current = { x: e.clientX, y: e.clientY }
+      target.current.x = e.clientX
+      target.current.y = e.clientY
     }
 
     window.addEventListener('mousemove', handleMouseMove)
 
+    let animationFrame: number
+
     const animate = () => {
-      // Clear canvas with semi-transparent black for trail effect
+      // Smooth easing
+      mouse.current.x += (target.current.x - mouse.current.x) * 0.9
+      mouse.current.y += (target.current.y - mouse.current.y) * 0.9
+
       ctx.clearRect(0, 0, canvas.width, canvas.height)
 
-      // Draw glowing radial gradient at cursor position
       const gradient = ctx.createRadialGradient(
-        mousePos.current.x,
-        mousePos.current.y,
+        mouse.current.x,
+        mouse.current.y,
         0,
-        mousePos.current.x,
-        mousePos.current.y,
-        300
+        mouse.current.x,
+        mouse.current.y,
+        170
       )
 
-      gradient.addColorStop(0, 'rgba(124, 58, 237, 0.4)')
-      gradient.addColorStop(0.5, 'rgba(124, 58, 237, 0.1)')
-      gradient.addColorStop(1, 'rgba(124, 58, 237, 0)')
+      gradient.addColorStop(0, 'rgba(255,255,255,0.08)')
+      gradient.addColorStop(0.35, 'rgba(255,255,255,0.04)')
+      gradient.addColorStop(0.7, 'rgba(255,255,255,0.01)')
 
       ctx.fillStyle = gradient
       ctx.fillRect(0, 0, canvas.width, canvas.height)
 
-      requestAnimationFrame(animate)
+      animationFrame = requestAnimationFrame(animate)
     }
 
     animate()
 
     return () => {
+      cancelAnimationFrame(animationFrame)
       window.removeEventListener('resize', resizeCanvas)
       window.removeEventListener('mousemove', handleMouseMove)
     }
@@ -61,8 +70,8 @@ export function CursorGlowBackground() {
 
   return (
     <canvas
-  ref={canvasRef}
-  className="fixed inset-0 pointer-events-none z-0"
-/>
+      ref={canvasRef}
+      className="fixed inset-0 pointer-events-none z-[1]"
+    />
   )
 }

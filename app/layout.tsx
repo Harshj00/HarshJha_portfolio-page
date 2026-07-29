@@ -68,7 +68,7 @@ export default function RootLayout({
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat',
               backgroundAttachment: 'fixed',
-              filter: "blur(4px)"
+              filter: "brightness(0.5) contrast(9)"
             }}
           />
           

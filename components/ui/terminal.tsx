@@ -12,37 +12,21 @@ interface Command {
 
 const commands: Command[] = [
   {
-    prompt: 'harsh@portfolio:~$',
+    prompt: 'hj@portfolio:~$',
     command: 'whoami',
     output: ['Harsh Kumar Jha'],
     delay: 800,
   },
   {
-    prompt: 'harsh@portfolio:~$',
+    prompt: 'hj@portfolio:~$',
     command: 'cat role.md',
-    output: ['Software Engineer', 'AI Enthusiast', 'Full-Stack Developer'],
+    output: ['Software Developer', 'AI Engineer'],
     delay: 1000,
   },
   {
-    prompt: 'harsh@portfolio:~$',
-    command: 'ls skills/',
-    output: [
-      'Java              Spring Boot      Python',
-      'React            Next.js          TypeScript',
-      'Oracle Cloud     Machine Learning  AWS',
-    ],
-    delay: 1200,
-  },
-  {
-    prompt: 'harsh@portfolio:~$',
-    command: 'git status',
-    output: ['On branch main', 'Your future is up to date.'],
-    delay: 900,
-  },
-  {
-    prompt: 'harsh@portfolio:~$',
+    prompt: 'hj@portfolio:~$',
     command: 'echo $STATUS',
-    output: ['Available for Internship', 'Available for Full-Time'],
+    output: ['Available for Internship / Full-Time'],
     delay: 600,
   },
 ]

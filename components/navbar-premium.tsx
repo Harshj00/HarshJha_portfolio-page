@@ -173,15 +173,6 @@ export function NavbarPremium() {
         )}
       </AnimatePresence>
 
-      {/* Command Button - Top Right */}
-      <motion.button
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5 }}
-        className="hidden md:flex fixed top-8 right-8 z-40 items-center gap-2 px-4 py-3 rounded-full backdrop-blur-md bg-white/5 border border-white/10 text-gray-300 hover:text-white transition-all duration-200 shadow-lg hover:shadow-xl"
-      >
-        <kbd className="text-xs font-semibold">⌘K</kbd>
-      </motion.button>
     </>
   )
 }

@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { SectionHeader } from "@/components/ui/section-header"
 import { Code2, Cloud, Brain } from "lucide-react"
 
 const skillRows = [
@@ -69,18 +70,11 @@ export function SkillsSection() {
     >
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-16 md:mb-24"
-        >
-          <h2 className="text-5xl md:text-7xl font-black text-[#f5f3f0] mb-2 tracking-tight">
-            02 / SKILLS
-          </h2>
-          <p className="text-sm text-[#7c3aed] tracking-widest">[ TECHNICAL PROFICIENCY ]</p>
-        </motion.div>
+        <SectionHeader 
+          number="02"
+          title="SKILLS"
+          description="Technical Proficiency"
+        />
 
         {/* Marquee Rows */}
         <div className="space-y-8">

@@ -1,6 +1,7 @@
 "use client"
 
 import { Card } from "@/components/ui/card"
+import { SectionHeader } from "@/components/ui/section-header"
 import { Award } from "lucide-react"
 import Image from "next/image"
 import { motion } from "framer-motion"
@@ -57,12 +58,11 @@ export function CertificationsSection() {
         viewport={{ once: true }}
         className="relative z-10 max-w-7xl mx-auto"
       >
-        <div className="mb-16 md:mb-24">
-          <h2 className="text-5xl md:text-7xl font-black text-[#f5f3f0] mb-2 tracking-tight">
-            05 / CERTIFICATIONS
-          </h2>
-          <p className="text-sm text-[#7c3aed] tracking-widest">[ PROFESSIONAL CREDENTIALS ]</p>
-        </div>
+        <SectionHeader 
+          number="05"
+          title="CERTIFICATIONS"
+          description="Professional Credentials"
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {certifications.map((cert, index) => (

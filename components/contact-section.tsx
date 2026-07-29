@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { SectionHeader } from "@/components/ui/section-header"
 import { Mail, Github, Linkedin, Twitter, Instagram, ArrowRight, Loader2, Check } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
@@ -100,18 +101,11 @@ export function ContactSection() {
     <section className="relative py-24 md:py-40 px-4 sm:px-6 lg:px-8 bg-transparent border-b border-[#1a1a1a]" id="contact">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-20"
-        >
-          <h2 className="text-5xl md:text-7xl font-black text-[#f5f3f0] mb-2 tracking-tight">
-            06 / CONTACT
-          </h2>
-          <p className="text-sm text-[#7c3aed] tracking-widest">[ LET&apos;S CONNECT ]</p>
-        </motion.div>
+        <SectionHeader 
+          number="06"
+          title="CONTACT"
+          description="Let's Build Something Great Together"
+        />
 
         {/* Main Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">

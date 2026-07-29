@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { SectionHeader } from '@/components/ui/section-header'
 
 const milestones = [
   {
@@ -40,16 +41,11 @@ export function JourneySection() {
     <section id="journey" className="relative py-24 md:py-40 px-6 bg-transparent border-b border-[#1a1a1a]">
       <div className="max-w-5xl mx-auto">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-24"
-        >
-          <h2 className="text-5xl md:text-7xl font-black text-[#f5f3f0] mb-2 tracking-tight">04 / JOURNEY</h2>
-          <p className="text-sm text-[#7c3aed] tracking-widest">[ MY STORY SO FAR ]</p>
-        </motion.div>
+        <SectionHeader 
+          number="04"
+          title="JOURNEY"
+          description="My Story So Far"
+        />
 
         {/* Timeline */}
         <div className="relative">

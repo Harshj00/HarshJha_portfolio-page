@@ -2,6 +2,7 @@
 
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { SectionHeader } from "@/components/ui/section-header"
 import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
 
@@ -98,18 +99,11 @@ export function AboutMe() {
 
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-16 md:mb-24"
-        >
-          <h2 className="text-5xl md:text-7xl font-black text-[#f5f3f0] mb-2 tracking-tight">
-            01 / ABOUT ME
-          </h2>
-          <p className="text-sm text-[#7c3aed] tracking-widest">[ WHAT I'M ABOUT ]</p>
-        </motion.div>
+        <SectionHeader 
+          number="01"
+          title="ABOUT ME"
+          description="What I'm About"
+        />
 
         {/* Main Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">

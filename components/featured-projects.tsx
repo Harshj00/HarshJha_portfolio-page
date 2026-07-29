@@ -2,6 +2,7 @@
 
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { SectionHeader } from "@/components/ui/section-header"
 import { ExternalLink, Github } from "lucide-react"
 import { motion } from "framer-motion"
 import Image from "next/image"
@@ -91,18 +92,11 @@ export function FeaturedProjects() {
     >
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Section Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-16 md:mb-24"
-        >
-          <h2 className="text-5xl md:text-7xl font-black mb-2 text-[#f5f3f0] tracking-tight">
-            03 / PROJECTS
-          </h2>
-          <p className="text-sm text-[#7c3aed] tracking-widest">[ SELECTED WORKS ]</p>
-        </motion.div>
+        <SectionHeader 
+          number="03"
+          title="PROJECTS"
+          description="Selected Works"
+        />
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

@@ -7,6 +7,19 @@ export function LoadingScreen() {
   const [isLoading, setIsLoading] = useState(true)
   const [progress, setProgress] = useState(0)
   const [displayProgress, setDisplayProgress] = useState(0)
+  const [isMobile, setIsMobile] = useState(false)
+  const [isTablet, setIsTablet] = useState(false)
+
+  // Detect screen size
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768)
+      setIsTablet(window.innerWidth >= 768 && window.innerWidth < 1024)
+    }
+    handleResize()
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
   // Premium easing-based progress animation (0-100% in ~2 seconds)
   useEffect(() => {
@@ -151,14 +164,23 @@ export function LoadingScreen() {
             className="relative z-10 flex flex-col items-center justify-center space-y-16 px-4"
           >
             {/* Premium Liquid Fill Text - HERO TYPOGRAPHY */}
-            <div className="relative w-full flex items-center justify-center">
+            <div className="relative w-full flex items-center justify-center px-2 sm:px-4">
               <svg
                 viewBox="0 0 2000 400"
                 width="100%"
                 height="100%"
-                preserveAspectRatio="xMidYMid slice"
-                className="w-[95vw] h-auto"
-                style={{ minHeight: '300px', maxHeight: '400px' }}
+                preserveAspectRatio="xMidYMid meet"
+                className={`h-auto ${
+                  isMobile 
+                    ? 'w-[95vw] sm:w-[85vw]' 
+                    : isTablet 
+                    ? 'w-[90vw]' 
+                    : 'w-[85vw]'
+                }`}
+                style={{ 
+                  minHeight: isMobile ? '140px' : isTablet ? '200px' : '280px', 
+                  maxHeight: isMobile ? '180px' : isTablet ? '240px' : '380px'
+                }}
               >
                 <defs>
                   {/* Text mask for liquid */}
@@ -168,11 +190,11 @@ export function LoadingScreen() {
                       y="50%"
                       dominantBaseline="middle"
                       textAnchor="middle"
-                      fontSize="180"
+                      fontSize={isMobile ? '60' : isTablet ? '100' : '180'}
                       fontWeight="900"
                       fontFamily="system-ui, -apple-system, 'Segoe UI', sans-serif"
                       fill="white"
-                      letterSpacing="8"
+                      letterSpacing={isMobile ? '2' : isTablet ? '4' : '8'}
                     >
                       HARSH KUMAR JHA
                     </text>
@@ -207,13 +229,13 @@ export function LoadingScreen() {
                   y="50%"
                   dominantBaseline="middle"
                   textAnchor="middle"
-                  fontSize="180"
+                  fontSize={isMobile ? '60' : isTablet ? '100' : '180'}
                   fontWeight="900"
                   fontFamily="system-ui, -apple-system, 'Segoe UI', sans-serif"
                   fill="none"
                   stroke="rgba(255, 255, 255, 0.15)"
-                  strokeWidth="2.5"
-                  letterSpacing="8"
+                  strokeWidth={isMobile ? '1' : isTablet ? '1.5' : '2.5'}
+                  letterSpacing={isMobile ? '2' : isTablet ? '4' : '8'}
                   paintOrder="stroke"
                 >
                   HARSH KUMAR JHA
@@ -223,13 +245,13 @@ export function LoadingScreen() {
                 <g mask="url(#textMask)">
                   {/* Base liquid body - dynamic wave fill based on progress */}
                   <motion.path
-                    d={`M0,${400 - progress * 3} Q125,${380 - progress * 3} 250,${400 - progress * 3} T500,${400 - progress * 3} T750,${400 - progress * 3} T1000,${400 - progress * 3} T1250,${400 - progress * 3} T1500,${400 - progress * 3} T1750,${400 - progress * 3} T2000,${400 - progress * 3} L2000,400 L0,400 Z`}
+                    d={`M0,${400 - progress * 3} Q${isMobile ? 50 : isTablet ? 80 : 125},${380 - progress * 3} ${isMobile ? 100 : isTablet ? 160 : 250},${400 - progress * 3} T${isMobile ? 200 : isTablet ? 320 : 500},${400 - progress * 3} T${isMobile ? 300 : isTablet ? 480 : 750},${400 - progress * 3} T${isMobile ? 400 : isTablet ? 640 : 1000},${400 - progress * 3} T${isMobile ? 500 : isTablet ? 800 : 1250},${400 - progress * 3} T${isMobile ? 600 : isTablet ? 960 : 1500},${400 - progress * 3} T${isMobile ? 700 : isTablet ? 1120 : 1750},${400 - progress * 3} T2000,${400 - progress * 3} L2000,400 L0,400 Z`}
                     fill="url(#liquidGradient)"
                     animate={{
                       d: [
-                        `M0,${400 - progress * 3} Q125,${380 - progress * 3} 250,${400 - progress * 3} T500,${400 - progress * 3} T750,${400 - progress * 3} T1000,${400 - progress * 3} T1250,${400 - progress * 3} T1500,${400 - progress * 3} T1750,${400 - progress * 3} T2000,${400 - progress * 3} L2000,400 L0,400 Z`,
-                        `M0,${395 - progress * 3} Q125,${370 - progress * 3} 250,${395 - progress * 3} T500,${395 - progress * 3} T750,${395 - progress * 3} T1000,${395 - progress * 3} T1250,${395 - progress * 3} T1500,${395 - progress * 3} T1750,${395 - progress * 3} T2000,${395 - progress * 3} L2000,400 L0,400 Z`,
-                        `M0,${400 - progress * 3} Q125,${380 - progress * 3} 250,${400 - progress * 3} T500,${400 - progress * 3} T750,${400 - progress * 3} T1000,${400 - progress * 3} T1250,${400 - progress * 3} T1500,${400 - progress * 3} T1750,${400 - progress * 3} T2000,${400 - progress * 3} L2000,400 L0,400 Z`,
+                        `M0,${400 - progress * 3} Q${isMobile ? 50 : isTablet ? 80 : 125},${380 - progress * 3} ${isMobile ? 100 : isTablet ? 160 : 250},${400 - progress * 3} T${isMobile ? 200 : isTablet ? 320 : 500},${400 - progress * 3} T${isMobile ? 300 : isTablet ? 480 : 750},${400 - progress * 3} T${isMobile ? 400 : isTablet ? 640 : 1000},${400 - progress * 3} T${isMobile ? 500 : isTablet ? 800 : 1250},${400 - progress * 3} T${isMobile ? 600 : isTablet ? 960 : 1500},${400 - progress * 3} T${isMobile ? 700 : isTablet ? 1120 : 1750},${400 - progress * 3} T2000,${400 - progress * 3} L2000,400 L0,400 Z`,
+                        `M0,${395 - progress * 3} Q${isMobile ? 50 : isTablet ? 80 : 125},${370 - progress * 3} ${isMobile ? 100 : isTablet ? 160 : 250},${395 - progress * 3} T${isMobile ? 200 : isTablet ? 320 : 500},${395 - progress * 3} T${isMobile ? 300 : isTablet ? 480 : 750},${395 - progress * 3} T${isMobile ? 400 : isTablet ? 640 : 1000},${395 - progress * 3} T${isMobile ? 500 : isTablet ? 800 : 1250},${395 - progress * 3} T${isMobile ? 600 : isTablet ? 960 : 1500},${395 - progress * 3} T${isMobile ? 700 : isTablet ? 1120 : 1750},${395 - progress * 3} T2000,${395 - progress * 3} L2000,400 L0,400 Z`,
+                        `M0,${400 - progress * 3} Q${isMobile ? 50 : isTablet ? 80 : 125},${380 - progress * 3} ${isMobile ? 100 : isTablet ? 160 : 250},${400 - progress * 3} T${isMobile ? 200 : isTablet ? 320 : 500},${400 - progress * 3} T${isMobile ? 300 : isTablet ? 480 : 750},${400 - progress * 3} T${isMobile ? 400 : isTablet ? 640 : 1000},${400 - progress * 3} T${isMobile ? 500 : isTablet ? 800 : 1250},${400 - progress * 3} T${isMobile ? 600 : isTablet ? 960 : 1500},${400 - progress * 3} T${isMobile ? 700 : isTablet ? 1120 : 1750},${400 - progress * 3} T2000,${400 - progress * 3} L2000,400 L0,400 Z`,
                       ],
                     }}
                     transition={{ 
@@ -337,18 +359,24 @@ export function LoadingScreen() {
 
             {/* Loading Progress Section */}
             <motion.div
-              className="flex flex-col items-center space-y-6 w-full max-w-sm px-4"
+              className={`flex flex-col items-center space-y-4 sm:space-y-6 w-full px-4 ${
+                isMobile ? 'max-w-xs' : isTablet ? 'max-w-md' : 'max-w-sm'
+              }`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3, duration: 0.6 }}
             >
               {/* Percentage display with smooth interpolation */}
-              <div className="text-center space-y-2">
-                <p className="text-xs tracking-widest text-gray-500 uppercase font-mono">
+              <div className="text-center space-y-1 sm:space-y-2">
+                <p className={`tracking-widest text-gray-500 uppercase font-mono ${
+                  isMobile ? 'text-xs' : isTablet ? 'text-sm' : 'text-xs'
+                }`}>
                   Initializing Experience
                 </p>
                 <motion.p
-                  className="text-4xl font-black text-white tracking-tight"
+                  className={`font-black text-white tracking-tight ${
+                    isMobile ? 'text-3xl' : isTablet ? 'text-5xl' : 'text-4xl'
+                  }`}
                   key={Math.floor(displayProgress)}
                 >
                   {Math.floor(displayProgress)}%
@@ -357,7 +385,9 @@ export function LoadingScreen() {
 
               {/* Premium animated progress bar with moving highlight */}
               <div className="w-full space-y-2">
-                <div className="relative h-1 bg-white/8 rounded-full overflow-hidden">
+                <div className={`relative bg-white/8 rounded-full overflow-hidden ${
+                  isMobile ? 'h-0.5' : isTablet ? 'h-1' : 'h-1'
+                }`}>
                   {/* Main progress fill */}
                   <motion.div
                     className="h-full bg-gradient-to-r from-purple-600 via-purple-400 to-purple-600 rounded-full"
@@ -365,15 +395,22 @@ export function LoadingScreen() {
                     animate={{ width: `${progress}%` }}
                     transition={{ duration: 0.3, ease: 'easeOut' }}
                     style={{
-                      boxShadow: '0 0 20px rgba(168, 85, 247, 0.6)',
+                      boxShadow: isMobile 
+                        ? '0 0 10px rgba(168, 85, 247, 0.5)'
+                        : '0 0 20px rgba(168, 85, 247, 0.6)',
                     }}
                   />
 
                   {/* Moving highlight on progress bar - smooth traverse */}
                   <motion.div
-                    className="absolute inset-0 h-full w-24 bg-gradient-to-r from-transparent via-white/80 to-transparent"
+                    className={`absolute inset-0 h-full bg-gradient-to-r from-transparent via-white/80 to-transparent ${
+                      isMobile ? 'w-12' : isTablet ? 'w-20' : 'w-24'
+                    }`}
                     animate={{
-                      x: ['-96px', `calc(${progress}% + 96px)`],
+                      x: [
+                        isMobile ? '-48px' : isTablet ? '-80px' : '-96px', 
+                        `calc(${progress}% + ${isMobile ? 48 : isTablet ? 80 : 96}px)`
+                      ],
                       opacity: [0, 0.6, 0],
                     }}
                     transition={{

@@ -59,7 +59,7 @@ export function CertificationsSection() {
         className="relative z-10 max-w-7xl mx-auto"
       >
         <SectionHeader 
-          number="05"
+          number="04"
           title="CERTIFICATIONS"
           description="Professional Credentials"
         />

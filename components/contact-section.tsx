@@ -102,7 +102,7 @@ export function ContactSection() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <SectionHeader 
-          number="06"
+          number="05"
           title="CONTACT"
           description="Let's Build Something Great Together"
         />

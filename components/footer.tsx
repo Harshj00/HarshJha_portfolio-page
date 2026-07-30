@@ -44,7 +44,7 @@ export function Footer() {
             © {currentYear} Harsh Kumar Jha
           </p>
           <p className="text-xs text-white/50">
-            Built with Next.js, TypeScript, Tailwind CSS and Framer Motion
+            All Rights Reserved
           </p>
         </motion.div>
 

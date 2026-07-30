@@ -27,28 +27,23 @@ const contactDetails = [
     link: "mailto:Harshjha082004@gmail.com",
   },
   {
+    icon: Linkedin,
+    title: "LinkedIn",
+    value: "linkedin.com/in/harshgod",
+    link: "https://linkedin.com/in/harshgod",
+  }, 
+  
+  {
     icon: Github,
     title: "GitHub",
     value: "github.com/Harshj00",
     link: "https://github.com/Harshj00",
   },
   {
-    icon: Linkedin,
-    title: "LinkedIn",
-    value: "linkedin.com/in/harshgod",
-    link: "https://linkedin.com/in/harshgod",
-  },
-  {
     icon: Twitter,
     title: "Twitter / X",
     value: "x.com/harsh_j0",
     link: "https://x.com/harsh_j0",
-  },
-  {
-    icon: Instagram,
-    title: "Instagram",
-    value: "@byte_biceps",
-    link: "https://www.instagram.com/byte_biceps/",
   },
 ]
 

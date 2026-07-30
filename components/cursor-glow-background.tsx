@@ -49,8 +49,8 @@ export function CursorGlowBackground() {
         170
       )
 
-      gradient.addColorStop(0, 'rgba(255,255,255,0.25)')
-      gradient.addColorStop(0.35, 'rgba(255,255,255,0.12)')
+      gradient.addColorStop(0, 'rgba(255,255,255,0.17)')
+      gradient.addColorStop(0.35, 'rgba(255,255,255,0.04)')
       gradient.addColorStop(0.7, 'rgba(255,255,255,0.03)')
 
       ctx.fillStyle = gradient

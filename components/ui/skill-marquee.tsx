@@ -7,7 +7,7 @@ interface SkillMarqueeProps {
   highlightedSkills?: string[]
 }
 
-const HIGHLIGHTED_SKILLS = ['Java', 'Spring Boot', 'React', 'Python', 'Oracle Cloud', 'Generative AI']
+const HIGHLIGHTED_SKILLS = ['Java', 'Spring Boot', 'React', 'Python', 'Oracle Cloud', 'Generative AI', 'Scikit-Learn', 'GitHub', 'Supabase', 'DBMS', 'LLMs', 'Hugging Face', 'Jupyter Notebook']
 
 export function SkillMarquee({
   skills,

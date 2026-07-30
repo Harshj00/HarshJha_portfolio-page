@@ -6,7 +6,6 @@ import { SkillMarquee } from '@/components/ui/skill-marquee'
 // All skills organized for marquee rows
 const allSkills = [
   'Java',
-  'Spring Boot',
   'Spring',
   'Python',
   'C',
@@ -14,6 +13,7 @@ const allSkills = [
   'JavaScript',
   'TypeScript',
   'SQL',
+  'Spring Boot',
   'React',
   'Next.js',
   'Tailwind CSS',
@@ -61,6 +61,7 @@ const allSkills = [
   'JUnit',
   'Supabase',
   'EDA',
+  'Google Colab',
 ]
 
 // Split skills into rows for different screen sizes

@@ -1,15 +1,15 @@
 'use client'
-
+ 
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-
+ 
 export function LoadingScreen() {
   const [isLoading, setIsLoading] = useState(true)
   const [progress, setProgress] = useState(0)
   const [displayProgress, setDisplayProgress] = useState(0)
   const [isMobile, setIsMobile] = useState(false)
   const [isTablet, setIsTablet] = useState(false)
-
+ 
   // Detect screen size
   useEffect(() => {
     const handleResize = () => {
@@ -20,17 +20,17 @@ export function LoadingScreen() {
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
   }, [])
-
+ 
   // Premium easing-based progress animation (0-100% in ~2 seconds)
   useEffect(() => {
     if (isLoading) {
       const startTime = Date.now()
       const duration = 2000 // 2 seconds for 0-100%
-
+ 
       const animate = () => {
         const elapsed = Date.now() - startTime
         const rawProgress = Math.min((elapsed / duration) * 100, 100)
-
+ 
         // Cubic easing curve: fast acceleration, comfortable middle, satisfying deceleration
         let easedProgress
         if (rawProgress < 30) {
@@ -47,9 +47,9 @@ export function LoadingScreen() {
           const ease = 1 - (1 - t) * (1 - t) * (1 - t) // Ease-out cubic
           easedProgress = 90 + 10 * ease
         }
-
+ 
         setProgress(easedProgress)
-
+ 
         if (easedProgress < 100) {
           requestAnimationFrame(animate)
         } else {
@@ -59,11 +59,11 @@ export function LoadingScreen() {
           }, 150)
         }
       }
-
+ 
       requestAnimationFrame(animate)
     }
   }, [isLoading])
-
+ 
   // Smooth display number interpolation
   useEffect(() => {
     if (displayProgress < progress) {
@@ -75,7 +75,7 @@ export function LoadingScreen() {
       return () => clearTimeout(timer)
     }
   }, [progress, displayProgress])
-
+ 
   // Motion variants
   const containerVariants = {
     initial: { opacity: 1 },
@@ -89,7 +89,7 @@ export function LoadingScreen() {
       },
     },
   }
-
+ 
   const contentVariants = {
     initial: { opacity: 1, scale: 1 },
     exit: {
@@ -101,7 +101,7 @@ export function LoadingScreen() {
       },
     },
   }
-
+ 
   return (
     <AnimatePresence>
       {isLoading && (
@@ -122,7 +122,7 @@ export function LoadingScreen() {
                 backgroundSize: '60px 60px',
               }}
             />
-
+ 
             {/* Animated ambient glows */}
             <motion.div
               className="absolute top-1/4 right-1/3 w-96 h-96 rounded-full blur-3xl pointer-events-none"
@@ -155,7 +155,7 @@ export function LoadingScreen() {
               }}
             />
           </div>
-
+ 
           {/* Main content */}
           <motion.div
             variants={contentVariants}
@@ -190,16 +190,16 @@ export function LoadingScreen() {
                       y="50%"
                       dominantBaseline="middle"
                       textAnchor="middle"
-                      fontSize={isMobile ? '60' : isTablet ? '100' : '180'}
+                      fontSize="180"
                       fontWeight="900"
                       fontFamily="system-ui, -apple-system, 'Segoe UI', sans-serif"
                       fill="white"
-                      letterSpacing={isMobile ? '2' : isTablet ? '4' : '8'}
+                      letterSpacing="8"
                     >
                       HARSH KUMAR JHA
                     </text>
                   </mask>
-
+ 
                   {/* Premium liquid gradient with more depth */}
                   <linearGradient id="liquidGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#a78bfa" />
@@ -207,14 +207,14 @@ export function LoadingScreen() {
                     <stop offset="70%" stopColor="#7c3aed" />
                     <stop offset="100%" stopColor="#6d28d9" />
                   </linearGradient>
-
+ 
                   {/* Secondary gradient for reflections */}
                   <linearGradient id="reflectionGradient" x1="0%" y1="100%" x2="100%" y2="0%">
                     <stop offset="0%" stopColor="rgba(255, 255, 255, 0.15)" />
                     <stop offset="50%" stopColor="rgba(255, 255, 255, 0.05)" />
                     <stop offset="100%" stopColor="rgba(255, 255, 255, 0)" />
                   </linearGradient>
-
+ 
                   {/* Shimmer gradient */}
                   <linearGradient id="shimmerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stopColor="rgba(255, 255, 255, 0)" />
@@ -222,25 +222,25 @@ export function LoadingScreen() {
                     <stop offset="100%" stopColor="rgba(255, 255, 255, 0)" />
                   </linearGradient>
                 </defs>
-
+ 
                 {/* Text outline (always visible, crisp borders) */}
                 <text
                   x="50%"
                   y="50%"
                   dominantBaseline="middle"
                   textAnchor="middle"
-                  fontSize={isMobile ? '60' : isTablet ? '100' : '180'}
+                  fontSize="180"
                   fontWeight="900"
                   fontFamily="system-ui, -apple-system, 'Segoe UI', sans-serif"
                   fill="none"
                   stroke="rgba(255, 255, 255, 0.15)"
-                  strokeWidth={isMobile ? '1' : isTablet ? '1.5' : '2.5'}
-                  letterSpacing={isMobile ? '2' : isTablet ? '4' : '8'}
+                  strokeWidth="2.5"
+                  letterSpacing="8"
                   paintOrder="stroke"
                 >
                   HARSH KUMAR JHA
                 </text>
-
+ 
                 {/* Main liquid fill container */}
                 <g mask="url(#textMask)">
                   {/* Base liquid body - dynamic wave fill based on progress */}
@@ -260,7 +260,7 @@ export function LoadingScreen() {
                       ease: 'easeInOut',
                     }}
                   />
-
+ 
                   {/* Wave layer 1 - Primary waves flowing with fill level */}
                   <motion.path
                     d={`M0,${360 - progress * 3} Q125,${340 - progress * 3} 250,${360 - progress * 3} T500,${360 - progress * 3} T750,${360 - progress * 3} T1000,${360 - progress * 3} T1250,${360 - progress * 3} T1500,${360 - progress * 3} T1750,${360 - progress * 3} T2000,${360 - progress * 3} L2000,${380 - progress * 3} Q1875,${400 - progress * 3} 1750,${380 - progress * 3} T1500,${380 - progress * 3} T1250,${380 - progress * 3} T1000,${380 - progress * 3} T750,${380 - progress * 3} T500,${380 - progress * 3} T250,${380 - progress * 3} T0,${380 - progress * 3} Z`}
@@ -279,7 +279,7 @@ export function LoadingScreen() {
                       ease: 'easeInOut',
                     }}
                   />
-
+ 
                   {/* Wave layer 2 - Secondary waves with offset and fill-aware positioning */}
                   <motion.path
                     d={`M0,${375 - progress * 3} Q125,${350 - progress * 3} 250,${375 - progress * 3} T500,${375 - progress * 3} T750,${375 - progress * 3} T1000,${375 - progress * 3} T1250,${375 - progress * 3} T1500,${375 - progress * 3} T1750,${375 - progress * 3} T2000,${375 - progress * 3} L2000,${395 - progress * 3} Q1875,${410 - progress * 3} 1750,${395 - progress * 3} T1500,${395 - progress * 3} T1250,${395 - progress * 3} T1000,${395 - progress * 3} T750,${395 - progress * 3} T500,${395 - progress * 3} T250,${395 - progress * 3} T0,${395 - progress * 3} Z`}
@@ -299,7 +299,7 @@ export function LoadingScreen() {
                       delay: 0.5,
                     }}
                   />
-
+ 
                   {/* Reflection layer - drifting subtle highlight */}
                   <motion.ellipse
                     cx="50%"
@@ -318,7 +318,7 @@ export function LoadingScreen() {
                       ease: 'easeInOut',
                     }}
                   />
-
+ 
                   {/* Internal glow - subtle breathing effect */}
                   <motion.ellipse
                     cx="50%"
@@ -336,7 +336,7 @@ export function LoadingScreen() {
                       ease: 'easeInOut',
                     }}
                   />
-
+ 
                   {/* Shimmer effect - smooth horizontal traverse */}
                   <motion.rect
                     x="0"
@@ -356,7 +356,7 @@ export function LoadingScreen() {
                 </g>
               </svg>
             </div>
-
+ 
             {/* Loading Progress Section */}
             <motion.div
               className={`flex flex-col items-center space-y-4 sm:space-y-6 w-full px-4 ${
@@ -382,7 +382,7 @@ export function LoadingScreen() {
                   {Math.floor(displayProgress)}%
                 </motion.p>
               </div>
-
+ 
               {/* Premium animated progress bar with moving highlight */}
               <div className="w-full space-y-2">
                 <div className={`relative bg-white/8 rounded-full overflow-hidden ${
@@ -400,7 +400,7 @@ export function LoadingScreen() {
                         : '0 0 20px rgba(168, 85, 247, 0.6)',
                     }}
                   />
-
+ 
                   {/* Moving highlight on progress bar - smooth traverse */}
                   <motion.div
                     className={`absolute inset-0 h-full bg-gradient-to-r from-transparent via-white/80 to-transparent ${
@@ -420,7 +420,7 @@ export function LoadingScreen() {
                     }}
                   />
                 </div>
-
+ 
                 {/* Secondary glow under progress - subtle breathing */}
                 <motion.div
                   className="h-px bg-gradient-to-r from-transparent via-purple-500 to-transparent"
@@ -441,3 +441,4 @@ export function LoadingScreen() {
     </AnimatePresence>
   )
 }
+ 

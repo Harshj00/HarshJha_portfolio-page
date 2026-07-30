@@ -8,29 +8,31 @@ export function LoadingScreen() {
   const [progress, setProgress] = useState(0)
   const [displayProgress, setDisplayProgress] = useState(0)
 
-  // Smooth easing-based progress animation (0-100% in ~1.8 seconds)
+  // Premium easing-based progress animation (0-100% in ~2 seconds)
   useEffect(() => {
     if (isLoading) {
       const startTime = Date.now()
-      const duration = 1800 // 1.8 seconds for 0-100%
+      const duration = 2000 // 2 seconds for 0-100%
 
       const animate = () => {
         const elapsed = Date.now() - startTime
         const rawProgress = Math.min((elapsed / duration) * 100, 100)
 
-        // Easing curve: fast start, smooth middle, slow end
+        // Cubic easing curve: fast acceleration, comfortable middle, satisfying deceleration
         let easedProgress
-        if (rawProgress < 33) {
-          // 0-33%: Fast (0.4s for 0-60%)
-          easedProgress = (rawProgress / 33) * 60
-        } else if (rawProgress < 66) {
-          // 33-66%: Smooth (0.4s for 60-90%)
-          const t = (rawProgress - 33) / 33
-          easedProgress = 60 + t * 30
+        if (rawProgress < 30) {
+          // 0-30%: Fast acceleration (0-60% in 0.6s) - snappy start
+          const t = rawProgress / 30
+          easedProgress = 60 * (t * t * (3 - 2 * t)) // Smooth step easing
+        } else if (rawProgress < 70) {
+          // 30-70%: Comfortable progression (60-90% in 0.8s) - natural momentum
+          const t = (rawProgress - 30) / 40
+          easedProgress = 60 + 30 * t
         } else {
-          // 66-100%: Slow (0.4s for 90-100%)
-          const t = (rawProgress - 66) / 34
-          easedProgress = 90 + t * 10
+          // 70-100%: Satisfying deceleration (90-100% in 0.6s) - deliberate finish
+          const t = (rawProgress - 70) / 30
+          const ease = 1 - (1 - t) * (1 - t) * (1 - t) // Ease-out cubic
+          easedProgress = 90 + 10 * ease
         }
 
         setProgress(easedProgress)
@@ -38,7 +40,7 @@ export function LoadingScreen() {
         if (easedProgress < 100) {
           requestAnimationFrame(animate)
         } else {
-          // Pause before exit
+          // Intentional pause before exit - moment of settlement
           setTimeout(() => {
             setIsLoading(false)
           }, 150)
@@ -66,8 +68,12 @@ export function LoadingScreen() {
     initial: { opacity: 1 },
     exit: {
       opacity: 0,
-      scale: 1.18,
-      transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+      scale: 1.15,
+      transition: { 
+        duration: 0.7, 
+        ease: [0.22, 1, 0.36, 1],
+        delay: 0.05
+      },
     },
   }
 
@@ -75,8 +81,11 @@ export function LoadingScreen() {
     initial: { opacity: 1, scale: 1 },
     exit: {
       opacity: 0,
-      scale: 1.05,
-      transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+      scale: 1.04,
+      transition: { 
+        duration: 0.7, 
+        ease: [0.22, 1, 0.36, 1]
+      },
     },
   }
 
@@ -147,9 +156,9 @@ export function LoadingScreen() {
                 viewBox="0 0 2000 400"
                 width="100%"
                 height="100%"
-                preserveAspectRatio="xMidYMid meet"
-                className="w-full max-w-[90vw] h-auto"
-                style={{ minHeight: '280px' }}
+                preserveAspectRatio="xMidYMid slice"
+                className="w-[95vw] h-auto"
+                style={{ minHeight: '300px', maxHeight: '400px' }}
               >
                 <defs>
                   {/* Text mask for liquid */}
@@ -224,55 +233,74 @@ export function LoadingScreen() {
                     transition={{ duration: 0.5, ease: 'easeOut' }}
                   />
 
-                  {/* Wave layer 1 - Primary waves */}
+                  {/* Wave layer 1 - Primary waves with organic drift */}
                   <motion.path
                     d="M0,180 Q125,140 250,180 T500,180 T750,180 T1000,180 T1250,180 T1500,180 T1750,180 T2000,180 L2000,200 Q1875,240 1750,200 T1500,200 T1250,200 T1000,200 T750,200 T500,200 T250,200 T0,200 Z"
                     fill="rgba(168, 85, 247, 0.3)"
-                    style={{ filter: 'drop-shadow(0 2px 4px rgba(168, 85, 247, 0.15))' }}
+                    style={{ filter: 'drop-shadow(0 3px 6px rgba(168, 85, 247, 0.2))' }}
                     animate={{
                       d: [
                         'M0,180 Q125,140 250,180 T500,180 T750,180 T1000,180 T1250,180 T1500,180 T1750,180 T2000,180 L2000,200 Q1875,240 1750,200 T1500,200 T1250,200 T1000,200 T750,200 T500,200 T250,200 T0,200 Z',
-                        'M0,175 Q125,135 250,175 T500,175 T750,175 T1000,175 T1250,175 T1500,175 T1750,175 T2000,175 L2000,195 Q1875,235 1750,195 T1500,195 T1250,195 T1000,195 T750,195 T500,195 T250,195 T0,195 Z',
+                        'M-50,175 Q75,130 200,175 T450,175 T700,175 T950,175 T1200,175 T1450,175 T1700,175 T1950,175 L2000,195 Q1825,235 1700,195 T1450,195 T1200,195 T950,195 T700,195 T450,195 T200,195 T-50,195 Z',
                         'M0,180 Q125,140 250,180 T500,180 T750,180 T1000,180 T1250,180 T1500,180 T1750,180 T2000,180 L2000,200 Q1875,240 1750,200 T1500,200 T1250,200 T1000,200 T750,200 T500,200 T250,200 T0,200 Z',
-                      ],
-                    }}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      ease: 'easeInOut',
-                    }}
-                  />
-
-                  {/* Wave layer 2 - Secondary waves with offset */}
-                  <motion.path
-                    d="M0,190 Q125,160 250,190 T500,190 T750,190 T1000,190 T1250,190 T1500,190 T1750,190 T2000,190 L2000,210 Q1875,250 1750,210 T1500,210 T1250,210 T1000,210 T750,210 T500,210 T250,210 T0,210 Z"
-                    fill="rgba(139, 92, 246, 0.2)"
-                    animate={{
-                      d: [
-                        'M0,190 Q125,160 250,190 T500,190 T750,190 T1000,190 T1250,190 T1500,190 T1750,190 T2000,190 L2000,210 Q1875,250 1750,210 T1500,210 T1250,210 T1000,210 T750,210 T500,210 T250,210 T0,210 Z',
-                        'M0,185 Q125,155 250,185 T500,185 T750,185 T1000,185 T1250,185 T1500,185 T1750,185 T2000,185 L2000,205 Q1875,245 1750,205 T1500,205 T1250,205 T1000,205 T750,205 T500,205 T250,205 T0,205 Z',
-                        'M0,190 Q125,160 250,190 T500,190 T750,190 T1000,190 T1250,190 T1500,190 T1750,190 T2000,190 L2000,210 Q1875,250 1750,210 T1500,210 T1250,210 T1000,210 T750,210 T500,210 T250,210 T0,210 Z',
                       ],
                     }}
                     transition={{
                       duration: 3.5,
                       repeat: Infinity,
                       ease: 'easeInOut',
-                      delay: 0.5,
                     }}
                   />
 
-                  {/* Reflection layer */}
+                  {/* Wave layer 2 - Secondary waves with offset for depth */}
+                  <motion.path
+                    d="M0,190 Q125,160 250,190 T500,190 T750,190 T1000,190 T1250,190 T1500,190 T1750,190 T2000,190 L2000,210 Q1875,250 1750,210 T1500,210 T1250,210 T1000,210 T750,210 T500,210 T250,210 T0,210 Z"
+                    fill="rgba(139, 92, 246, 0.2)"
+                    style={{ filter: 'drop-shadow(0 2px 4px rgba(139, 92, 246, 0.15))' }}
+                    animate={{
+                      d: [
+                        'M0,190 Q125,160 250,190 T500,190 T750,190 T1000,190 T1250,190 T1500,190 T1750,190 T2000,190 L2000,210 Q1875,250 1750,210 T1500,210 T1250,210 T1000,210 T750,210 T500,210 T250,210 T0,210 Z',
+                        'M-50,185 Q75,155 200,185 T450,185 T700,185 T950,185 T1200,185 T1450,185 T1700,185 T1950,185 L2000,205 Q1825,245 1700,205 T1450,205 T1200,205 T950,205 T700,205 T450,205 T200,205 T-50,205 Z',
+                        'M0,190 Q125,160 250,190 T500,190 T750,190 T1000,190 T1250,190 T1500,190 T1750,190 T2000,190 L2000,210 Q1875,250 1750,210 T1500,210 T1250,210 T1000,210 T750,210 T500,210 T250,210 T0,210 Z',
+                      ],
+                    }}
+                    transition={{
+                      duration: 4,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                      delay: 0.7,
+                    }}
+                  />
+
+                  {/* Reflection layer - drifting subtle highlight */}
                   <motion.ellipse
                     cx="50%"
                     cy="35%"
-                    rx="300"
-                    ry="80"
+                    rx="320"
+                    ry="90"
                     fill="url(#reflectionGradient)"
-                    filter="blur(20px)"
+                    filter="blur(25px)"
                     animate={{
-                      cx: ['45%', '55%', '45%'],
-                      cy: ['30%', '40%', '30%'],
+                      cx: ['42%', '58%', '42%'],
+                      cy: ['28%', '42%', '28%'],
+                    }}
+                    transition={{
+                      duration: 5,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                    }}
+                  />
+
+                  {/* Internal glow - subtle breathing effect */}
+                  <motion.ellipse
+                    cx="50%"
+                    cy="45%"
+                    rx="280"
+                    ry="140"
+                    fill="rgba(255, 255, 255, 0.2)"
+                    filter="blur(60px)"
+                    animate={{
+                      opacity: [0.12, 0.3, 0.12],
                     }}
                     transition={{
                       duration: 4,
@@ -281,25 +309,7 @@ export function LoadingScreen() {
                     }}
                   />
 
-                  {/* Internal glow */}
-                  <motion.ellipse
-                    cx="50%"
-                    cy="45%"
-                    rx="250"
-                    ry="120"
-                    fill="rgba(255, 255, 255, 0.25)"
-                    filter="blur(50px)"
-                    animate={{
-                      opacity: [0.15, 0.35, 0.15],
-                    }}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      ease: 'easeInOut',
-                    }}
-                  />
-
-                  {/* Shimmer effect */}
+                  {/* Shimmer effect - smooth horizontal traverse */}
                   <motion.rect
                     x="0"
                     y="0"
@@ -307,10 +317,10 @@ export function LoadingScreen() {
                     height="400"
                     fill="url(#shimmerGradient)"
                     animate={{
-                      x: [-2000, 2000],
+                      x: [-2400, 2400],
                     }}
                     transition={{
-                      duration: 2.5,
+                      duration: 3,
                       repeat: Infinity,
                       ease: 'easeInOut',
                     }}
@@ -353,29 +363,29 @@ export function LoadingScreen() {
                     }}
                   />
 
-                  {/* Moving highlight on progress bar */}
+                  {/* Moving highlight on progress bar - smooth traverse */}
                   <motion.div
-                    className="absolute inset-0 h-full w-20 bg-gradient-to-r from-transparent via-white to-transparent"
+                    className="absolute inset-0 h-full w-24 bg-gradient-to-r from-transparent via-white/80 to-transparent"
                     animate={{
-                      x: ['-80px', `calc(${progress}% + 80px)`],
-                      opacity: [0, 0.8, 0],
+                      x: ['-96px', `calc(${progress}% + 96px)`],
+                      opacity: [0, 0.6, 0],
                     }}
                     transition={{
-                      duration: 1.5,
+                      duration: 1.8,
                       repeat: Infinity,
                       ease: 'easeInOut',
                     }}
                   />
                 </div>
 
-                {/* Secondary glow under progress */}
+                {/* Secondary glow under progress - subtle breathing */}
                 <motion.div
-                  className="h-px bg-gradient-to-r from-transparent via-purple-500 to-transparent opacity-30"
+                  className="h-px bg-gradient-to-r from-transparent via-purple-500 to-transparent"
                   animate={{
-                    opacity: [0.2, 0.5, 0.2],
+                    opacity: [0.15, 0.4, 0.15],
                   }}
                   transition={{
-                    duration: 2,
+                    duration: 2.5,
                     repeat: Infinity,
                     ease: 'easeInOut',
                   }}

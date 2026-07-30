@@ -74,7 +74,7 @@ export function ContactSection() {
     setIsSubmitting(true)
 
     try {
-      const response = await fetch("https://formspree.io/f/xjvbyyrd", {
+      const response = await fetch("https://formspree.io/f/xdaqjvko", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

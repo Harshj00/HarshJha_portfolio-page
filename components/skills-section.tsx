@@ -1,80 +1,125 @@
-"use client"
+'use client'
 
-import { motion } from "framer-motion"
-import { SectionHeader } from "@/components/ui/section-header"
-import { SkillCapsule } from "@/components/ui/skill-capsule"
+import { SectionHeader } from '@/components/ui/section-header'
+import { SkillMarquee } from '@/components/ui/skill-marquee'
 
-const skillCategories = [
-  {
-    title: "Programming Languages",
-    description: "Core programming skills",
-    skills: ["Java", "Python", "C", "C++", "JavaScript", "TypeScript", "SQL"],
-  },
-  {
-    title: "Backend & Frameworks",
-    description: "Server-side development",
-    skills: ["Spring Boot", "Node.js", "REST APIs", "PostgreSQL", "MongoDB", "Docker"],
-  },
-  {
-    title: "Frontend & UI",
-    description: "Client-side development",
-    skills: ["React", "Next.js", "Tailwind CSS", "TypeScript", "Responsive Design"],
-  },
-  {
-    title: "AI & Machine Learning",
-    description: "Data science and AI",
-    skills: ["PyTorch", "TensorFlow", "Scikit-Learn", "Pandas", "NumPy", "Generative AI", "LLMs"],
-  },
-  {
-    title: "Cloud & DevOps",
-    description: "Infrastructure and deployment",
-    skills: ["Oracle Cloud Infrastructure", "AWS", "Git", "GitHub", "Linux", "Bash"],
-  },
-  {
-    title: "Tools & Technologies",
-    description: "Development utilities",
-    skills: ["VS Code", "Jupyter Notebook", "Figma", "Docker", "Postman", "Google Colab"],
-  },
+// All skills organized for marquee rows
+const allSkills = [
+  'Java',
+  'Spring Boot',
+  'Python',
+  'JavaScript',
+  'TypeScript',
+  'React',
+  'Next.js',
+  'Tailwind CSS',
+  'HTML',
+  'CSS',
+  'Node.js',
+  'REST APIs',
+  'PostgreSQL',
+  'MySQL',
+  'MongoDB',
+  'Docker',
+  'Git',
+  'GitHub',
+  'Linux',
+  'Oracle Cloud Infrastructure',
+  'AWS',
+  'PyTorch',
+  'TensorFlow',
+  'Scikit-Learn',
+  'Pandas',
+  'NumPy',
+  'FastAPI',
+  'Flask',
+  'Generative AI',
+  'LLMs',
+  'RAG',
+  'Vector Databases',
+  'NVIDIA NIM',
+  'VS Code',
+  'Figma',
+  'Postman',
+  'Jupyter Notebook',
 ]
 
+// Split skills into rows for different screen sizes
+const getSkillRows = (rowCount: number) => {
+  const skillsPerRow = Math.ceil(allSkills.length / rowCount)
+  return Array.from({ length: rowCount }, (_, i) =>
+    allSkills.slice(i * skillsPerRow, (i + 1) * skillsPerRow)
+  )
+}
+
 export function SkillsSection() {
+  const desktopRows = getSkillRows(5)
+  const tabletRows = getSkillRows(4)
+  const mobileRows = getSkillRows(3)
+
   return (
     <section
-      className="relative py-24 md:py-40 px-4 sm:px-6 lg:px-8 bg-transparent border-b border-[#1a1a1a]"
+      className="relative py-24 md:py-40 px-4 sm:px-6 lg:px-8 bg-transparent border-b border-white/8 overflow-hidden"
       id="skills"
     >
-      <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Section Header */}
-        <SectionHeader 
-          number="02"
-          title="SKILLS"
-          description="Technical Proficiency"
+      {/* Background decorations */}
+      <div className="absolute inset-0 pointer-events-none">
+        {/* Dotted grid background */}
+        <div
+          className="absolute inset-0 opacity-30"
+          style={{
+            backgroundImage: 'radial-gradient(circle, rgba(168,85,247,0.15) 1px, transparent 1px)',
+            backgroundSize: '50px 50px',
+          }}
         />
 
-        {/* Skill Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {skillCategories.map((category, categoryIndex) => (
-            <motion.div
-              key={category.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: categoryIndex * 0.08 }}
-              viewport={{ once: true }}
-              className="relative p-6 rounded-2xl border border-white/8 bg-white/3 backdrop-blur-xl hover:border-white/15 transition-all duration-300"
-            >
-              {/* Category Header */}
-              <div className="mb-6">
-                <h3 className="text-lg font-bold text-white mb-1">{category.title}</h3>
-                <p className="text-xs text-white/50">{category.description}</p>
-              </div>
+        {/* Soft purple glows in corners */}
+        <div className="absolute top-0 left-0 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl pointer-events-none" />
+      </div>
 
-              {/* Skills */}
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill) => (
-                  <SkillCapsule key={skill} name={skill} />
-                ))}
-              </div>
-            </motion.div>
+      {/* Content */}
+      <div className="relative z-10 max-w-7xl mx-auto">
+        {/* Section Header */}
+        <SectionHeader
+          number="02"
+          title="SKILLS"
+          description="Technical Arsenal"
+        />
+
+        {/* Desktop: 5 rows */}
+        <div className="hidden lg:space-y-2">
+          {desktopRows.map((row, index) => (
+            <SkillMarquee
+              key={`desktop-${index}`}
+              skills={row}
+              direction={index % 2 === 0 ? 'left' : 'right'}
+              speed={30 + index * 3}
+            />
+          ))}
+        </div>
+
+        {/* Tablet: 4 rows */}
+        <div className="hidden md:block lg:hidden space-y-2">
+          {tabletRows.map((row, index) => (
+            <SkillMarquee
+              key={`tablet-${index}`}
+              skills={row}
+              direction={index % 2 === 0 ? 'left' : 'right'}
+              speed={28 + index * 2}
+            />
+          ))}
+        </div>
+
+        {/* Mobile: 3 rows */}
+        <div className="md:hidden space-y-2">
+          {mobileRows.map((row, index) => (
+            <SkillMarquee
+              key={`mobile-${index}`}
+              skills={row}
+              direction={index % 2 === 0 ? 'left' : 'right'}
+              speed={25 + index * 2}
+            />
           ))}
         </div>
       </div>

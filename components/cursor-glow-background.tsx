@@ -5,8 +5,8 @@ import { useEffect, useRef } from 'react'
 export function CursorGlowBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
-  const mouse = useRef({ x: window.innerWidth / 2, y: window.innerHeight / 2 })
-  const target = useRef({ x: window.innerWidth / 2, y: window.innerHeight / 2 })
+  const mouse = useRef({ x: 0, y: 0 })
+  const target = useRef({ x: 0, y: 0 })
 
   useEffect(() => {
     const canvas = canvasRef.current

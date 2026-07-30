@@ -175,7 +175,7 @@ export function ContactSection() {
                     <label className="block text-sm font-semibold text-[#f5f3f0] mb-2">YOUR NAME</label>
                     <input
                       type="text"
-                      placeholder="Harsh Kumar Jha"
+                      placeholder="Harsh"
                       value={formData.name}
                       onChange={(e) => {
                         setFormData({ ...formData, name: e.target.value })
@@ -192,7 +192,7 @@ export function ContactSection() {
                     <label className="block text-sm font-semibold text-[#f5f3f0] mb-2">YOUR EMAIL</label>
                     <input
                       type="email"
-                      placeholder="harshjha082004@gmail.com"
+                      placeholder="Harshjha082004@gmail.com"
                       value={formData.email}
                       onChange={(e) => {
                         setFormData({ ...formData, email: e.target.value })
@@ -228,7 +228,7 @@ export function ContactSection() {
                 <div>
                   <label className="block text-sm font-semibold text-[#f5f3f0] mb-2">MESSAGE</label>
                   <textarea
-                    placeholder="Tell me about your project..."
+                    placeholder="Whatever You Want to Discuss About..."
                     value={formData.message}
                     onChange={(e) => {
                       setFormData({ ...formData, message: e.target.value })

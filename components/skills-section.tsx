@@ -7,9 +7,13 @@ import { SkillMarquee } from '@/components/ui/skill-marquee'
 const allSkills = [
   'Java',
   'Spring Boot',
+  'Spring',
   'Python',
+  'C',
+  'C++',
   'JavaScript',
   'TypeScript',
+  'SQL',
   'React',
   'Next.js',
   'Tailwind CSS',
@@ -23,7 +27,8 @@ const allSkills = [
   'Docker',
   'Git',
   'GitHub',
-  'Linux',
+  'Linux/Unix',
+  'Bash',
   'Oracle Cloud Infrastructure',
   'AWS',
   'PyTorch',
@@ -33,15 +38,29 @@ const allSkills = [
   'NumPy',
   'FastAPI',
   'Flask',
+  'OpenCV',
+  'Hugging Face',
+  'Matplotlib',
+  'Seaborn',
   'Generative AI',
   'LLMs',
   'RAG',
   'Vector Databases',
   'NVIDIA NIM',
+  'Agentic AI',
+  'Data Structures & Algorithms',
+  'OOP',
+  'System Design',
+  'DBMS',
+  'Agile/Scrum',
   'VS Code',
   'Figma',
   'Postman',
   'Jupyter Notebook',
+  'Google Colab',
+  'JUnit',
+  'Supabase',
+  'EDA',
 ]
 
 // Split skills into rows for different screen sizes
@@ -88,7 +107,7 @@ export function SkillsSection() {
         />
 
         {/* Desktop: 5 rows */}
-        <div className="hidden lg:space-y-2">
+        <div className="hidden lg:block space-y-2">
           {desktopRows.map((row, index) => (
             <SkillMarquee
               key={`desktop-${index}`}

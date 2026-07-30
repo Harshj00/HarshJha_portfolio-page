@@ -1,35 +1,41 @@
-import { HeroSection } from "@/components/hero-section"
+import { LoadingScreen } from "@/components/loading-screen"
+import { NavbarPremium } from "@/components/navbar-premium"
+import { HeroRedesign } from "@/components/hero-redesign"
 import { AboutMe } from "@/components/about-me"
+import { SkillsSection } from "@/components/skills-section"
 import { FeaturedProjects } from "@/components/featured-projects"
 import { CertificationsSection } from "@/components/certifications-section"
-import { CTASection } from "@/components/cta-section"
 import { ContactSection } from "@/components/contact-section"
-import { RevolvingElement } from "@/components/ui/revolving-element"
+import { Footer } from "@/components/footer"
+import { CursorGlowBackground } from "@/components/cursor-glow-background"
 
 export default function Home() {
   return (
-    <main className="w-full overflow-hidden relative">
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <RevolvingElement className="top-[60%] -right-40" size={350} duration={35} color="#3b82f6" opacity={0.05} />
-        <RevolvingElement className="top-[40%] -left-32" size={280} duration={40} color="#9d7f6f" opacity={0.04} />
-      </div>
-
-      <section id="home">
-        <HeroSection />
-      </section>
-      <section id="about-me">
-        <AboutMe />
-      </section>
-      <section id="projects">
-        <FeaturedProjects />
-      </section>
-      <section id="certifications">
-        <CertificationsSection />
-      </section>
-      <CTASection />
-      <section id="contact">
-        <ContactSection />
-      </section>
-    </main>
+    <>
+      <LoadingScreen />
+      <CursorGlowBackground />
+      <NavbarPremium />
+      <main className="relative w-full overflow-hidden">
+        <section id="hero">
+          <HeroRedesign />
+        </section>
+        <section id="about-me">
+          <AboutMe />
+        </section>
+        <section id="skills">
+          <SkillsSection />
+        </section>
+        <section id="projects">
+          <FeaturedProjects />
+        </section>
+        <section id="certifications">
+          <CertificationsSection />
+        </section>
+        <section id="contact">
+          <ContactSection />
+        </section>
+      </main>
+      <Footer />
+    </>
   )
 }

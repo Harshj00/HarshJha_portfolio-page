@@ -1,110 +1,281 @@
 "use client"
 
 import { useState } from "react"
-import { Linkedin, Github, Instagram } from "lucide-react"
+import { SectionHeader } from "@/components/ui/section-header"
+import { Mail, Github, Linkedin, Twitter, Instagram, ArrowRight, Loader2, Check } from "lucide-react"
+import { motion, AnimatePresence } from "framer-motion"
 
-const XIcon = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.6l-5.165-6.75-5.868 6.75h-3.306l7.73-8.835L2.577 2.25h6.76l4.67 6.168L17.142 2.25h.102zm-1.554 19.5h1.828L7.97 5.028H6.11l10.58 16.722z" />
-  </svg>
-)
+interface FormData {
+  name: string
+  email: string
+  subject: string
+  message: string
+}
+
+interface FormErrors {
+  name?: string
+  email?: string
+  subject?: string
+  message?: string
+}
+
+const contactDetails = [
+  {
+    icon: Mail,
+    title: "Email",
+    value: "Harshjha082004@gmail.com",
+    link: "mailto:Harshjha082004@gmail.com",
+  },
+  {
+    icon: Linkedin,
+    title: "LinkedIn",
+    value: "linkedin.com/in/harshgod",
+    link: "https://linkedin.com/in/harshgod",
+  }, 
+  
+  {
+    icon: Github,
+    title: "GitHub",
+    value: "github.com/Harshj00",
+    link: "https://github.com/Harshj00",
+  },
+  {
+    icon: Twitter,
+    title: "Twitter / X",
+    value: "x.com/harsh_j0",
+    link: "https://x.com/harsh_j0",
+  },
+]
 
 export function ContactSection() {
-  const [copied, setCopied] = useState(false)
+  const [formData, setFormData] = useState<FormData>({ name: "", email: "", subject: "", message: "" })
+  const [errors, setErrors] = useState<FormErrors>({})
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitSuccess, setSubmitSuccess] = useState(false)
 
-  const socialLinks = [
-    {
-      name: "LinkedIn",
-      icon: Linkedin,
-      url: "https://linkedin.com/in/harshgod",
-      color: "text-[#0A66C2]",
-      borderColor: "border-[#0A66C2]/50",
-      hoverColor: "hover:text-[#0A66C2] hover:border-[#0A66C2]/80",
-    },
-    {
-      name: "X",
-      icon: XIcon,
-      url: "https://x.com/harsh_j0",
-      color: "text-[#f5f3f0]",
-      borderColor: "border-[#f5f3f0]/40",
-      hoverColor: "hover:text-white hover:border-[#f5f3f0]/70",
-    },
-    {
-      name: "GitHub",
-      icon: Github,
-      url: "https://github.com/Harshj00",
-      color: "text-[#f5f3f0]",
-      borderColor: "border-[#f5f3f0]/40",
-      hoverColor: "hover:text-white hover:border-[#f5f3f0]/70",
-    },
-    {
-      name: "Instagram",
-      icon: Instagram,
-      url: "https://www.instagram.com/byte_biceps/",
-      color: "text-[#E4405F]",
-      borderColor: "border-[#E4405F]/50",
-      hoverColor: "hover:text-[#E4405F] hover:border-[#E4405F]/80",
-    },
-  ]
+  const validateForm = (): boolean => {
+    const newErrors: FormErrors = {}
+
+    if (!formData.name.trim()) newErrors.name = "Name is required"
+    if (!formData.email.trim()) newErrors.email = "Email is required"
+    else if (!formData.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) newErrors.email = "Invalid email"
+    if (!formData.subject.trim()) newErrors.subject = "Subject is required"
+    if (!formData.message.trim()) newErrors.message = "Message is required"
+
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+
+    if (!validateForm()) return
+
+    setIsSubmitting(true)
+
+    try {
+      const response = await fetch("https://formspree.io/f/xdaqjvko", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      })
+
+      if (response.ok) {
+        setSubmitSuccess(true)
+        setFormData({ name: "", email: "", subject: "", message: "" })
+        setTimeout(() => setSubmitSuccess(false), 3000)
+      }
+    } catch (error) {
+      console.error("Form submission error:", error)
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
 
   return (
-    <section className="relative w-full py-20 px-4 md:px-8 bg-gradient-to-b from-[#151a28] to-[#0f1419] border-t border-[#2a3142]" id="contact">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#3b82f6]/3 to-transparent pointer-events-none" />
+    <section className="relative py-24 md:py-40 px-4 sm:px-6 lg:px-8 bg-transparent border-b border-[#1a1a1a]" id="contact">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <SectionHeader 
+          number="05"
+          title="CONTACT"
+          description="Let's Build Something Great Together"
+        />
 
-      <div className="relative max-w-6xl mx-auto z-10">
-        {/* Section heading */}
-        <div className="text-center mb-16 fade-in-up">
-          <h2 className="text-4xl md:text-5xl font-bold text-[#f5f3f0] mb-4 text-balance">
-            Get in <span className="text-[#3b82f6]">Touch</span>
-          </h2>
-          <p className="text-[#f5f3f0]/60 text-lg max-w-2xl mx-auto">
-            Let's connect and create something amazing together. Feel free to reach out!
-          </p>
-        </div>
+        {/* Main Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
+          {/* Left Side - 40% */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="lg:col-span-1 flex flex-col justify-start"
+          >
+            <div className="space-y-8">
+              <div>
+                <h3 className="text-3xl font-bold text-[#f5f3f0] mb-4">Let&apos;s Build Something Great Together.</h3>
+                <p className="text-[#cbd5e1]/80 leading-relaxed max-w-md">
+                  I&apos;m always interested in discussing software engineering, AI, backend development, internships, full-time opportunities, or exciting collaborations.
+                </p>
+              </div>
 
-        {/* Contact content */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-12 mb-16">
-          {/* Contact info */}
-          <div className="flex-1 text-center md:text-left glide-in-left">
-            <p className="text-[#f5f3f0]/60 mb-6 leading-relaxed">
-              I'm always interested in hearing about new projects and opportunities.
-            </p>
-            <a
-              href="mailto:Harshjha082004@gmail.com"
-              className="inline-block border-[#3b82f6]/50 hover:bg-[#3b82f6]/15 hover:border-[#3b82f6]/70 px-8 bg-transparent text-[#f5f3f0] text-sm border rounded-full font-semibold transition-all duration-300 button-glide py-3.5"
-            >
-              Email : Harshjha082004@gmail.com
-            </a>
-          </div>
-
-          {/* Social links */}
-          <div className="flex-1 glide-in-right py-0 px-0 my-0 mx-0 md:text-right">
-            <p className="text-sm text-[#f5f3f0]/50 mb-6 text-center md:text-right">Follow me on social media</p>
-            <div className="flex gap-6 justify-center text-center items-center md:justify-end mx-0 my-0">
-              {socialLinks.map((social) => {
-                const Icon = social.name === "X" ? XIcon : social.icon
-                return (
-                  <a
-                    key={social.name}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.name}
-                    className={`inline-flex items-center justify-center w-12 h-12 rounded-full ${social.borderColor} ${social.color} border-2 bg-transparent transition-all duration-300 hover:scale-110 ${social.hoverColor}`}
-                  >
-                    <Icon className="w-5 h-5" />
-                  </a>
-                )
-              })}
+              {/* Contact Details Cards */}
+              <div className="space-y-4 pt-8">
+                {contactDetails.map((contact, index) => {
+                  const Icon = contact.icon
+                  return (
+                    <motion.a
+                      key={contact.title}
+                      href={contact.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      initial={{ opacity: 0, x: -30 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.4, delay: index * 0.05 }}
+                      viewport={{ once: true }}
+                      whileHover={{ x: 4 }}
+                      className="group flex items-center justify-between p-4 rounded-xl bg-white/3 backdrop-blur-lg border border-white/8 hover:border-white/20 transition-all duration-300 hover:shadow-lg hover:shadow-white/5"
+                    >
+                      <div className="flex items-center gap-4">
+                        <div className="w-10 h-10 rounded-lg bg-[#7c3aed]/20 flex items-center justify-center group-hover:bg-[#7c3aed]/30 transition-colors duration-300">
+                          <Icon className="w-5 h-5 text-[#7c3aed]" />
+                        </div>
+                        <div>
+                          <p className="text-xs text-[#7c3aed] font-semibold">{contact.title}</p>
+                          <p className="text-sm text-[#f5f3f0] font-medium">{contact.value}</p>
+                        </div>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-[#7c3aed] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    </motion.a>
+                  )
+                })}
+              </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
 
-        {/* Footer */}
-        <div className="border-t border-[#2a3142] pt-8 text-center">
-          <p className="text-sm text-[#f5f3f0]/50">
-            © {new Date().getFullYear()} Harsh Kumar Jha. All rights reserved.
-          </p>
+          {/* Right Side - 60% */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            viewport={{ once: true }}
+            className="lg:col-span-2"
+          >
+            <div className="p-8 md:p-10 rounded-2xl bg-white/3 backdrop-blur-xl border border-white/8 hover:border-white/15 transition-all duration-300">
+              <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Name & Email Row */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-sm font-semibold text-[#f5f3f0] mb-2">YOUR NAME</label>
+                    <input
+                      type="text"
+                      placeholder="Harsh"
+                      value={formData.name}
+                      onChange={(e) => {
+                        setFormData({ ...formData, name: e.target.value })
+                        if (errors.name) setErrors({ ...errors, name: undefined })
+                      }}
+                      className={`w-full px-4 py-3 rounded-2xl bg-white/5 border transition-all duration-300 text-[#f5f3f0] placeholder-[#cbd5e1]/40 focus:outline-none focus:border-[#7c3aed] focus:shadow-lg focus:shadow-[#7c3aed]/20 ${
+                        errors.name ? "border-red-500/50" : "border-white/10"
+                      }`}
+                    />
+                    {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name}</p>}
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-semibold text-[#f5f3f0] mb-2">YOUR EMAIL</label>
+                    <input
+                      type="email"
+                      placeholder="Harshjha082004@gmail.com"
+                      value={formData.email}
+                      onChange={(e) => {
+                        setFormData({ ...formData, email: e.target.value })
+                        if (errors.email) setErrors({ ...errors, email: undefined })
+                      }}
+                      className={`w-full px-4 py-3 rounded-2xl bg-white/5 border transition-all duration-300 text-[#f5f3f0] placeholder-[#cbd5e1]/40 focus:outline-none focus:border-[#7c3aed] focus:shadow-lg focus:shadow-[#7c3aed]/20 ${
+                        errors.email ? "border-red-500/50" : "border-white/10"
+                      }`}
+                    />
+                    {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email}</p>}
+                  </div>
+                </div>
+
+                {/* Subject */}
+                <div>
+                  <label className="block text-sm font-semibold text-[#f5f3f0] mb-2">SUBJECT</label>
+                  <input
+                    type="text"
+                    placeholder="Project Collaboration"
+                    value={formData.subject}
+                    onChange={(e) => {
+                      setFormData({ ...formData, subject: e.target.value })
+                      if (errors.subject) setErrors({ ...errors, subject: undefined })
+                    }}
+                    className={`w-full px-4 py-3 rounded-2xl bg-white/5 border transition-all duration-300 text-[#f5f3f0] placeholder-[#cbd5e1]/40 focus:outline-none focus:border-[#7c3aed] focus:shadow-lg focus:shadow-[#7c3aed]/20 ${
+                      errors.subject ? "border-red-500/50" : "border-white/10"
+                    }`}
+                  />
+                  {errors.subject && <p className="text-xs text-red-500 mt-1">{errors.subject}</p>}
+                </div>
+
+                {/* Message */}
+                <div>
+                  <label className="block text-sm font-semibold text-[#f5f3f0] mb-2">MESSAGE</label>
+                  <textarea
+                    placeholder="Whatever You Want to Discuss About..."
+                    value={formData.message}
+                    onChange={(e) => {
+                      setFormData({ ...formData, message: e.target.value })
+                      if (errors.message) setErrors({ ...errors, message: undefined })
+                    }}
+                    minLength={10}
+                    className={`w-full px-4 py-3 rounded-2xl bg-white/5 border transition-all duration-300 text-[#f5f3f0] placeholder-[#cbd5e1]/40 focus:outline-none focus:border-[#7c3aed] focus:shadow-lg focus:shadow-[#7c3aed]/20 resize-none ${
+                      errors.message ? "border-red-500/50" : "border-white/10"
+                    }`}
+                    rows={6}
+                  />
+                  {errors.message && <p className="text-xs text-red-500 mt-1">{errors.message}</p>}
+                </div>
+
+                {/* Submit Button */}
+                <motion.button
+                  type="submit"
+                  disabled={isSubmitting}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full px-6 py-3 rounded-xl bg-white text-black font-semibold hover:bg-white/95 disabled:opacity-50 transition-all duration-300 flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-white/20"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      Send Message
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
+                </motion.button>
+              </form>
+
+              {/* Success Toast */}
+              <AnimatePresence>
+                {submitSuccess && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 10 }}
+                    className="mt-4 p-4 rounded-2xl bg-green-500/15 border border-green-500/30 flex items-center gap-3 text-green-400"
+                  >
+                    <Check className="w-5 h-5" />
+                    <span className="text-sm font-medium">Message sent successfully!</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

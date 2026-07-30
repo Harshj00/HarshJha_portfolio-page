@@ -83,7 +83,7 @@ export function NavBar({ items, className }: NavBarProps) {
     >
       <div
         className="flex items-center gap-1 
-                   bg-black/40 backdrop-blur-xl backdrop-saturate-150
+                   bg-black/10 backdrop-blur-xl backdrop-saturate-150
                    border border-[#4A70A9]/20 
                    px-3 py-2 rounded-full 
                    shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.05)]"

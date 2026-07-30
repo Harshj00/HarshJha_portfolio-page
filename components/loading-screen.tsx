@@ -221,54 +221,60 @@ export function LoadingScreen() {
 
                 {/* Main liquid fill container */}
                 <g mask="url(#textMask)">
-                  {/* Base liquid body - fills based on progress */}
-                  <motion.rect
-                    x="0"
-                    y="0"
-                    width="2000"
-                    height="400"
+                  {/* Base liquid body - dynamic wave fill based on progress */}
+                  <motion.path
+                    d={`M0,${400 - progress * 3} Q125,${380 - progress * 3} 250,${400 - progress * 3} T500,${400 - progress * 3} T750,${400 - progress * 3} T1000,${400 - progress * 3} T1250,${400 - progress * 3} T1500,${400 - progress * 3} T1750,${400 - progress * 3} T2000,${400 - progress * 3} L2000,400 L0,400 Z`}
                     fill="url(#liquidGradient)"
-                    initial={{ y: 400 }}
-                    animate={{ y: Math.max(0, 400 - progress * 4) }}
-                    transition={{ duration: 0.5, ease: 'easeOut' }}
-                  />
-
-                  {/* Wave layer 1 - Primary waves with organic drift */}
-                  <motion.path
-                    d="M0,180 Q125,140 250,180 T500,180 T750,180 T1000,180 T1250,180 T1500,180 T1750,180 T2000,180 L2000,200 Q1875,240 1750,200 T1500,200 T1250,200 T1000,200 T750,200 T500,200 T250,200 T0,200 Z"
-                    fill="rgba(168, 85, 247, 0.3)"
-                    style={{ filter: 'drop-shadow(0 3px 6px rgba(168, 85, 247, 0.2))' }}
                     animate={{
                       d: [
-                        'M0,180 Q125,140 250,180 T500,180 T750,180 T1000,180 T1250,180 T1500,180 T1750,180 T2000,180 L2000,200 Q1875,240 1750,200 T1500,200 T1250,200 T1000,200 T750,200 T500,200 T250,200 T0,200 Z',
-                        'M-50,175 Q75,130 200,175 T450,175 T700,175 T950,175 T1200,175 T1450,175 T1700,175 T1950,175 L2000,195 Q1825,235 1700,195 T1450,195 T1200,195 T950,195 T700,195 T450,195 T200,195 T-50,195 Z',
-                        'M0,180 Q125,140 250,180 T500,180 T750,180 T1000,180 T1250,180 T1500,180 T1750,180 T2000,180 L2000,200 Q1875,240 1750,200 T1500,200 T1250,200 T1000,200 T750,200 T500,200 T250,200 T0,200 Z',
+                        `M0,${400 - progress * 3} Q125,${380 - progress * 3} 250,${400 - progress * 3} T500,${400 - progress * 3} T750,${400 - progress * 3} T1000,${400 - progress * 3} T1250,${400 - progress * 3} T1500,${400 - progress * 3} T1750,${400 - progress * 3} T2000,${400 - progress * 3} L2000,400 L0,400 Z`,
+                        `M0,${395 - progress * 3} Q125,${370 - progress * 3} 250,${395 - progress * 3} T500,${395 - progress * 3} T750,${395 - progress * 3} T1000,${395 - progress * 3} T1250,${395 - progress * 3} T1500,${395 - progress * 3} T1750,${395 - progress * 3} T2000,${395 - progress * 3} L2000,400 L0,400 Z`,
+                        `M0,${400 - progress * 3} Q125,${380 - progress * 3} 250,${400 - progress * 3} T500,${400 - progress * 3} T750,${400 - progress * 3} T1000,${400 - progress * 3} T1250,${400 - progress * 3} T1500,${400 - progress * 3} T1750,${400 - progress * 3} T2000,${400 - progress * 3} L2000,400 L0,400 Z`,
+                      ],
+                    }}
+                    transition={{ 
+                      duration: 2, 
+                      repeat: Infinity, 
+                      ease: 'easeInOut',
+                    }}
+                  />
+
+                  {/* Wave layer 1 - Primary waves flowing with fill level */}
+                  <motion.path
+                    d={`M0,${360 - progress * 3} Q125,${340 - progress * 3} 250,${360 - progress * 3} T500,${360 - progress * 3} T750,${360 - progress * 3} T1000,${360 - progress * 3} T1250,${360 - progress * 3} T1500,${360 - progress * 3} T1750,${360 - progress * 3} T2000,${360 - progress * 3} L2000,${380 - progress * 3} Q1875,${400 - progress * 3} 1750,${380 - progress * 3} T1500,${380 - progress * 3} T1250,${380 - progress * 3} T1000,${380 - progress * 3} T750,${380 - progress * 3} T500,${380 - progress * 3} T250,${380 - progress * 3} T0,${380 - progress * 3} Z`}
+                    fill="rgba(168, 85, 247, 0.4)"
+                    style={{ filter: 'drop-shadow(0 4px 8px rgba(168, 85, 247, 0.3))' }}
+                    animate={{
+                      d: [
+                        `M0,${360 - progress * 3} Q125,${340 - progress * 3} 250,${360 - progress * 3} T500,${360 - progress * 3} T750,${360 - progress * 3} T1000,${360 - progress * 3} T1250,${360 - progress * 3} T1500,${360 - progress * 3} T1750,${360 - progress * 3} T2000,${360 - progress * 3} L2000,${380 - progress * 3} Q1875,${400 - progress * 3} 1750,${380 - progress * 3} T1500,${380 - progress * 3} T1250,${380 - progress * 3} T1000,${380 - progress * 3} T750,${380 - progress * 3} T500,${380 - progress * 3} T250,${380 - progress * 3} T0,${380 - progress * 3} Z`,
+                        `M-50,${355 - progress * 3} Q75,${330 - progress * 3} 200,${355 - progress * 3} T450,${355 - progress * 3} T700,${355 - progress * 3} T950,${355 - progress * 3} T1200,${355 - progress * 3} T1450,${355 - progress * 3} T1700,${355 - progress * 3} T1950,${355 - progress * 3} L2000,${375 - progress * 3} Q1825,${395 - progress * 3} 1700,${375 - progress * 3} T1450,${375 - progress * 3} T1200,${375 - progress * 3} T950,${375 - progress * 3} T700,${375 - progress * 3} T450,${375 - progress * 3} T200,${375 - progress * 3} T-50,${375 - progress * 3} Z`,
+                        `M0,${360 - progress * 3} Q125,${340 - progress * 3} 250,${360 - progress * 3} T500,${360 - progress * 3} T750,${360 - progress * 3} T1000,${360 - progress * 3} T1250,${360 - progress * 3} T1500,${360 - progress * 3} T1750,${360 - progress * 3} T2000,${360 - progress * 3} L2000,${380 - progress * 3} Q1875,${400 - progress * 3} 1750,${380 - progress * 3} T1500,${380 - progress * 3} T1250,${380 - progress * 3} T1000,${380 - progress * 3} T750,${380 - progress * 3} T500,${380 - progress * 3} T250,${380 - progress * 3} T0,${380 - progress * 3} Z`,
                       ],
                     }}
                     transition={{
-                      duration: 3.5,
+                      duration: 2.5,
                       repeat: Infinity,
                       ease: 'easeInOut',
                     }}
                   />
 
-                  {/* Wave layer 2 - Secondary waves with offset for depth */}
+                  {/* Wave layer 2 - Secondary waves with offset and fill-aware positioning */}
                   <motion.path
-                    d="M0,190 Q125,160 250,190 T500,190 T750,190 T1000,190 T1250,190 T1500,190 T1750,190 T2000,190 L2000,210 Q1875,250 1750,210 T1500,210 T1250,210 T1000,210 T750,210 T500,210 T250,210 T0,210 Z"
-                    fill="rgba(139, 92, 246, 0.2)"
-                    style={{ filter: 'drop-shadow(0 2px 4px rgba(139, 92, 246, 0.15))' }}
+                    d={`M0,${375 - progress * 3} Q125,${350 - progress * 3} 250,${375 - progress * 3} T500,${375 - progress * 3} T750,${375 - progress * 3} T1000,${375 - progress * 3} T1250,${375 - progress * 3} T1500,${375 - progress * 3} T1750,${375 - progress * 3} T2000,${375 - progress * 3} L2000,${395 - progress * 3} Q1875,${410 - progress * 3} 1750,${395 - progress * 3} T1500,${395 - progress * 3} T1250,${395 - progress * 3} T1000,${395 - progress * 3} T750,${395 - progress * 3} T500,${395 - progress * 3} T250,${395 - progress * 3} T0,${395 - progress * 3} Z`}
+                    fill="rgba(139, 92, 246, 0.3)"
+                    style={{ filter: 'drop-shadow(0 3px 5px rgba(139, 92, 246, 0.2))' }}
                     animate={{
                       d: [
-                        'M0,190 Q125,160 250,190 T500,190 T750,190 T1000,190 T1250,190 T1500,190 T1750,190 T2000,190 L2000,210 Q1875,250 1750,210 T1500,210 T1250,210 T1000,210 T750,210 T500,210 T250,210 T0,210 Z',
-                        'M-50,185 Q75,155 200,185 T450,185 T700,185 T950,185 T1200,185 T1450,185 T1700,185 T1950,185 L2000,205 Q1825,245 1700,205 T1450,205 T1200,205 T950,205 T700,205 T450,205 T200,205 T-50,205 Z',
-                        'M0,190 Q125,160 250,190 T500,190 T750,190 T1000,190 T1250,190 T1500,190 T1750,190 T2000,190 L2000,210 Q1875,250 1750,210 T1500,210 T1250,210 T1000,210 T750,210 T500,210 T250,210 T0,210 Z',
+                        `M0,${375 - progress * 3} Q125,${350 - progress * 3} 250,${375 - progress * 3} T500,${375 - progress * 3} T750,${375 - progress * 3} T1000,${375 - progress * 3} T1250,${375 - progress * 3} T1500,${375 - progress * 3} T1750,${375 - progress * 3} T2000,${375 - progress * 3} L2000,${395 - progress * 3} Q1875,${410 - progress * 3} 1750,${395 - progress * 3} T1500,${395 - progress * 3} T1250,${395 - progress * 3} T1000,${395 - progress * 3} T750,${395 - progress * 3} T500,${395 - progress * 3} T250,${395 - progress * 3} T0,${395 - progress * 3} Z`,
+                        `M-50,${370 - progress * 3} Q75,${345 - progress * 3} 200,${370 - progress * 3} T450,${370 - progress * 3} T700,${370 - progress * 3} T950,${370 - progress * 3} T1200,${370 - progress * 3} T1450,${370 - progress * 3} T1700,${370 - progress * 3} T1950,${370 - progress * 3} L2000,${390 - progress * 3} Q1825,${405 - progress * 3} 1700,${390 - progress * 3} T1450,${390 - progress * 3} T1200,${390 - progress * 3} T950,${390 - progress * 3} T700,${390 - progress * 3} T450,${390 - progress * 3} T200,${390 - progress * 3} T-50,${390 - progress * 3} Z`,
+                        `M0,${375 - progress * 3} Q125,${350 - progress * 3} 250,${375 - progress * 3} T500,${375 - progress * 3} T750,${375 - progress * 3} T1000,${375 - progress * 3} T1250,${375 - progress * 3} T1500,${375 - progress * 3} T1750,${375 - progress * 3} T2000,${375 - progress * 3} L2000,${395 - progress * 3} Q1875,${410 - progress * 3} 1750,${395 - progress * 3} T1500,${395 - progress * 3} T1250,${395 - progress * 3} T1000,${395 - progress * 3} T750,${395 - progress * 3} T500,${395 - progress * 3} T250,${395 - progress * 3} T0,${395 - progress * 3} Z`,
                       ],
                     }}
                     transition={{
-                      duration: 4,
+                      duration: 3.2,
                       repeat: Infinity,
                       ease: 'easeInOut',
-                      delay: 0.7,
+                      delay: 0.5,
                     }}
                   />
 

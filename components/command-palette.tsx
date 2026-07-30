@@ -30,12 +30,6 @@ const commands = [
     action: () => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }),
   },
   {
-    id: "journey",
-    label: "Journey",
-    category: "Navigation",
-    action: () => document.getElementById("journey")?.scrollIntoView({ behavior: "smooth" }),
-  },
-  {
     id: "certifications",
     label: "Certifications",
     category: "Navigation",

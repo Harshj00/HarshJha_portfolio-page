@@ -7,7 +7,6 @@ const navItems = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Work', href: '#work' },
-  { label: 'Journey', href: '#journey' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -20,7 +19,7 @@ export function NavbarNew() {
       setIsScrolled(window.scrollY > 50)
 
       // Update active section
-      const sections = ['about', 'skills', 'work', 'journey', 'contact']
+      const sections = ['about', 'skills', 'work', 'contact']
       for (const section of sections) {
         const element = document.getElementById(section)
         if (element) {

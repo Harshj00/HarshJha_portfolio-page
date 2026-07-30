@@ -8,7 +8,6 @@ const navItems = [
   { label: 'About', id: 'about-me' },
   { label: 'Skills', id: 'skills' },
   { label: 'Projects', id: 'projects' },
-  { label: 'Journey', id: 'journey' },
   { label: 'Certifications', id: 'certifications' },
   { label: 'Contact', id: 'contact' },
 ]
@@ -33,7 +32,7 @@ export function NavbarPremium() {
       setLastScrollY(currentScrollY)
 
       // Update active section
-      const sections = ['hero', 'about-me', 'skills', 'projects', 'journey', 'certifications', 'contact']
+      const sections = ['hero', 'about-me', 'skills', 'projects', 'certifications', 'contact']
       for (const sectionId of sections) {
         const section = document.getElementById(sectionId)
         if (section) {

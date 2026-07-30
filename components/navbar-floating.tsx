@@ -8,7 +8,6 @@ const navItems = [
   { label: 'About', href: '#about-me' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Journey', href: '#journey' },
   { label: 'Certifications', href: '#certifications' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -19,7 +18,7 @@ export function NavbarFloating() {
   useEffect(() => {
     const handleScroll = () => {
       // Update active section
-      const sections = ['about-me', 'skills', 'projects', 'journey', 'certifications', 'contact']
+      const sections = ['about-me', 'skills', 'projects', 'certifications', 'contact']
       for (const section of sections) {
         const element = document.getElementById(section)
         if (element) {

@@ -371,7 +371,7 @@ export function LoadingScreen() {
                 <p className={`tracking-widest text-gray-500 uppercase font-mono ${
                   isMobile ? 'text-xs' : isTablet ? 'text-sm' : 'text-xs'
                 }`}>
-                  Initializing Experience
+                  Loading...
                 </p>
                 <motion.p
                   className={`font-black text-white tracking-tight ${

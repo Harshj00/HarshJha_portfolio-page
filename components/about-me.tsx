@@ -28,10 +28,10 @@ export function AboutMe() {
   }, [])
 
   const stats = [
-    { value: 3, suffix: "+", label: "Major Projects" },
+    { value: 5, suffix: "+", label: "Projects Shipped" },
     { value: 4, suffix: "", label: "Oracle Cloud Certifications" },
-    { value: 2, suffix: "", label: "Internships Completed" },
-    { value: 284, suffix: "K+", label: "Transactions Analyzed" },
+    { value: 25, suffix: "+", label: "Technologies Mastered" },
+    { value: 2, suffix: "", label: "Internship Completed" },
   ]
 
   const quickFacts = {
@@ -71,7 +71,7 @@ export function AboutMe() {
               viewport={{ once: true }}
               className="text-[#f5f3f0]/80 leading-relaxed text-lg max-w-2xl"
             >
-              Software Engineer (Final Year B.Tech CSE) skilled in Java, Spring Boot, backend development, and AI application development with PyTorch and LLM APIs. I've built backend systems, computer vision and fraud-detection pipelines, RESTful applications, and database-driven platforms. Passionate about creating production-grade software that solves real-world problems with scalability and performance.
+              I am Harsh Kumar Jha, a Full Stack Developer and AI Engineer. Currently pursuing B.Tech in Computer Science & Engineering with a passion for backend engineering, machine learning, Agentic AI and production software. Experienced with Spring Boot, React, Next.js, Oracle Cloud, PyTorch, and Generative AI. Dedicated to building scalable, high-performance systems that solve real-world problems.
             </motion.p>
 
             {/* Statistics Grid */}

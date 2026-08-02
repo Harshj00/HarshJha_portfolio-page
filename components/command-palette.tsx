@@ -45,7 +45,7 @@ const commands = [
     id: "resume",
     label: "Resume",
     category: "Navigation",
-    action: () => window.open("/HarshKumarJha-Resume.pdf", "_blank"),
+    action: () => window.open("/HKJMasterResume.pdf", "_blank"),
   },
   {
     id: "github",

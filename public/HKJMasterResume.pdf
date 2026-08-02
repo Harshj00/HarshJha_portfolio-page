@@ -1,0 +1,59 @@
+
+
+HARSH KUMAR JHA
++91-8595983285 •harshjha082004@gmail.com• LinkedIn• GitHub• LeetCode• Portfolio
+New Delhi, Delhi, India
+PROFESSIONAL SUMMARY
+Software Engineer (Final Year B.Tech CSE) skilled in Java, Spring Boot, backend development, and AI application
+development with PyTorch and LLM APIs. Built backend systems, computer vision and fraud-detection pipelines, RESTful
+applications, and database-driven platforms.
+EXPERIENCE
+Edunet Foundation (in collaboration with AICTE & Shell)Jun 2025 – Aug 2025
+AI / ML InternRemote
+• Conducted Exploratory Data Analysis (EDA) to resolve data skewness, reducing model convergence time and
+optimizing processing workflows.
+• Preprocessed 10,000+ unstructured data points using Pandas and Seaborn, achieving 95%+ data consistency for
+downstream pipeline ingestion.
+• Engineered feature extraction pipelines and tuned hyperparameter configurations in PyTorch and scikit-learn, boosting
+baseline ML model accuracy by ~15%.
+TechOctanet Services Pvt. Ltd.Jun 2024 – Aug 2024
+Web Development InternGurugram, India
+• Engineered and deployed 2 core frontend components during Agile sprints, improving overall application responsiveness
+and cross-platform compatibility.
+• Participated in peer code reviews and managed Git workflows, identifying performance bottlenecks and resolving 20+
+bugs to lower defect counts by 25%.
+PROJECTS
+HJFraudguard – Real-Time AI Fraud Detection SystemGitHub| Live
+Tech Stack: Java 21, Spring Boot, Spring Security, PyTorch, TorchScript, DJL, React, PostgreSQL, Docker
+• Built a Spring Boot backend integrating a PyTorch autoencoder via Deep Java Library (DJL), loading TorchScript models
+directly in the JVM for real-time fraud inference without a separate Python service or external API.
+• Trained an unsupervised fraud-detection model on 284,807 real credit-card transactions, achieving 0.97 AUC, 0.58 F1,
+and 63% precision; deployed a React/Tailwind dashboard with JWT authentication, PostgreSQL, and real-time
+transaction analytics.
+ConsultCA – AI Co-Pilot for Indian CAs & CA StudentsGitHub| Live
+Tech Stack: React, Supabase (PostgreSQL), OpenAI API, Tailwind CSS, Docker
+• Built a full-stack AI co-pilot integrating the OpenAI GPT API with prompt streaming to automate Indian tax-law research
+and deliver real-time responses to regulatory queries for CAs and CA students.
+• Engineered a normalized Supabase/PostgreSQL data layer with per-user data isolation and Dockerized services,
+reducing manual regulatory research time by 60% for active test users.
+HarshTrains – Browser-Native AI Fitness CoachGitHub| Live
+Tech Stack: JavaScript, MediaPipe, HTML5 Canvas API, REST APIs
+• Built a mobile-first, zero-install fitness platform featuring 100+ exercises, workout tracking, muscle-group mapping, and
+an AI Pose Trainer using MediaPipe for real-time, browser-based human pose estimation and exercise form analysis.
+• Implemented frame-by-frame joint-angle analysis and optimized client-side inference with INT8 model quantization,
+achieving under 100ms per-frame latency while sustaining 30+ FPS on mobile hardware.
+TECHNICAL SKILLS
+Languages:Java, Python, JavaScript, C++, SQL
+Backend & APIs:Spring Boot, Spring Security, Hibernate ORM, RESTful APIs, JWT
+AI/ML & Computer Vision:PyTorch, TorchScript, Deep Java Library (DJL), scikit-learn, Pandas, Seaborn, LLM APIs,
+OpenAI API, MediaPipe
+Frontend:React, Tailwind CSS, HTML5, HTML5 Canvas API
+Databases & Cloud:PostgreSQL, Supabase, Docker, Oracle Cloud Infrastructure (OCI), Git, GitHub, Render
+Core Concepts:Data Structures & Algorithms (DSA), Object-Oriented Programming (OOP), System Design, DBMS,
+Operating Systems
+EDUCATION
+K.R. Mangalam University, Gurugram, India2023–2027
+Bachelor of Technology in Computer Science & Engineering
+CERTIFICATIONS
+•Oracle Cloud Infrastructure (OCI):Generative AI Professional, Developer Professional, Multicloud Architect
+Professional, Foundations Associate.

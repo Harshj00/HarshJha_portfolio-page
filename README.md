@@ -11,6 +11,6 @@ Hi, I'm Harsh Kumar Jha 👋
 A BTech CSE student with strong interest in:
 ☕ Java & Backend Development
 🤖 AI/ML 
-GenAI, AgenticAI etx
+GenAI, AgenticAI etc
 
 I love building real-world projects that solve problems and improve user experience.

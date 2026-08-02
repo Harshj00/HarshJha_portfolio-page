@@ -56,7 +56,7 @@ export function NavbarPremium() {
   }
 
   const handleResumeClick = () => {
-    window.open('/HarshKumarJha-Resume.pdf', '_blank')
+    window.open('/HKJMasterResume.pdf', '_blank')
   }
 
   return (

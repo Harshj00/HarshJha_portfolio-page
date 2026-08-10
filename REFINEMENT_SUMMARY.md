@@ -77,7 +77,7 @@ All 9 refinement tasks have been successfully completed. The portfolio has been 
   - Contact → `#contact`
 
 - **Resume Button**:
-  - Opens `/HarshKumarJha-Resume.pdf` in new tab
+  - Opens `/new-resume.pdf` in new tab
   - Styled as: `bg-[#7c3aed]/20 border border-[#7c3aed]/30` with hover states
   - `FileText` icon included
 

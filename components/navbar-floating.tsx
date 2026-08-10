@@ -68,7 +68,7 @@ export function NavbarFloating() {
 
           {/* Resume Button */}
           <motion.a
-            href="/HKJMasterResume.pdf"
+            href="/new-resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.05 }}

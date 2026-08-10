@@ -13,7 +13,7 @@ export function HeroRedesign() {
   }
 
   const handleResumeClick = () => {
-    window.open('/HKJMasterResume.pdf', '_blank')
+    window.open('/new-resume.pdf', '_blank')
   }
 
   return (

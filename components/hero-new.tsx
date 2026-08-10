@@ -197,8 +197,9 @@ export function HeroNew() {
                   className="rounded-xl border-slate-700 bg-transparent px-8 py-7 text-base text-slate-200 hover:bg-slate-900/20"
                 >
                   <a
-                    href="/HKJMasterResume.pdf"
+                    href="/new-resume.pdf"
                     target="_blank"
+                    rel="noopener noreferrer"
                   >
                     Resume
                   </a>

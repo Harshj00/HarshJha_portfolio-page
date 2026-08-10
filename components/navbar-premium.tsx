@@ -56,7 +56,7 @@ export function NavbarPremium() {
   }
 
   const handleResumeClick = () => {
-    window.open('/HKJMasterResume.pdf', '_blank')
+    window.open('/new-resume.pdf', '_blank')
   }
 
   return (

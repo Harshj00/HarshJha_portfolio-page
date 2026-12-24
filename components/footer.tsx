@@ -27,8 +27,6 @@ const socialLinks = [
 ]
 
 export function Footer() {
-  const currentYear = new Date().getFullYear()
-
   return (
     <footer className="relative py-12 px-4 sm:px-6 lg:px-8 bg-transparent border-t border-white/8">
       <div className="max-w-7xl mx-auto flex flex-col items-center gap-8">
@@ -41,7 +39,7 @@ export function Footer() {
           className="text-center"
         >
           <p className="text-xs text-white/60 tracking-wide font-medium mb-2">
-            © {currentYear} Harsh Kumar Jha
+            © 2027 Harsh Kumar Jha
           </p>
           <p className="text-xs text-white/50">
             All Rights Reserved
